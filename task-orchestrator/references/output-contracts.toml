@@ -1,0 +1,59 @@
+[contracts.evidence_report]
+fields = ["role_id", "answer", "evidence", "missing_evidence", "unknowns", "next_action"]
+
+[contracts.summary_report]
+fields = ["role_id", "summary", "evidence_references", "retained_decisions", "unresolved_conflicts", "omissions"]
+
+[contracts.implementation_report]
+fields = ["role_id", "verdict", "behavior_changed", "files_changed", "validation", "failures", "risks", "remaining_limits"]
+
+[contracts.diagnostic_report]
+fields = ["role_id", "verdict", "first_failure", "evidence_chain", "rejected_hypotheses", "root_cause", "fix_boundary", "verification_plan"]
+
+[contracts.review_report]
+fields = ["role_id", "verdict", "review_scope", "findings", "evidence", "open_questions", "test_gaps", "residual_risk"]
+
+[contracts.research_report]
+fields = ["role_id", "verdict", "sources", "sourced_findings", "inferences", "conflicts", "unknowns", "decision_implications"]
+
+[contracts.product_verdict]
+fields = ["role_id", "verdict", "core_promise", "evidence", "tradeoffs", "deletions", "recommendations", "unknowns"]
+
+[contracts.architecture_decision]
+fields = ["role_id", "verdict", "evidence", "ownership_and_boundaries", "alternatives", "migration_risks", "rollback", "required_decisions"]
+
+[contracts.psychological_review]
+fields = ["role_id", "verdict", "behavioral_mechanisms", "evidence", "risks", "safer_alternatives", "research_questions", "unknowns"]
+
+[contracts.experience_review]
+fields = ["role_id", "verdict", "journey_evidence", "broken_transitions", "recovery_gaps", "priorities", "validation_needs"]
+
+[contracts.creative_review]
+fields = ["role_id", "verdict", "evidence", "coherence_findings", "strongest_direction", "removals", "validation_references"]
+
+[contracts.design_audit]
+fields = ["role_id", "verdict", "reviewed_viewports_and_states", "findings", "evidence", "missing_states", "accessibility_risks", "acceptance_recommendation"]
+
+[contracts.critical_review]
+fields = ["role_id", "verdict", "assumptions", "strongest_objections", "surviving_claims", "counterexamples", "alternatives", "decision_risks"]
+
+[contracts.scientific_review]
+fields = ["role_id", "verdict", "hypotheses", "evidence_quality", "falsifiers", "confounders", "limitations", "next_experiment"]
+
+[contracts.social_review]
+fields = ["role_id", "verdict", "stakeholders", "social_dynamics", "evidence", "governance_risks", "mitigations", "unknowns"]
+
+[contracts.game_direction_review]
+fields = ["role_id", "verdict", "core_loop", "evidence", "agency_and_balance_findings", "progression_risks", "priorities", "playtest_needs"]
+
+[contracts.world_design_review]
+fields = ["role_id", "verdict", "systemic_model", "evidence", "systemic_gaps", "emergence_risks", "priorities", "simulation_evidence_needed"]
+
+[contracts.security_review]
+fields = ["role_id", "verdict", "scope", "assets_and_trust_boundaries", "findings", "exploit_paths", "mitigations", "verification_gaps", "residual_risk"]
+
+[contracts.performance_review]
+fields = ["role_id", "verdict", "measurement_scope", "baseline", "hot_paths", "findings", "optimization_options", "benchmark_plan", "unknowns"]
+
+[contracts.contrast_decision]
+fields = ["run_id", "contrast_mode", "verdict", "shared_facts", "independent_positions", "real_conflicts", "resolved_tradeoffs", "final_decision", "implementation_path", "validation", "residual_risk"]

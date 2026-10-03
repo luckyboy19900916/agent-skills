@@ -1,0 +1,7 @@
+interface:
+  display_name: "Task Orchestrator"
+  short_description: "Lightweight ignition for deliberate delegation"
+  default_prompt: "Before expensive work, identify the concrete loss from one parent trajectory, decide whether to strengthen it or add an independent trajectory, and delegate only when the independent loop owns a clear artifact that is cheaper to verify."
+
+policy:
+  allow_implicit_invocation: true

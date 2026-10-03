@@ -1,0 +1,16 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "type":"object",
+  "additionalProperties":false,
+  "required":["execution_mode","lifecycle","execution_loop","contrast_mode","runtime_channel","handoff_status","choice_status","fallback_reason"],
+  "properties":{
+    "execution_mode":{"type":"string","enum":["main_thread","single_sidecar","parallel_evidence","evidence_judgment_pipeline","independent_review","contrast"]},
+    "lifecycle":{"type":"string","enum":["bounded","sustained","ultra_candidate"]},
+    "execution_loop":{"type":"string","enum":["one_pass","iterative"]},
+    "contrast_mode":{"type":"string","enum":["none","solution","expert_perspective"]},
+    "runtime_channel":{"type":"string","enum":["main_thread","direct_inherit","relay","mixed","sustained"]},
+    "handoff_status":{"type":"string","enum":["not_requested","authorization_required","authorized"]},
+    "choice_status":{"type":"string","enum":["selected","blocked"]},
+    "fallback_reason":{"type":["string","null"]}
+  }
+}

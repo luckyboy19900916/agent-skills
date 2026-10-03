@@ -1,0 +1,10 @@
+[
+  {"name":"single_sidecar","expected_status":"complete","expected_mode":"single_sidecar","expected_spawns":1,"expected_artifacts":1},
+  {"name":"parallel_evidence","expected_status":"complete","expected_mode":"parallel_evidence","expected_spawns":2,"expected_artifacts":2},
+  {"name":"evidence_judgment_pipeline","expected_status":"complete","expected_mode":"evidence_judgment_pipeline","expected_spawns":3,"expected_artifacts":3},
+  {"name":"independent_review","expected_status":"complete","expected_mode":"independent_review","expected_spawns":1,"expected_artifacts":1},
+  {"name":"solution_contrast","expected_status":"complete","expected_mode":"contrast","expected_spawns":2,"expected_artifacts":2},
+  {"name":"expert_contrast","expected_status":"complete","expected_mode":"contrast","expected_spawns":2,"expected_artifacts":2},
+  {"name":"parent_main","expected_status":"main_thread","expected_mode":"main_thread","expected_spawns":0,"expected_artifacts":0},
+  {"name":"unsupported_context_schema","expected_status":"unsupported","expected_mode":"single_sidecar","expected_spawns":0,"expected_artifacts":0}
+]

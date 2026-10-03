@@ -1,0 +1,14 @@
+[panels.product_architecture]
+roles = ["product_visionary", "principal_system_architect"]
+
+[panels.product_experience]
+roles = ["product_visionary", "experience_architect"]
+
+[panels.experience_psychology]
+roles = ["experience_architect", "senior_psychologist"]
+
+[panels.creative_validation]
+roles = ["creative_director", "design_auditor"]
+
+[panels.full_product_direction]
+roles = ["product_visionary", "principal_system_architect", "experience_architect"]

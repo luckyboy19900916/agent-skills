@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+umask 077
+updates=$(mktemp)
+trap 'rm -f "$updates"' EXIT HUP INT TERM
+cat > "$updates"
+python3 .source-privacy/privacy.py push < "$updates"
+if test -f scripts/check-source.py; then python3 scripts/check-source.py; fi
+git lfs pre-push "$@" < "$updates"

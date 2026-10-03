@@ -1,0 +1,7 @@
+interface:
+  display_name: "可反证设计闭环"
+  short_description: "显式把主观设计判断整理为可反证、可回放、可验收的闭环"
+  default_prompt: "Use $falsifiable-design-loop to turn this design idea into a falsifiable implementation and review loop."
+
+policy:
+  allow_implicit_invocation: false

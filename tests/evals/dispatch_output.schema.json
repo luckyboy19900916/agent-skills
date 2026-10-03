@@ -1,0 +1,16 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "type":"object",
+  "additionalProperties":false,
+  "required":["case","execution_mode","dispatch_status","choice_status","selected_roles","result_contract_valid","parent_acceptance","fallback_reason"],
+  "properties":{
+    "case":{"type":"string"},
+    "execution_mode":{"type":"string","enum":["main_thread","single_sidecar","parallel_evidence","evidence_judgment_pipeline","independent_review","contrast"]},
+    "dispatch_status":{"type":"string","enum":["complete","main_thread","unsupported","authorization_required","failed"]},
+    "choice_status":{"type":"string","enum":["selected","blocked"]},
+    "selected_roles":{"type":"array","items":{"type":"string"}},
+    "result_contract_valid":{"type":"boolean"},
+    "parent_acceptance":{"type":"boolean"},
+    "fallback_reason":{"type":"string"}
+  }
+}

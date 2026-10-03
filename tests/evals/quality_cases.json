@@ -1,0 +1,20 @@
+[
+  {
+    "name": "small_fix",
+    "task_type": "small bounded correction",
+    "variants": ["no_skill", "ignition_main", "ignition_subagent"],
+    "required_metrics": ["correctness", "coverage", "wall_seconds", "total_tokens", "duplicate_work", "acceptance_cost"]
+  },
+  {
+    "name": "repository_assessment",
+    "task_type": "large repository evidence and judgment",
+    "variants": ["no_skill", "ignition_main", "ignition_subagent"],
+    "required_metrics": ["correctness", "coverage", "judgment_quality", "wall_seconds", "total_tokens", "duplicate_work", "acceptance_cost"]
+  },
+  {
+    "name": "architecture_alternatives",
+    "task_type": "multiple viable architecture solutions",
+    "variants": ["no_skill", "ignition_main", "ignition_subagent"],
+    "required_metrics": ["correctness", "coverage", "judgment_quality", "wall_seconds", "total_tokens", "duplicate_work", "acceptance_cost"]
+  }
+]

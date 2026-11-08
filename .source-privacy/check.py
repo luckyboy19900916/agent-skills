@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 import runpy,sys
 from pathlib import Path
 sys.argv=[sys.argv[0],"audit"]

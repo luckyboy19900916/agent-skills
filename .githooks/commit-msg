@@ -1,0 +1,3 @@
+#!/bin/sh
+set -eu
+python3 .source-privacy/privacy.py message "$1"

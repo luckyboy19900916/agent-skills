@@ -1,0 +1,286 @@
+{
+  "name": "Project Workspace",
+  "email": "workspace@example.invalid",
+  "private_email_hashes": [
+    "bf948857ad82564eef14f9000be8a12d737ba44eadf4448b8a128237332c24d8",
+    "0902a280c25d86637250bf1d016ae721357ce4c2e9cd2a2454372d50d8dee70d",
+    "1c51b75fb9b15dbf15220952bb2580f4ed715a57d90724f44a34386db7ea1b35",
+    "87c9a5e7169549764f69fa4f09c6d758088d9054848132203965a701a865d50a"
+  ],
+  "private_home_hashes": [
+    "5e0a63f6e5a061192a46d10665778a58ce4289bd8cfbe5ae6d39dbb14a534a4e",
+    "23821674e107634bc578d1987a7e3bab8a3f6899c4bc1717ef058091761e7712",
+    "cf3201b1bbc440b10859192250176d84ae75b93ee0b8e4198fb988b38ed5828f",
+    "d952467755df4bbe486b575eb366220927f46746ce091c7ba3ea2ee54a883fe3",
+    "76fd4550b99572bedbd221c97c696d871399e047c4d832fc586b537c0921d90e",
+    "044606c871f096b49356c7cee975dd07597cb885f164abd4199f179e1fa872ca"
+  ],
+  "scoped_tokens": [
+    {
+      "hash": "23821674e107634bc578d1987a7e3bab8a3f6899c4bc1717ef058091761e7712",
+      "length": 11,
+      "kind": "private_os_account_or_life_owner",
+      "paths": [
+        "docs/80_\u51b3\u5b9a\u4e0e\u8bc4\u4f30/\u8bc4\u4f30/4A_\u5b9e\u9645\u89c2\u5bdf\u56de\u62a5\u8fdb\u5165M5_2026-10-22.md",
+        "docs/80_\u51b3\u5b9a\u4e0e\u8bc4\u4f30/\u8bc4\u4f30/C_GameLLM\u6a21\u5757\u4e0e\u5168\u5c40\u8bbe\u8ba1\u8bc4\u4f30_2026-10-23.md",
+        "docs/80_\u51b3\u5b9a\u4e0e\u8bc4\u4f30/\u8bc4\u4f30/C_\u771f\u5b9e\u4e66\u9875\u4e0e\u4e2d\u56fd\u8c61\u68cb_2026-10-23.md",
+        "docs/80_\u51b3\u5b9a\u4e0e\u8bc4\u4f30/\u8bc4\u4f30/\u4e3b\u7ebf_4A\u9996\u9879_\u7ecf\u5386\u540e\u7528\u5b9e\u65bd\u8bf4\u660e_2026-10-29.md",
+        "docs/80_\u51b3\u5b9a\u4e0e\u8bc4\u4f30/\u8bc4\u4f30/\u5168\u4ed3\u6a21\u578b\u8f93\u5165_\u573a\u666f\u8bed\u4e49\u4fee\u590d_2026-10-24.md",
+        "docs/99_\u5386\u53f2/STATUS_\u81f32026-10-23_B\u8def\u5408\u5e76.md",
+        "docs/99_\u5386\u53f2/roadmap/\u8054\u5408\u5b9e\u65bd/N6_Claude\u63a5\u7ba1\u4ea4\u63a5_2026-09-29.md",
+        "docs/99_\u5386\u53f2/roadmap/\u8054\u5408\u5b9e\u65bd/P8_\u6a21\u578b\u8f93\u51fa\u9884\u7b97\u4e0e\u771f\u5b9e\u4f1a\u8bdd\u53d6\u8bc1_2026-10-03.md",
+        "docs/99_\u5386\u53f2/roadmap/\u8054\u5408\u5b9e\u65bd/\u53cc\u4f1a\u8bdd\u5206\u5de5\u4e0e\u540c\u6b65_2026-10-02.md",
+        "docs/99_\u5386\u53f2/roadmap/\u8054\u5408\u5b9e\u65bd/\u5df2\u77e5\u95ee\u9898.md",
+        "docs/99_\u5386\u53f2/roadmap/\u8054\u5408\u5b9e\u65bd/\u7b2c8\u6b65_P8_W6\u7d2f\u8ba1\u9a8c\u6536_2026-10-03.md",
+        "docs/99_\u5386\u53f2/\u5165\u53e3\u6574\u7406_2026-10-28/STATUS.md",
+        "docs/archive/STATUS_\u81f32026-11-07.md",
+        "research/b-route/experience_bridge/runs/stage-two-continuous-20261101/result.md",
+        "research/b-route/project/HANDOFF.md",
+        "research/b-route/project/archive/2026-10-31_\u5efa\u6a21\u91cd\u65b0\u89c4\u5212/plan/01_\u672c\u8def\u89c4\u5212.md",
+        "research/b-route/project/plan/01_\u672c\u8def\u89c4\u5212.md",
+        "research/b-route/project/prompt-audit/\u5ba1\u67e5\u8303\u56f4\u4e0e\u63a5\u5165\u8bf4\u660e.md",
+        "research/b-route/project/runs/active-retrieval-natural-20261029/configuration-diagnostic.json",
+        "research/b-route/project/runs/active-retrieval-natural-20261029/result.md",
+        "research/b-route/project/runs/active-retrieval-natural-20261029/startup-evidence.json",
+        "research/b-route/project/runs/step-five-affordance-20261031/manifest.json",
+        "research/b-route/project/runs/step-five-agency-20261031/manifest.json",
+        "research/b-route/project/runs/step-five-grounded-action-20261031/manifest.json",
+        "research/b-route/project/runs/step-five-natural-20261031/manifest.json",
+        "research/b-route/project/runs/step-five-natural-20261031/result.md",
+        "research/b-route/project/runs/step-five-natural-live-20261031/manifest.json",
+        "research/b-route/project/runs/step-five-natural-live-20261031/result.md"
+      ]
+    },
+    {
+      "hash": "16af09512463c485778607a51ace29d04a9c9a04578650eeb60dd731fad3ee0b",
+      "length": 19,
+      "kind": "private_local_hostname",
+      "paths": [
+        "website/release/browser-preflight-20261001.md",
+        "website/validation/2026-09-30-static-preflight.md"
+      ]
+    },
+    {
+      "hash": "23821674e107634bc578d1987a7e3bab8a3f6899c4bc1717ef058091761e7712",
+      "length": 11,
+      "kind": "private_os_account_or_life_owner",
+      "paths": [
+        "docs/75_\u9a8c\u8bc1\u4e0e\u6d4b\u8bd5\u4f53\u7cfb/testgov6-external-register.tsv"
+      ]
+    },
+    {
+      "hash": "cf3201b1bbc440b10859192250176d84ae75b93ee0b8e4198fb988b38ed5828f",
+      "length": 7,
+      "kind": "private_session_operator",
+      "paths": [
+        "docs/75_\u9a8c\u8bc1\u4e0e\u6d4b\u8bd5\u4f53\u7cfb/testgov6-health-dashboard.md",
+        "docs/75_\u9a8c\u8bc1\u4e0e\u6d4b\u8bd5\u4f53\u7cfb/testgov6-metric-sources.tsv",
+        "docs/99_\u5386\u53f2/roadmap/\u8054\u5408\u5b9e\u65bd/N6_Claude\u63a5\u7ba1\u4ea4\u63a5_2026-09-29.md",
+        "docs/99_\u5386\u53f2/roadmap/\u8054\u5408\u5b9e\u65bd/\u5bf9\u8bdd\u4e3b\u94fe\u65bd\u5de5\u8bbe\u8ba1_2026-09-29.md"
+      ]
+    },
+    {
+      "hash": "76fd4550b99572bedbd221c97c696d871399e047c4d832fc586b537c0921d90e",
+      "length": 7,
+      "kind": "personal_name_in_explicit_account_field",
+      "paths": [
+        "docs/\u516c\u53f8\u4e0e\u6cbb\u7406/Focus\u533a\u57df\u65b9\u6848\u4e0e\u5e73\u53f0\u8d26\u6237\u4ea4\u63a5.md"
+      ]
+    },
+    {
+      "hash": "cfbe7a1e1e4bcce0e3c6adb400d2f8f983b09a36185110dbba6cb24f6f0b4048",
+      "length": 4,
+      "kind": "personal_phone_suffix",
+      "paths": [
+        "docs/\u516c\u53f8\u4e0e\u6cbb\u7406/Focus\u533a\u57df\u65b9\u6848\u4e0e\u5e73\u53f0\u8d26\u6237\u4ea4\u63a5.md"
+      ]
+    },
+    {
+      "hash": "200cade45d8c16b1f7d6868d207079ca1da4a293af4e1c129acdd2bf16634046",
+      "length": 8,
+      "kind": "personal_name_in_explicit_account_field",
+      "paths": [
+        "docs/\u516c\u53f8\u4e0e\u6cbb\u7406/Focus\u533a\u57df\u65b9\u6848\u4e0e\u5e73\u53f0\u8d26\u6237\u4ea4\u63a5.md"
+      ]
+    }
+  ],
+  "private_mail_prefix_hashes": [
+    "824818f3f51d865e6289c9e480ddd6816d57844437c23558abcd2dff8744e3db"
+  ],
+  "contextual_tokens": [
+    {
+      "hash": "23821674e107634bc578d1987a7e3bab8a3f6899c4bc1717ef058091761e7712",
+      "length": 11,
+      "kind": "private_os_account_or_life_owner",
+      "paths": [
+        "docs/80_\u51b3\u5b9a\u4e0e\u8bc4\u4f30/\u8bc4\u4f30/4A_\u5b9e\u9645\u89c2\u5bdf\u56de\u62a5\u8fdb\u5165M5_2026-10-22.md",
+        "docs/80_\u51b3\u5b9a\u4e0e\u8bc4\u4f30/\u8bc4\u4f30/C_GameLLM\u6a21\u5757\u4e0e\u5168\u5c40\u8bbe\u8ba1\u8bc4\u4f30_2026-10-23.md",
+        "docs/80_\u51b3\u5b9a\u4e0e\u8bc4\u4f30/\u8bc4\u4f30/C_\u771f\u5b9e\u4e66\u9875\u4e0e\u4e2d\u56fd\u8c61\u68cb_2026-10-23.md",
+        "docs/80_\u51b3\u5b9a\u4e0e\u8bc4\u4f30/\u8bc4\u4f30/\u4e3b\u7ebf_4A\u9996\u9879_\u7ecf\u5386\u540e\u7528\u5b9e\u65bd\u8bf4\u660e_2026-10-29.md",
+        "docs/80_\u51b3\u5b9a\u4e0e\u8bc4\u4f30/\u8bc4\u4f30/\u5168\u4ed3\u6a21\u578b\u8f93\u5165_\u573a\u666f\u8bed\u4e49\u4fee\u590d_2026-10-24.md",
+        "docs/99_\u5386\u53f2/STATUS_\u81f32026-10-23_B\u8def\u5408\u5e76.md",
+        "docs/99_\u5386\u53f2/roadmap/\u8054\u5408\u5b9e\u65bd/N6_Claude\u63a5\u7ba1\u4ea4\u63a5_2026-09-29.md",
+        "docs/99_\u5386\u53f2/roadmap/\u8054\u5408\u5b9e\u65bd/P8_\u6a21\u578b\u8f93\u51fa\u9884\u7b97\u4e0e\u771f\u5b9e\u4f1a\u8bdd\u53d6\u8bc1_2026-10-03.md",
+        "docs/99_\u5386\u53f2/roadmap/\u8054\u5408\u5b9e\u65bd/\u53cc\u4f1a\u8bdd\u5206\u5de5\u4e0e\u540c\u6b65_2026-10-02.md",
+        "docs/99_\u5386\u53f2/roadmap/\u8054\u5408\u5b9e\u65bd/\u5df2\u77e5\u95ee\u9898.md",
+        "docs/99_\u5386\u53f2/roadmap/\u8054\u5408\u5b9e\u65bd/\u7b2c8\u6b65_P8_W6\u7d2f\u8ba1\u9a8c\u6536_2026-10-03.md",
+        "docs/99_\u5386\u53f2/\u5165\u53e3\u6574\u7406_2026-10-28/STATUS.md",
+        "docs/archive/STATUS_\u81f32026-11-07.md",
+        "research/b-route/experience_bridge/runs/stage-two-continuous-20261101/result.md",
+        "research/b-route/project/HANDOFF.md",
+        "research/b-route/project/archive/2026-10-31_\u5efa\u6a21\u91cd\u65b0\u89c4\u5212/plan/01_\u672c\u8def\u89c4\u5212.md",
+        "research/b-route/project/plan/01_\u672c\u8def\u89c4\u5212.md",
+        "research/b-route/project/prompt-audit/\u5ba1\u67e5\u8303\u56f4\u4e0e\u63a5\u5165\u8bf4\u660e.md",
+        "research/b-route/project/runs/active-retrieval-natural-20261029/configuration-diagnostic.json",
+        "research/b-route/project/runs/active-retrieval-natural-20261029/result.md",
+        "research/b-route/project/runs/active-retrieval-natural-20261029/startup-evidence.json",
+        "research/b-route/project/runs/step-five-affordance-20261031/manifest.json",
+        "research/b-route/project/runs/step-five-agency-20261031/manifest.json",
+        "research/b-route/project/runs/step-five-grounded-action-20261031/manifest.json",
+        "research/b-route/project/runs/step-five-natural-20261031/manifest.json",
+        "research/b-route/project/runs/step-five-natural-20261031/result.md",
+        "research/b-route/project/runs/step-five-natural-live-20261031/manifest.json",
+        "research/b-route/project/runs/step-five-natural-live-20261031/result.md"
+      ]
+    },
+    {
+      "hash": "16af09512463c485778607a51ace29d04a9c9a04578650eeb60dd731fad3ee0b",
+      "length": 19,
+      "kind": "private_local_hostname",
+      "paths": [
+        "website/release/browser-preflight-20261001.md",
+        "website/validation/2026-09-30-static-preflight.md"
+      ]
+    },
+    {
+      "hash": "23821674e107634bc578d1987a7e3bab8a3f6899c4bc1717ef058091761e7712",
+      "length": 11,
+      "kind": "private_os_account_or_life_owner",
+      "paths": [
+        "docs/75_\u9a8c\u8bc1\u4e0e\u6d4b\u8bd5\u4f53\u7cfb/testgov6-external-register.tsv"
+      ]
+    },
+    {
+      "hash": "cf3201b1bbc440b10859192250176d84ae75b93ee0b8e4198fb988b38ed5828f",
+      "length": 7,
+      "kind": "private_session_operator",
+      "paths": [
+        "docs/75_\u9a8c\u8bc1\u4e0e\u6d4b\u8bd5\u4f53\u7cfb/testgov6-health-dashboard.md",
+        "docs/75_\u9a8c\u8bc1\u4e0e\u6d4b\u8bd5\u4f53\u7cfb/testgov6-metric-sources.tsv",
+        "docs/99_\u5386\u53f2/roadmap/\u8054\u5408\u5b9e\u65bd/N6_Claude\u63a5\u7ba1\u4ea4\u63a5_2026-09-29.md",
+        "docs/99_\u5386\u53f2/roadmap/\u8054\u5408\u5b9e\u65bd/\u5bf9\u8bdd\u4e3b\u94fe\u65bd\u5de5\u8bbe\u8ba1_2026-09-29.md"
+      ]
+    },
+    {
+      "hash": "76fd4550b99572bedbd221c97c696d871399e047c4d832fc586b537c0921d90e",
+      "length": 7,
+      "kind": "personal_name_in_explicit_account_field",
+      "paths": [
+        "docs/\u516c\u53f8\u4e0e\u6cbb\u7406/Focus\u533a\u57df\u65b9\u6848\u4e0e\u5e73\u53f0\u8d26\u6237\u4ea4\u63a5.md"
+      ]
+    },
+    {
+      "hash": "200cade45d8c16b1f7d6868d207079ca1da4a293af4e1c129acdd2bf16634046",
+      "length": 8,
+      "kind": "personal_name_in_explicit_account_field",
+      "paths": [
+        "docs/\u516c\u53f8\u4e0e\u6cbb\u7406/Focus\u533a\u57df\u65b9\u6848\u4e0e\u5e73\u53f0\u8d26\u6237\u4ea4\u63a5.md"
+      ]
+    }
+  ],
+  "private_identifier_tokens": [
+    {
+      "hash": "23821674e107634bc578d1987a7e3bab8a3f6899c4bc1717ef058091761e7712",
+      "length": 11,
+      "kind": "private_os_account_or_life_owner",
+      "paths": [
+        "docs/80_\u51b3\u5b9a\u4e0e\u8bc4\u4f30/\u8bc4\u4f30/4A_\u5b9e\u9645\u89c2\u5bdf\u56de\u62a5\u8fdb\u5165M5_2026-10-22.md",
+        "docs/80_\u51b3\u5b9a\u4e0e\u8bc4\u4f30/\u8bc4\u4f30/C_GameLLM\u6a21\u5757\u4e0e\u5168\u5c40\u8bbe\u8ba1\u8bc4\u4f30_2026-10-23.md",
+        "docs/80_\u51b3\u5b9a\u4e0e\u8bc4\u4f30/\u8bc4\u4f30/C_\u771f\u5b9e\u4e66\u9875\u4e0e\u4e2d\u56fd\u8c61\u68cb_2026-10-23.md",
+        "docs/80_\u51b3\u5b9a\u4e0e\u8bc4\u4f30/\u8bc4\u4f30/\u4e3b\u7ebf_4A\u9996\u9879_\u7ecf\u5386\u540e\u7528\u5b9e\u65bd\u8bf4\u660e_2026-10-29.md",
+        "docs/80_\u51b3\u5b9a\u4e0e\u8bc4\u4f30/\u8bc4\u4f30/\u5168\u4ed3\u6a21\u578b\u8f93\u5165_\u573a\u666f\u8bed\u4e49\u4fee\u590d_2026-10-24.md",
+        "docs/99_\u5386\u53f2/STATUS_\u81f32026-10-23_B\u8def\u5408\u5e76.md",
+        "docs/99_\u5386\u53f2/roadmap/\u8054\u5408\u5b9e\u65bd/N6_Claude\u63a5\u7ba1\u4ea4\u63a5_2026-09-29.md",
+        "docs/99_\u5386\u53f2/roadmap/\u8054\u5408\u5b9e\u65bd/P8_\u6a21\u578b\u8f93\u51fa\u9884\u7b97\u4e0e\u771f\u5b9e\u4f1a\u8bdd\u53d6\u8bc1_2026-10-03.md",
+        "docs/99_\u5386\u53f2/roadmap/\u8054\u5408\u5b9e\u65bd/\u53cc\u4f1a\u8bdd\u5206\u5de5\u4e0e\u540c\u6b65_2026-10-02.md",
+        "docs/99_\u5386\u53f2/roadmap/\u8054\u5408\u5b9e\u65bd/\u5df2\u77e5\u95ee\u9898.md",
+        "docs/99_\u5386\u53f2/roadmap/\u8054\u5408\u5b9e\u65bd/\u7b2c8\u6b65_P8_W6\u7d2f\u8ba1\u9a8c\u6536_2026-10-03.md",
+        "docs/99_\u5386\u53f2/\u5165\u53e3\u6574\u7406_2026-10-28/STATUS.md",
+        "docs/archive/STATUS_\u81f32026-11-07.md",
+        "research/b-route/experience_bridge/runs/stage-two-continuous-20261101/result.md",
+        "research/b-route/project/HANDOFF.md",
+        "research/b-route/project/archive/2026-10-31_\u5efa\u6a21\u91cd\u65b0\u89c4\u5212/plan/01_\u672c\u8def\u89c4\u5212.md",
+        "research/b-route/project/plan/01_\u672c\u8def\u89c4\u5212.md",
+        "research/b-route/project/prompt-audit/\u5ba1\u67e5\u8303\u56f4\u4e0e\u63a5\u5165\u8bf4\u660e.md",
+        "research/b-route/project/runs/active-retrieval-natural-20261029/configuration-diagnostic.json",
+        "research/b-route/project/runs/active-retrieval-natural-20261029/result.md",
+        "research/b-route/project/runs/active-retrieval-natural-20261029/startup-evidence.json",
+        "research/b-route/project/runs/step-five-affordance-20261031/manifest.json",
+        "research/b-route/project/runs/step-five-agency-20261031/manifest.json",
+        "research/b-route/project/runs/step-five-grounded-action-20261031/manifest.json",
+        "research/b-route/project/runs/step-five-natural-20261031/manifest.json",
+        "research/b-route/project/runs/step-five-natural-20261031/result.md",
+        "research/b-route/project/runs/step-five-natural-live-20261031/manifest.json",
+        "research/b-route/project/runs/step-five-natural-live-20261031/result.md"
+      ]
+    },
+    {
+      "hash": "16af09512463c485778607a51ace29d04a9c9a04578650eeb60dd731fad3ee0b",
+      "length": 19,
+      "kind": "private_local_hostname",
+      "paths": [
+        "website/release/browser-preflight-20261001.md",
+        "website/validation/2026-09-30-static-preflight.md"
+      ]
+    },
+    {
+      "hash": "23821674e107634bc578d1987a7e3bab8a3f6899c4bc1717ef058091761e7712",
+      "length": 11,
+      "kind": "private_os_account_or_life_owner",
+      "paths": [
+        "docs/75_\u9a8c\u8bc1\u4e0e\u6d4b\u8bd5\u4f53\u7cfb/testgov6-external-register.tsv"
+      ]
+    },
+    {
+      "hash": "cf3201b1bbc440b10859192250176d84ae75b93ee0b8e4198fb988b38ed5828f",
+      "length": 7,
+      "kind": "private_session_operator",
+      "paths": [
+        "docs/75_\u9a8c\u8bc1\u4e0e\u6d4b\u8bd5\u4f53\u7cfb/testgov6-health-dashboard.md",
+        "docs/75_\u9a8c\u8bc1\u4e0e\u6d4b\u8bd5\u4f53\u7cfb/testgov6-metric-sources.tsv",
+        "docs/99_\u5386\u53f2/roadmap/\u8054\u5408\u5b9e\u65bd/N6_Claude\u63a5\u7ba1\u4ea4\u63a5_2026-09-29.md",
+        "docs/99_\u5386\u53f2/roadmap/\u8054\u5408\u5b9e\u65bd/\u5bf9\u8bdd\u4e3b\u94fe\u65bd\u5de5\u8bbe\u8ba1_2026-09-29.md"
+      ]
+    }
+  ],
+  "fingerprint_algorithm": "hmac-sha256-v1",
+  "legacy_fingerprint_tokens": [
+    "a888032ca4745d863516b3d3a59b223d631cfabe04fa85591f251c229aff33de",
+    "f470bdd01ac54720f9e3c909460cd4aee39462dca3d05456efc891e033598468",
+    "0b4121cab1929255e7ac05fef9e7ba803007ee7d2afe89fdf2541d87729620e1",
+    "8e9e36cff75e88ee340856303da058e08a58c1b0b2e69f61cf322b88e1cd58dc",
+    "853fbe8d92041675577ecc4b1d1be3cddef986fa5bab5202e2284d2f565c259c",
+    "c92d126b63e74c5e901b361e36b179026c228e31143db00513ad0bb2a003a103",
+    "2229fcb449acba434a74573e42f6c60b4c8d4e017bd8fff9e899ea6118db1e79",
+    "2fcab318dd01363168825577e896bad9a87a6930186a76f762a3f732bc15f3bc",
+    "be76e23e0530f16ce23c8aeb4411ec73ded338b091d0389e0fd898b3641ff666",
+    "225c427446123680d3b6a4082c0da1b5c9489f7bb378529fa1bb3b2b8164d9d1",
+    "87fcdf0d723f21ce5b3af2f2da19b3b3d3e129e7ffd9626f8503cf0dea45a0bf",
+    "05a0f48bac5d0f2d56b4e676c4a7df8899aa0233d25df80aef47f2b1ab7cf8e8",
+    "1e11c4ca28f46a25fa86201fdd654127b3a73c66e57a03da512ed058ee4f5aec",
+    "eaa47bc7acc019859b7616209fd340ac00372f35908da270980878b048f63d6e"
+  ],
+  "repo_private_paths": {
+    "luckyboy19900916/owl-operations": {
+      "private_path_patterns": [
+        "archive/*/01-source/*.md",
+        "private-data/**",
+        "reports-local/**",
+        "local/**"
+      ],
+      "public_path_patterns": [
+        "archive/*/01-source/README.md"
+      ]
+    }
+  }
+}

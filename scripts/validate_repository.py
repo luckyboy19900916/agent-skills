@@ -164,7 +164,7 @@ def validate(root: Path = ROOT) -> None:
     assert (skill / "scripts" / "panel_manager.py").is_file()
     assert (skill / "scripts" / "contrast_manager.py").is_file()
     assert (skill / "scripts" / "spawn_adapter.py").is_file()
-    assert (root / "scripts" / "live_dispatch_eval.py").is_file()
+    assert (root / "tests" / "task-orchestrator" / "live_dispatch_eval.py").is_file()
     assert (skill / "prompts" / "runtime_relay.md").is_file()
     delegation = skill / "references" / "delegation.md"
     advanced = skill / "references" / "advanced-routing.md"
@@ -179,17 +179,17 @@ def validate(root: Path = ROOT) -> None:
     assert "## Contrast Run" in contracts_text
     assert "## Spawn Capability Record" in contracts_text
 
-    route_cases = json.loads((root / "tests" / "evals" / "route_cases.json").read_text(encoding="utf-8"))
+    route_cases = json.loads((root / "tests" / "task-orchestrator" / "evals" / "route_cases.json").read_text(encoding="utf-8"))
     assert all({"execution_mode", "runtime_channel", "lifecycle"} <= set(case["expected"])
                for case in route_cases)
-    route_schema = json.loads((root / "tests" / "evals" / "route_output.schema.json").read_text(encoding="utf-8"))
-    dispatch_cases = json.loads((root / "tests" / "evals" / "dispatch_cases.json").read_text(encoding="utf-8"))
+    route_schema = json.loads((root / "tests" / "task-orchestrator" / "evals" / "route_output.schema.json").read_text(encoding="utf-8"))
+    dispatch_cases = json.loads((root / "tests" / "task-orchestrator" / "evals" / "dispatch_cases.json").read_text(encoding="utf-8"))
     assert {case["expected_status"] for case in dispatch_cases} >= {"complete", "main_thread", "unsupported"}
-    dispatch_schema = json.loads((root / "tests" / "evals" / "dispatch_output.schema.json").read_text(encoding="utf-8"))
-    quality_cases = json.loads((root / "tests" / "evals" / "quality_cases.json").read_text(encoding="utf-8"))
+    dispatch_schema = json.loads((root / "tests" / "task-orchestrator" / "evals" / "dispatch_output.schema.json").read_text(encoding="utf-8"))
+    quality_cases = json.loads((root / "tests" / "task-orchestrator" / "evals" / "quality_cases.json").read_text(encoding="utf-8"))
     assert {case["name"] for case in quality_cases} == {
         "small_fix", "repository_assessment", "architecture_alternatives"}
-    assert (root / "scripts" / "quality_eval.py").is_file()
+    assert (root / "tests" / "task-orchestrator" / "quality_eval.py").is_file()
     unsupported_schema_keywords = {"allOf", "if", "then", "uniqueItems", "minLength", "maxLength", "maxItems"}
     def schema_keys(value):
         if isinstance(value, dict):
@@ -199,7 +199,7 @@ def validate(root: Path = ROOT) -> None:
         return set()
     assert not (schema_keys(route_schema) & unsupported_schema_keywords)
     assert not (schema_keys(dispatch_schema) & unsupported_schema_keywords)
-    role_cases = json.loads((root / "tests" / "evals" / "role_resolution_cases.json").read_text(encoding="utf-8"))
+    role_cases = json.loads((root / "tests" / "task-orchestrator" / "evals" / "role_resolution_cases.json").read_text(encoding="utf-8"))
     assert {case["role_id"] for case in role_cases} == set(roles)
 
     assert not list((root / "agents").glob("*.toml")) if (root / "agents").exists() else True

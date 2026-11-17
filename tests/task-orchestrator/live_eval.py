@@ -20,12 +20,13 @@ import route_reference
 try:
     import tomllib
 except ModuleNotFoundError:  # Python 3.9-3.10
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
     from _vendor import tomli as tomllib
 
 
-ROOT = Path(__file__).resolve().parents[1]
-CASES_PATH = ROOT / "tests" / "evals" / "route_cases.json"
-SCHEMA_PATH = ROOT / "tests" / "evals" / "route_output.schema.json"
+ROOT = Path(__file__).resolve().parents[2]
+CASES_PATH = ROOT / "tests" / "task-orchestrator" / "evals" / "route_cases.json"
+SCHEMA_PATH = ROOT / "tests" / "task-orchestrator" / "evals" / "route_output.schema.json"
 ROLES_PATH = ROOT / "skills" / "task-orchestrator" / "references" / "roles.toml"
 DEFAULT_RUN_ROOT = Path.home() / ".codex" / "offload-artifacts" / "orchestrator-live-eval"
 

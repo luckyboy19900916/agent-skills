@@ -7,11 +7,14 @@ Lifecycle: ACTIVE
 
 This repository is the source, release, installation, and lifecycle Owner for the agent Skills under `skills/`: `task-orchestrator`, `falsifiable-design-loop`, and the workflow Skills `screen-motion-qa`, `game-release-playtest`, and `concept-to-print`. It owns their invocation boundaries, routing and role contracts, managed installation copies, uninstall/restore behavior, and the dated evidence behind the workflow Skills.
 
+It is also the single place where these methods are improved. Product repositories (Sleep, Focus, Dot, ai-minigames) link to the Skills here and keep only their own product parameters and findings; they do not fork or rewrite a method. The long-term purpose is that the same methods carry from one product to many apps and games, so research on adapting them lives in `docs/research/`.
+
 ## User or Downstream Consumer
 
 - Codex and Claude Code users who install and invoke these Skills.
 - The Codex runtime that discovers installed Skill metadata and instructions.
 - Maintainers who publish, validate, migrate, or remove managed Skill installations.
+- Product repositories that link to these Skills as their working methods.
 
 ## Intended Outcome
 
@@ -26,7 +29,7 @@ This repository owns:
 - managed-copy consistency between source and installation;
 - atomic install, check, adoption, uninstall, backup, and restore semantics;
 - evaluation fixtures that make routing and lifecycle claims inspectable;
-- dated verification records under `docs/workflow-verification/` that justify each workflow Skill.
+- short evidence for each workflow Skill in `skills/<name>/references/evidence.md`, and the full dated records and research agenda in `docs/research/`.
 
 It does not own the Codex or Claude Code platforms, models, account permissions, user repositories, product findings discovered while running a workflow, or delegated work products. A Skill may narrow authority but cannot expand the user's request, platform permissions, write scope, or permission to create agents. Repository checks and evaluations do not by themselves prove that the Skills improve every real task.
 

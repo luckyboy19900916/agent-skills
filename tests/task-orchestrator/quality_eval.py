@@ -8,8 +8,8 @@ import json
 from pathlib import Path
 
 
-ROOT = Path(__file__).resolve().parents[1]
-CASES_PATH = ROOT / "tests" / "evals" / "quality_cases.json"
+ROOT = Path(__file__).resolve().parents[2]
+CASES_PATH = ROOT / "tests" / "task-orchestrator" / "evals" / "quality_cases.json"
 
 
 def load_cases() -> list[dict]:

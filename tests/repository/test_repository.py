@@ -1,0 +1,111 @@
+#!/usr/bin/env python3
+from __future__ import annotations
+
+import importlib.util
+import json
+import subprocess
+import sys
+import tempfile
+import threading
+import unittest
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(ROOT / "tests" / "task-orchestrator"))
+
+
+def load(name: str, path: Path):
+    spec = importlib.util.spec_from_file_location(name, path)
+    module = importlib.util.module_from_spec(spec)
+    assert spec.loader
+    spec.loader.exec_module(module)
+    return module
+
+
+installer = load("installer", ROOT / "scripts" / "install.py")
+validator = load("validator", ROOT / "scripts" / "validate_repository.py")
+
+class RepositoryValidationTests(unittest.TestCase):
+    def test_repository_contract(self):
+        validator.validate(ROOT)
+
+    def test_falsifiable_design_loop_is_explicit_only(self):
+        skill = (ROOT / "skills" / "falsifiable-design-loop" / "SKILL.md").read_text()
+        yaml = (ROOT / "skills" / "falsifiable-design-loop" / "agents" / "openai.yaml").read_text()
+        self.assertIn("Do not activate it from topic similarity alone", skill)
+        self.assertIn("allow_implicit_invocation: false", yaml)
+
+
+class InstallerTests(unittest.TestCase):
+    def test_install_preflight_preserves_unmanaged_target_and_accepts_default_depth(self):
+        with tempfile.TemporaryDirectory() as directory:
+            home = Path(directory); target = home / "skills" / "task-orchestrator"
+            target.mkdir(parents=True); (target / "SKILL.md").write_text("user owned\n")
+            with self.assertRaisesRegex(ValueError, "unmanaged targets"):
+                installer.install(ROOT, home)
+            self.assertEqual((target / "SKILL.md").read_text(), "user owned\n")
+            self.assertFalse(installer.manifest_path(home).exists())
+
+    def test_install_can_explicitly_adopt_existing_skill_with_backup(self):
+        with tempfile.TemporaryDirectory() as directory:
+            home = Path(directory); target = home / "skills" / "falsifiable-design-loop"
+            target.mkdir(parents=True); (target / "SKILL.md").write_text("user owned\n")
+            installer.install(ROOT, home, adopt_existing=True)
+            backups = list((home / "skill-installations" / "backups").glob("adopted-*/skills/falsifiable-design-loop/SKILL.md"))
+            self.assertEqual(len(backups), 1)
+            self.assertEqual(backups[0].read_text(), "user owned\n")
+            self.assertIn("Explicit-only", (target / "SKILL.md").read_text())
+
+    def test_install_uninstall_restore_preserves_unowned(self):
+        with tempfile.TemporaryDirectory() as directory:
+            home = Path(directory)
+            (home / "agents").mkdir()
+            (home / "agents" / "user.toml").write_text("name='user'\n")
+            (home / "config.toml").write_text("[agents]\nmax_depth = 1\n")
+            installer.install(ROOT, home)
+            installer.check(ROOT, home)
+            installer.uninstall(home)
+            installer.check_uninstalled(home)
+            state = installer.read_manifest(home)
+            backup = Path(state["backup_path"])
+            self.assertTrue((home / "agents" / "user.toml").exists())
+            installer.restore(home, backup)
+            installer.check(ROOT, home)
+            self.assertTrue((home / "agents" / "user.toml").exists())
+
+    def test_uninstall_rejects_modified_managed_file(self):
+        with tempfile.TemporaryDirectory() as directory:
+            home = Path(directory)
+            (home / "config.toml").write_text("[agents]\nmax_depth = 1\n")
+            installer.install(ROOT, home)
+            target = home / "skills" / "task-orchestrator" / "SKILL.md"
+            target.write_text(target.read_text() + "changed\n")
+            with self.assertRaisesRegex(ValueError, "modified managed skill"):
+                installer.uninstall(home)
+
+    def test_installed_resolver_carries_offline_toml_fallback(self):
+        with tempfile.TemporaryDirectory() as directory:
+            home = Path(directory)
+            (home / "config.toml").write_text("[agents]\nmax_depth = 1\n")
+            installer.install(ROOT, home)
+            scripts = home / "skills" / "task-orchestrator" / "scripts"
+            self.assertTrue((scripts / "_vendor" / "tomli" / "LICENSE").is_file())
+            import_probe = subprocess.run(
+                [sys.executable, "-c",
+                 "import sys; sys.path.insert(0, sys.argv[1]); from _vendor import tomli; "
+                 "assert tomli.loads('value = 1')['value'] == 1", str(scripts)],
+                text=True, capture_output=True,
+            )
+            self.assertEqual(import_probe.returncode, 0, import_probe.stderr)
+            resolver_probe = subprocess.run(
+                [sys.executable, str(scripts / "resolve_role.py"), "evidence_extractor", "--without-prompt"],
+                text=True, capture_output=True,
+            )
+            self.assertEqual(resolver_probe.returncode, 0, resolver_probe.stderr)
+            self.assertEqual(json.loads(resolver_probe.stdout)["role_id"], "evidence_extractor")
+
+
+if __name__ == "__main__":
+    unittest.main()

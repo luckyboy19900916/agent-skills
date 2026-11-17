@@ -11,8 +11,9 @@ import unittest
 from pathlib import Path
 
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(ROOT / "tests" / "task-orchestrator"))
 
 
 def load(name: str, path: Path):
@@ -23,21 +24,18 @@ def load(name: str, path: Path):
     return module
 
 
-router = load("route_reference", ROOT / "scripts" / "route_reference.py")
-installer = load("installer", ROOT / "scripts" / "install.py")
+router = load("route_reference", ROOT / "tests" / "task-orchestrator" / "route_reference.py")
 validator = load("validator", ROOT / "scripts" / "validate_repository.py")
-live_eval = load("live_eval", ROOT / "scripts" / "live_eval.py")
-live_dispatch_eval = load("live_dispatch_eval", ROOT / "scripts" / "live_dispatch_eval.py")
+live_dispatch_eval = load("live_dispatch_eval", ROOT / "tests" / "task-orchestrator" / "live_dispatch_eval.py")
 resolver = load("resolve_role", ROOT / "skills" / "task-orchestrator" / "scripts" / "resolve_role.py")
 spawn_adapter = load("spawn_adapter", ROOT / "skills" / "task-orchestrator" / "scripts" / "spawn_adapter.py")
 relay = load("relay_manager", ROOT / "skills" / "task-orchestrator" / "scripts" / "relay_manager.py")
 contrast_manager = load("contrast_manager", ROOT / "skills" / "task-orchestrator" / "scripts" / "contrast_manager.py")
 panel_manager = load("panel_manager", ROOT / "skills" / "task-orchestrator" / "scripts" / "panel_manager.py")
 
-
 class RoutingTests(unittest.TestCase):
     def test_reference_cases(self):
-        cases = json.loads((ROOT / "tests" / "evals" / "route_cases.json").read_text())
+        cases = json.loads((ROOT / "tests" / "task-orchestrator" / "evals" / "route_cases.json").read_text())
         for case in cases:
             with self.subTest(case["name"]):
                 self.assertEqual(router.route(case["input"]), case["expected"])
@@ -86,7 +84,7 @@ class RoutingTests(unittest.TestCase):
 
     def test_solution_contrast_allows_repeated_role(self):
         case = next(item["input"] for item in json.loads(
-            (ROOT / "tests" / "evals" / "route_cases.json").read_text())
+            (ROOT / "tests" / "task-orchestrator" / "evals" / "route_cases.json").read_text())
                     if item["name"] == "solution_contrast")
         choice = router.orchestration_choice(case)
         self.assertEqual(choice["execution_mode"], "contrast")
@@ -124,7 +122,7 @@ class RoutingTests(unittest.TestCase):
             self.assertFalse((ROOT / name / "SKILL.md").exists())
 
     def test_live_eval_schema_uses_supported_response_format_subset(self):
-        schema = json.loads((ROOT / "tests" / "evals" / "route_output.schema.json").read_text())
+        schema = json.loads((ROOT / "tests" / "task-orchestrator" / "evals" / "route_output.schema.json").read_text())
         def keys(value):
             if isinstance(value, dict):
                 return set(value) | set().union(*(keys(child) for child in value.values()))
@@ -163,7 +161,7 @@ class RoutingTests(unittest.TestCase):
             self.assertTrue(live_dispatch_eval.score_case(case, root)["passed"])
 
     def test_dispatch_eval_schema_uses_supported_response_format_subset(self):
-        schema = json.loads((ROOT / "tests" / "evals" / "dispatch_output.schema.json").read_text())
+        schema = json.loads((ROOT / "tests" / "task-orchestrator" / "evals" / "dispatch_output.schema.json").read_text())
         def keys(value):
             if isinstance(value, dict):
                 return set(value) | set().union(*(keys(child) for child in value.values()))
@@ -223,7 +221,7 @@ class SpawnAdapterTests(unittest.TestCase):
 
 class RoleResolutionTests(unittest.TestCase):
     def test_catalog_cases_resolve_to_advisory_runtime(self):
-        cases = json.loads((ROOT / "tests" / "evals" / "role_resolution_cases.json").read_text())
+        cases = json.loads((ROOT / "tests" / "task-orchestrator" / "evals" / "role_resolution_cases.json").read_text())
         for case in cases:
             with self.subTest(case["role_id"]):
                 result = resolver.resolve(case["role_id"], include_prompt=False)
@@ -569,87 +567,6 @@ class ContrastTests(unittest.TestCase):
                 panel_manager.create_panel("product_architecture", self.brief(), Path(directory), "../panel")
             with self.assertRaisesRegex(ValueError, "explicit authorization"):
                 panel_manager.create_panel("full_product_direction", self.brief(), Path(directory), "panel-3")
-
-
-class RepositoryValidationTests(unittest.TestCase):
-    def test_repository_contract(self):
-        validator.validate(ROOT)
-
-    def test_falsifiable_design_loop_is_explicit_only(self):
-        skill = (ROOT / "skills" / "falsifiable-design-loop" / "SKILL.md").read_text()
-        yaml = (ROOT / "skills" / "falsifiable-design-loop" / "agents" / "openai.yaml").read_text()
-        self.assertIn("Do not activate it from topic similarity alone", skill)
-        self.assertIn("allow_implicit_invocation: false", yaml)
-
-
-class InstallerTests(unittest.TestCase):
-    def test_install_preflight_preserves_unmanaged_target_and_accepts_default_depth(self):
-        with tempfile.TemporaryDirectory() as directory:
-            home = Path(directory); target = home / "skills" / "task-orchestrator"
-            target.mkdir(parents=True); (target / "SKILL.md").write_text("user owned\n")
-            with self.assertRaisesRegex(ValueError, "unmanaged targets"):
-                installer.install(ROOT, home)
-            self.assertEqual((target / "SKILL.md").read_text(), "user owned\n")
-            self.assertFalse(installer.manifest_path(home).exists())
-
-    def test_install_can_explicitly_adopt_existing_skill_with_backup(self):
-        with tempfile.TemporaryDirectory() as directory:
-            home = Path(directory); target = home / "skills" / "falsifiable-design-loop"
-            target.mkdir(parents=True); (target / "SKILL.md").write_text("user owned\n")
-            installer.install(ROOT, home, adopt_existing=True)
-            backups = list((home / "skill-installations" / "backups").glob("adopted-*/skills/falsifiable-design-loop/SKILL.md"))
-            self.assertEqual(len(backups), 1)
-            self.assertEqual(backups[0].read_text(), "user owned\n")
-            self.assertIn("Explicit-only", (target / "SKILL.md").read_text())
-
-    def test_install_uninstall_restore_preserves_unowned(self):
-        with tempfile.TemporaryDirectory() as directory:
-            home = Path(directory)
-            (home / "agents").mkdir()
-            (home / "agents" / "user.toml").write_text("name='user'\n")
-            (home / "config.toml").write_text("[agents]\nmax_depth = 1\n")
-            installer.install(ROOT, home)
-            installer.check(ROOT, home)
-            installer.uninstall(home)
-            installer.check_uninstalled(home)
-            state = installer.read_manifest(home)
-            backup = Path(state["backup_path"])
-            self.assertTrue((home / "agents" / "user.toml").exists())
-            installer.restore(home, backup)
-            installer.check(ROOT, home)
-            self.assertTrue((home / "agents" / "user.toml").exists())
-
-    def test_uninstall_rejects_modified_managed_file(self):
-        with tempfile.TemporaryDirectory() as directory:
-            home = Path(directory)
-            (home / "config.toml").write_text("[agents]\nmax_depth = 1\n")
-            installer.install(ROOT, home)
-            target = home / "skills" / "task-orchestrator" / "SKILL.md"
-            target.write_text(target.read_text() + "changed\n")
-            with self.assertRaisesRegex(ValueError, "modified managed skill"):
-                installer.uninstall(home)
-
-    def test_installed_resolver_carries_offline_toml_fallback(self):
-        with tempfile.TemporaryDirectory() as directory:
-            home = Path(directory)
-            (home / "config.toml").write_text("[agents]\nmax_depth = 1\n")
-            installer.install(ROOT, home)
-            scripts = home / "skills" / "task-orchestrator" / "scripts"
-            self.assertTrue((scripts / "_vendor" / "tomli" / "LICENSE").is_file())
-            import_probe = subprocess.run(
-                [sys.executable, "-c",
-                 "import sys; sys.path.insert(0, sys.argv[1]); from _vendor import tomli; "
-                 "assert tomli.loads('value = 1')['value'] == 1", str(scripts)],
-                text=True, capture_output=True,
-            )
-            self.assertEqual(import_probe.returncode, 0, import_probe.stderr)
-            resolver_probe = subprocess.run(
-                [sys.executable, str(scripts / "resolve_role.py"), "evidence_extractor", "--without-prompt"],
-                text=True, capture_output=True,
-            )
-            self.assertEqual(resolver_probe.returncode, 0, resolver_probe.stderr)
-            self.assertEqual(json.loads(resolver_probe.stdout)["role_id"], "evidence_extractor")
-
 
 if __name__ == "__main__":
     unittest.main()

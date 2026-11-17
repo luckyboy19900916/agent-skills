@@ -16,9 +16,9 @@ from pathlib import Path
 from typing import Any
 
 
-ROOT = Path(__file__).resolve().parents[1]
-CASES_PATH = ROOT / "tests" / "evals" / "dispatch_cases.json"
-SCHEMA_PATH = ROOT / "tests" / "evals" / "dispatch_output.schema.json"
+ROOT = Path(__file__).resolve().parents[2]
+CASES_PATH = ROOT / "tests" / "task-orchestrator" / "evals" / "dispatch_cases.json"
+SCHEMA_PATH = ROOT / "tests" / "task-orchestrator" / "evals" / "dispatch_output.schema.json"
 DEFAULT_RUN_ROOT = Path.home() / ".codex" / "offload-artifacts" / "orchestrator-dispatch-eval"
 
 

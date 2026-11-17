@@ -7,6 +7,7 @@
 | 日期 | 内容 |
 | --- | --- |
 | 2026-11-17 | [三条官方工作流的实测核验](2026-11-17-official-workflow-trials.md)：App 画面与动效、网页游戏试玩、概念图到 3D 打印 |
+| 2026-11-17 | [复刻官方完整流程](2026-11-17-official-pipeline-replication.md)：Product Design 全链路用在 Sleep 首页，sprite-pipeline 加 game-playtest 用在 Hootnest 扑翼 |
 
 ## 下一步：适配到各产品
 
@@ -14,9 +15,9 @@
 
 | 产品 | 方法 | 要补的 |
 | --- | --- | --- |
-| Sleep（像素睡前 App） | screen-motion-qa | 六屏的固定状态和源图清单；把 PRODUCT §7.5、§9.0–§9.2.1 整理成可直接放进提示的约束段 |
-| Focus（Expo App） | screen-motion-qa | 以 V2「灯下」为源目标；三端（Web、iOS、Android）各自的截图入口 |
-| ai-minigames（网页小游戏） | game-release-playtest | 每个游戏首次使用时的校准；和仓内 `game-dev-workflow` 的发布门禁怎么衔接 |
+| Sleep（像素睡前 App） | screen-motion-qa、app-design-pipeline | 首页已跑完全链路；面板动效和安卓模糊待真机；其余七屏按审计结果排队。把 PRODUCT §7.5、§9.0–§9.2.1 整理成可直接放进提示的约束段 |
+| Focus（Expo App） | screen-motion-qa | 以 V2「灯下」为源目标；三端（Web、iOS、Android）各自的截图入口。不用 app-design-pipeline：「灯下」禁止重设计 |
+| ai-minigames（网页小游戏） | game-release-playtest、sprite-animation-pipeline | 每个游戏首次使用时的校准；和仓内 `game-dev-workflow` 的发布门禁怎么衔接；Hootnest 商店封面和视频换成扑翼；game-ui-frontend 审各游戏 HUD 尚未试 |
 | Dot（陪伴硬件） | concept-to-print | 眉额、耳尖等特征门禁的量法和容差；切片器报告；有机外壳的 CAD 曲面重建（付费，由用户决定） |
 
 ## 下一步：批量生产

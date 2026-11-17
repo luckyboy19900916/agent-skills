@@ -1,0 +1,7 @@
+interface:
+  display_name: "界面设计全流程"
+  short_description: "审计真实旅程、按产品规则出三个方向、盲评选定、在真实客户端实现，design-qa 清零 P0–P2"
+  default_prompt: "Use $app-design-pipeline to raise the taste of this app screen: audit, three directions, blind pick, implement, and gate with design-qa."
+
+policy:
+  allow_implicit_invocation: false

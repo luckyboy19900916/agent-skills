@@ -1,0 +1,7 @@
+interface:
+  display_name: "精灵动画流程"
+  short_description: "从游戏原图一次生成整条帧、按不动的部位对齐、照原流程烘焙、在真实构建里逐格核对并独立评审"
+  default_prompt: "Use $sprite-animation-pipeline to add this short sprite animation to the game: one-strip generation from the shipped sprite, anchor registration, bake, step-check in the real build, independent review."
+
+policy:
+  allow_implicit_invocation: false

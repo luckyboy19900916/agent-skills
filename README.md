@@ -9,7 +9,9 @@ This repository is the single home of our working methods. Product repositories 
 | [task-orchestrator](skills/task-orchestrator/SKILL.md) | implicit, lightweight | Decides whether work stays in the main thread or is delegated, and with which role and runtime | [docs](docs/task-orchestrator/README.md) |
 | [falsifiable-design-loop](skills/falsifiable-design-loop/SKILL.md) | explicit only | Turns subjective design or tuning claims into falsifiable, replayable acceptance | |
 | [screen-motion-qa](skills/screen-motion-qa/SKILL.md) | explicit only | Reviews app screens and transitions against the source design and the product's aesthetic rules | [evidence](skills/screen-motion-qa/references/evidence.md) |
+| [app-design-pipeline](skills/app-design-pipeline/SKILL.md) | explicit only | Raises the taste of an existing app screen: audit, three image directions, blind pick, implement in the real client, design-qa gate | [evidence](skills/app-design-pipeline/references/evidence.md) |
 | [game-release-playtest](skills/game-release-playtest/SKILL.md) | explicit only | Has an independent agent play a browser game build like a player before release | [evidence](skills/game-release-playtest/references/evidence.md) |
+| [sprite-animation-pipeline](skills/sprite-animation-pipeline/SKILL.md) | explicit only | Adds a short 2D sprite animation to a shipped browser game: one-strip generation from the shipped sprite, anchor registration, bake, step-check in the real build | [evidence](skills/sprite-animation-pipeline/references/evidence.md) |
 | [concept-to-print](skills/concept-to-print/SKILL.md) | explicit only | Takes an approved concept image to a gated, printable 3D model and drawings | [evidence](skills/concept-to-print/references/evidence.md) |
 
 ## Layout

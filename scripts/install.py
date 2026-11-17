@@ -22,7 +22,7 @@ except ModuleNotFoundError:  # Python 3.9-3.10
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SKILLS = ("task-orchestrator", "falsifiable-design-loop")
+SKILLS = ("task-orchestrator", "falsifiable-design-loop", "screen-motion-qa", "game-release-playtest", "concept-to-print")
 INSTALLER_VERSION = 17
 VALIDATOR_VERSION = 17  # must match validate_repository.py
 
@@ -87,7 +87,7 @@ def read_manifest(home: Path) -> dict[str, Any]:
 
 
 def source_inventory(root: Path) -> tuple[dict[str, str], dict[str, str]]:
-    skills = {name: digest(root / name) for name in SKILLS}
+    skills = {name: digest(root / "skills" / name) for name in SKILLS}
     agents = {path.name: digest(path) for path in sorted((root / "agents").glob("*.toml"))}
     return skills, agents
 
@@ -220,7 +220,7 @@ def install(root: Path, home: Path, adopt_existing: bool = False) -> None:
         if target.exists():
             shutil.rmtree(target)
     for name in SKILLS:
-        atomic_tree(root / name, home / "skills" / name)
+        atomic_tree(root / "skills" / name, home / "skills" / name)
     for name in previous_agents - set(agents):
         (home / "agents" / name).unlink(missing_ok=True)
     for name in agents:

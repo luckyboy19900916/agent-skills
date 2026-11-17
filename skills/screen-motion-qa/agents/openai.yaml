@@ -1,0 +1,7 @@
+interface:
+  display_name: "画面与动效评审"
+  short_description: "固定状态截图、同框对照、逐帧条带，加产品审美准则做独立评审"
+  default_prompt: "Use $screen-motion-qa to review these screens and transitions against the source design and the product's aesthetic rules."
+
+policy:
+  allow_implicit_invocation: false

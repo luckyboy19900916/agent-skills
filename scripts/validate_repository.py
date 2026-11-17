@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate the Task Orchestrator package and its local references."""
+"""Validate the agent Skills and their local references."""
 
 from __future__ import annotations
 
@@ -19,10 +19,10 @@ ROOT = Path(__file__).resolve().parents[1]
 VALIDATOR_VERSION = 17
 OLD_SKILLS = ("task-router", "expert-role-router", "context-offload-router", "sol-ultra-handoff")
 REMOVED_FILES = (
-    "task-orchestrator/references/expert-roles.md",
-    "task-orchestrator/references/models.toml",
-    "task-orchestrator/scripts/thread_registry.py",
-    "task-orchestrator/scripts/worker_guard.py",
+    "skills/task-orchestrator/references/expert-roles.md",
+    "skills/task-orchestrator/references/models.toml",
+    "skills/task-orchestrator/scripts/thread_registry.py",
+    "skills/task-orchestrator/scripts/worker_guard.py",
     "tests/evals/expert_thread_cases.json",
 )
 REQUIRED_ROLES = {
@@ -62,7 +62,7 @@ def validate_markdown_links(root: Path) -> None:
 def validate(root: Path = ROOT) -> None:
     if sys.flags.optimize:
         raise RuntimeError("repository validation cannot run with Python -O")
-    skill = root / "task-orchestrator"
+    skill = root / "skills" / "task-orchestrator"
     text = (skill / "SKILL.md").read_text(encoding="utf-8")
     assert text.startswith("---\nname: task-orchestrator\n")
     for mode in ("main_thread", "single_sidecar", "parallel_evidence", "evidence_judgment_pipeline",
@@ -87,13 +87,26 @@ def validate(root: Path = ROOT) -> None:
     assert "policy:\n" in yaml
     assert "allow_implicit_invocation: true" in yaml
 
-    falsifiable = root / "falsifiable-design-loop"
+    falsifiable = root / "skills" / "falsifiable-design-loop"
     falsifiable_text = (falsifiable / "SKILL.md").read_text(encoding="utf-8")
     assert falsifiable_text.startswith("---\nname: falsifiable-design-loop\n")
     assert "Use this Skill only when the user explicitly invokes" in falsifiable_text
     assert "Do not activate it from topic similarity alone" in falsifiable_text
     falsifiable_yaml = (falsifiable / "agents" / "openai.yaml").read_text(encoding="utf-8")
     assert "allow_implicit_invocation: false" in falsifiable_yaml
+
+    installed = next(node.value for node in ast.parse((root / "scripts" / "install.py").read_text(encoding="utf-8")).body
+                     if isinstance(node, ast.Assign) and getattr(node.targets[0], "id", "") == "SKILLS")
+    managed = {element.value for element in installed.elts}
+    folders = {path.name for path in (root / "skills").iterdir() if path.is_dir()}
+    assert managed == folders, f"installer SKILLS and skills/ folders differ: {sorted(managed ^ folders)}"
+    for name in sorted(folders):
+        skill_text = (root / "skills" / name / "SKILL.md").read_text(encoding="utf-8")
+        assert skill_text.startswith(f"---\nname: {name}\ndescription: "), name
+        skill_yaml = (root / "skills" / name / "agents" / "openai.yaml").read_text(encoding="utf-8")
+        assert skill_yaml.startswith("interface:\n") and "policy:\n" in skill_yaml, name
+        if name != "task-orchestrator":
+            assert "allow_implicit_invocation: false" in skill_yaml, f"{name} must be explicit-only"
 
     roles_path = skill / "references" / "roles.toml"
     with roles_path.open("rb") as handle:
@@ -191,7 +204,7 @@ def validate(root: Path = ROOT) -> None:
 
     assert not list((root / "agents").glob("*.toml")) if (root / "agents").exists() else True
     for name in OLD_SKILLS:
-        assert not (root / name / "SKILL.md").exists(), f"legacy skill still present: {name}"
+        assert not (root / "skills" / name / "SKILL.md").exists(), f"legacy skill still present: {name}"
     for relative in REMOVED_FILES:
         assert not (root / relative).exists(), f"removed contract still present: {relative}"
 
@@ -207,7 +220,7 @@ def main() -> int:
     if sys.flags.optimize:
         raise SystemExit("repository validation must run without Python -O because assertions are safety checks")
     validate()
-    print("task orchestrator repository validation passed")
+    print("agent skills repository validation passed")
     return 0
 
 

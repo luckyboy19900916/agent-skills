@@ -28,11 +28,11 @@ installer = load("installer", ROOT / "scripts" / "install.py")
 validator = load("validator", ROOT / "scripts" / "validate_repository.py")
 live_eval = load("live_eval", ROOT / "scripts" / "live_eval.py")
 live_dispatch_eval = load("live_dispatch_eval", ROOT / "scripts" / "live_dispatch_eval.py")
-resolver = load("resolve_role", ROOT / "task-orchestrator" / "scripts" / "resolve_role.py")
-spawn_adapter = load("spawn_adapter", ROOT / "task-orchestrator" / "scripts" / "spawn_adapter.py")
-relay = load("relay_manager", ROOT / "task-orchestrator" / "scripts" / "relay_manager.py")
-contrast_manager = load("contrast_manager", ROOT / "task-orchestrator" / "scripts" / "contrast_manager.py")
-panel_manager = load("panel_manager", ROOT / "task-orchestrator" / "scripts" / "panel_manager.py")
+resolver = load("resolve_role", ROOT / "skills" / "task-orchestrator" / "scripts" / "resolve_role.py")
+spawn_adapter = load("spawn_adapter", ROOT / "skills" / "task-orchestrator" / "scripts" / "spawn_adapter.py")
+relay = load("relay_manager", ROOT / "skills" / "task-orchestrator" / "scripts" / "relay_manager.py")
+contrast_manager = load("contrast_manager", ROOT / "skills" / "task-orchestrator" / "scripts" / "contrast_manager.py")
+panel_manager = load("panel_manager", ROOT / "skills" / "task-orchestrator" / "scripts" / "panel_manager.py")
 
 
 class RoutingTests(unittest.TestCase):
@@ -102,13 +102,13 @@ class RoutingTests(unittest.TestCase):
                                                 "action": "rerun_tests"}))
 
     def test_orchestrator_is_implicit_and_uses_supported_context_field(self):
-        yaml = (ROOT / "task-orchestrator" / "agents" / "openai.yaml").read_text()
-        package = "\n".join(path.read_text() for path in (ROOT / "task-orchestrator").rglob("*") if path.is_file())
+        yaml = (ROOT / "skills" / "task-orchestrator" / "agents" / "openai.yaml").read_text()
+        package = "\n".join(path.read_text() for path in (ROOT / "skills" / "task-orchestrator").rglob("*") if path.is_file() and "__pycache__" not in path.parts)
         self.assertIn("allow_implicit_invocation: true", yaml)
         self.assertIn("strengthen it or add an independent trajectory", yaml)
         self.assertIn("fork_context: false", package)
         self.assertIn('fork_turns="none"', package)
-        skill = (ROOT / "task-orchestrator" / "SKILL.md").read_text()
+        skill = (ROOT / "skills" / "task-orchestrator" / "SKILL.md").read_text()
         self.assertIn("## Light Ignition", skill)
         self.assertIn("## Checkpoints", skill)
         self.assertIn("## Load On Demand", skill)
@@ -499,7 +499,7 @@ class RuntimeRelayTests(unittest.TestCase):
             self.assertFalse(Path(job["manifest_path"]).exists())
 
     def test_relay_manager_loads_as_external_module(self):
-        script = ROOT / "task-orchestrator" / "scripts" / "relay_manager.py"
+        script = ROOT / "skills" / "task-orchestrator" / "scripts" / "relay_manager.py"
         probe = subprocess.run([sys.executable, "-c",
              "import importlib.util,sys; p=sys.argv[1]; s=importlib.util.spec_from_file_location('relay_probe',p); "
              "m=importlib.util.module_from_spec(s); s.loader.exec_module(m); assert m.SCHEMA_VERSION == 2",
@@ -576,8 +576,8 @@ class RepositoryValidationTests(unittest.TestCase):
         validator.validate(ROOT)
 
     def test_falsifiable_design_loop_is_explicit_only(self):
-        skill = (ROOT / "falsifiable-design-loop" / "SKILL.md").read_text()
-        yaml = (ROOT / "falsifiable-design-loop" / "agents" / "openai.yaml").read_text()
+        skill = (ROOT / "skills" / "falsifiable-design-loop" / "SKILL.md").read_text()
+        yaml = (ROOT / "skills" / "falsifiable-design-loop" / "agents" / "openai.yaml").read_text()
         self.assertIn("Do not activate it from topic similarity alone", skill)
         self.assertIn("allow_implicit_invocation: false", yaml)
 

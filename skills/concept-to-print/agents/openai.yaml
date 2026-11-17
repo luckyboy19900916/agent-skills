@@ -1,0 +1,7 @@
+interface:
+  display_name: "概念图到 3D 打印"
+  short_description: "量参照、脚本建模、每轮轮廓门禁、特征门禁、素模盲评、图纸与可打印检查"
+  default_prompt: "Use $concept-to-print to turn this approved concept image into a printable model with drawings."
+
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,55 @@
+---
+name: screen-motion-qa
+description: "Explicit-only visual and motion QA for app screens (画面与动效评审): pinned-state screenshots, source-versus-implementation side-by-side review with the product's own aesthetic rules, frame strips for transitions, an independent blind reviewer, and a human recheck. Use only when the user invokes $screen-motion-qa or explicitly asks for screen or motion QA; do not activate implicitly."
+---
+
+# 画面与动效评审
+
+## 何时用
+
+- 判断已经实现的画面或转场，是否达到源设计和产品自己的审美准则。
+- 不用于生成新界面、代码正确性或真机性能。生成新界面用生成类 skill（如 Anthropic frontend-design），起稿前把产品的字体与动效规则写进提示。
+
+## 前提
+
+- 有源视觉目标：设计稿、概念图或已批准的帧。
+- 有产品约束原文：界面风格、审美准则、动效规则（例如 Sleep 的 PRODUCT §7.5、§9.0–§9.2.1）。
+- 能在本机打开真实产品表面：App 实际加载的页面或网页版，不是旁路原型页。
+
+## 流程
+
+1. **钉状态。** 每屏选一个代表时刻，并能复现（URL 参数、固定种子、步进到第 N 秒）。避开渐暗、云遮、载入淡入这类暗相；把状态写进评审提示。
+2. **截静帧。** 手机视口（如 390×844，DPR 1）。用 `scripts/pair.py` 拼成“左源图、右实现”的同框图，一屏一张。
+3. **截动效。** 用 `scripts/frames.mjs` 触发动作，每 0.1–0.2 秒截一帧；用 `scripts/strip.py` 做整屏条带和局部原尺寸条带，每格标相对时间。帧率和缓动曲线另用录屏判断。
+4. **独立评审。** 交给另一个模型，只读、空工作目录。提示由四部分组成：
+   - OpenAI design-qa 的 SKILL.md 和 references/qa-rubric.md 原文（[openai/plugins](https://github.com/openai/plugins) 的 `plugins/product-design/skills/design-qa/`）；
+   - 产品约束原文；
+   - 截图状态说明；
+   - 输出要求：P0–P3、位置、证据、影响、修法，每屏 passed 或 blocked。
+   不要给已知问题清单，否则量不出它自己找到了什么。
+5. **人工复核。** 逐条看图：
+   - 剔除截图状态造成的问题；
+   - 剔除产品有意的改动；
+   - 补上模型抓不到的一类：源图本身就不够好，或整体偏软、偏闷、倒影过实这类审美判断。
+6. **修改后同状态重截、再审**，直到没有 P0–P2。最后由产品负责人在真机上批准。
+
+## 输出
+
+- 每条问题：级别、位置、证据（截图或帧时间）、影响、修法、是否已人工复核。
+- 每屏 passed 或 blocked。
+- 未测项单列，不写成通过。
+
+## 实测依据（2026-11-17，Sleep 六屏）
+
+| 条件 | 结果 |
+| --- | --- |
+| 只给官方 skill，截图落在暗相 | 10 条里 5 条把有意改动当偏差；2 条 P1 来自截图状态 |
+| 加产品约束，截图固定在第 10 秒常态 | 已知 9 条静态问题命中 3、部分命中 1；新问题 4 条属实；产品意图误报 0 |
+| 动效条带加动效规则 | 找出“瞬移”和“碎点溶解”两条 P1 |
+
+两轮都没抓到：背景偏软、前景过重、倒影过实，以及源图本身带的问题。完整记录见 [2026-11-17 实测](../../docs/workflow-verification/2026-11-17.md)。
+
+## 常见坑
+
+- 页面没声明 utf-8，本地 http 服务下中文会变乱码；先确认截的是 App 实际加载的页面。
+- 一台 8 GB 的机器同时跑多个浏览器和模型会被 OOM 杀掉，一次跑一份。

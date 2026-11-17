@@ -26,7 +26,7 @@ except ModuleNotFoundError:  # Python 3.9-3.10
 ROOT = Path(__file__).resolve().parents[1]
 CASES_PATH = ROOT / "tests" / "evals" / "route_cases.json"
 SCHEMA_PATH = ROOT / "tests" / "evals" / "route_output.schema.json"
-ROLES_PATH = ROOT / "task-orchestrator" / "references" / "roles.toml"
+ROLES_PATH = ROOT / "skills" / "task-orchestrator" / "references" / "roles.toml"
 DEFAULT_RUN_ROOT = Path.home() / ".codex" / "offload-artifacts" / "orchestrator-live-eval"
 
 

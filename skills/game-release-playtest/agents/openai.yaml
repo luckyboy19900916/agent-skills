@@ -1,0 +1,7 @@
+interface:
+  display_name: "发布前试玩"
+  short_description: "独立代理像玩家一样试玩生产构建，手机加桌面，必须看截图，可注入缺陷校准"
+  default_prompt: "Use $game-release-playtest to playtest this browser game build before release."
+
+policy:
+  allow_implicit_invocation: false

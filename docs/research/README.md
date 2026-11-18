@@ -16,7 +16,7 @@
 | 产品 | 方法 | 要补的 |
 | --- | --- | --- |
 | Sleep（像素睡前 App） | screen-motion-qa、app-design-pipeline | 首页已跑完全链路；面板动效和安卓模糊待真机；其余七屏按审计结果排队。把 PRODUCT §7.5、§9.0–§9.2.1 整理成可直接放进提示的约束段 |
-| Focus（Expo App） | screen-motion-qa、app-design-pipeline | 「灯下」概念图包拷到工作机后，按 59 屏做图对图门禁（2026-11-17 只能做规则审计）；动效用冻结时间读数值的方法对照 `motion-lab.html` 和 190ms 退场表，RN Animated 用 `frames.mjs --step` 冻结时钟逐帧，2026-11-18 在来往开合上验证可用。「灯下」是基准不是禁令：重设计先改规格、用户确认（Focus ADR-0048），再用 app-design-pipeline |
+| Focus（Expo App） | screen-motion-qa、app-design-pipeline | 「灯下」概念图包 2026-11-18 已在工作机，按 59 屏做图对图门禁（11-17 只能做规则审计）；概念图可优化（Focus ADR-0050）；动效用冻结时间读数值的方法对照 `motion-lab.html` 和 190ms 退场表，RN Animated 用 `frames.mjs --step` 冻结时钟逐帧，2026-11-18 在来往开合上验证可用。「灯下」是基准不是禁令：重设计先改规格、用户确认（Focus ADR-0048），再用 app-design-pipeline |
 | ai-minigames（网页小游戏） | game-release-playtest、sprite-animation-pipeline | 每个游戏首次使用时的校准；和仓内 `game-dev-workflow` 的发布门禁怎么衔接；Hootnest 商店封面和视频换成扑翼；game-ui-frontend 审各游戏 HUD 尚未试 |
 | Dot（陪伴硬件） | concept-to-print | 眉额、耳尖等特征门禁的量法和容差；12 件套拼盘要更大内存的机器（切片报告 2026-11-17 已补）；有机外壳的 CAD 曲面重建（付费，由用户决定） |
 

@@ -21,6 +21,9 @@ description: "Explicit-only visual and motion QA for app screens (画面与动�
 1. **钉状态。** 每屏选一个代表时刻，并能复现（URL 参数、固定种子、步进到第 N 秒）。避开渐暗、云遮、载入淡入这类暗相；把状态写进评审提示。
 2. **截静帧。** 手机视口（如 390×844，DPR 1）。用 `scripts/pair.py` 拼成“左源图、右实现”的同框图，一屏一张。
 3. **截动效。** 用 `scripts/frames.mjs` 触发动作，每 0.1–0.2 秒截一帧；用 `scripts/strip.py` 做整屏条带和局部原尺寸条带，每格标相对时间。帧率和缓动曲线另用录屏判断。
+   - 由 JS 驱动的动画（`requestAnimationFrame`、React Native Animated 在 Web 上）加 `--step 50`：冻结页面时钟，每格推进 50 毫秒。软件渲染下实时截图每秒只有几帧，看起来像跳变。
+   - 两个陷阱：时钟要在页面加载前装上，因为有的 App 启动时就保存了 `Date`（例如演示用的时间平移）；装上后时钟仍按真实时间走，要先暂停再步进。脚本已处理这两点。
+   - CSS 过渡和 Web Animations 不受这个时钟控制，仍按原方法截。
 4. **独立评审。** 交给另一个模型，只读、空工作目录。提示由四部分组成：
    - OpenAI design-qa 的 SKILL.md 和 references/qa-rubric.md 原文（[openai/plugins](https://github.com/openai/plugins) 的 `plugins/product-design/skills/design-qa/`）；
    - 产品约束原文；

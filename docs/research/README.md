@@ -16,9 +16,9 @@
 | 产品 | 方法 | 要补的 |
 | --- | --- | --- |
 | Sleep（像素睡前 App） | screen-motion-qa、app-design-pipeline | 首页已跑完全链路；面板动效和安卓模糊待真机；其余七屏按审计结果排队。把 PRODUCT §7.5、§9.0–§9.2.1 整理成可直接放进提示的约束段 |
-| Focus（Expo App） | screen-motion-qa | 以 V2「灯下」为源目标；三端（Web、iOS、Android）各自的截图入口。不用 app-design-pipeline：「灯下」禁止重设计 |
+| Focus（Expo App） | screen-motion-qa、app-design-pipeline | 「灯下」概念图包拷到工作机后，按 59 屏做图对图门禁（2026-11-17 只能做规则审计）；动效用冻结时间读数值的方法对照 `motion-lab.html` 和 190ms 退场表，RN Animated 的冻结方法未验证。「灯下」是基准不是禁令：重设计先改规格、用户确认（Focus ADR-0048），再用 app-design-pipeline |
 | ai-minigames（网页小游戏） | game-release-playtest、sprite-animation-pipeline | 每个游戏首次使用时的校准；和仓内 `game-dev-workflow` 的发布门禁怎么衔接；Hootnest 商店封面和视频换成扑翼；game-ui-frontend 审各游戏 HUD 尚未试 |
-| Dot（陪伴硬件） | concept-to-print | 眉额、耳尖等特征门禁的量法和容差；切片器报告；有机外壳的 CAD 曲面重建（付费，由用户决定） |
+| Dot（陪伴硬件） | concept-to-print | 眉额、耳尖等特征门禁的量法和容差；12 件套拼盘要更大内存的机器（切片报告 2026-11-17 已补）；有机外壳的 CAD 曲面重建（付费，由用户决定） |
 
 ## 下一步：批量生产
 

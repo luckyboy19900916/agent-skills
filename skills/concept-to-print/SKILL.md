@@ -37,6 +37,8 @@ description: "Explicit-only route from an approved product concept image to a pr
 8. **可打印检查。**
    - `scripts/overhang.py` 只是估算超过 45° 的悬垂面积；
    - 支撑、打印时间、耗材要用切片器 CLI（如 PrusaSlicer）出报告。
+   - Blender 无头构建加 `--python-exit-code 1`：不加时脚本报错也返回 0，看起来像成功。
+   - 大网格构建和拼盘很吃内存（Dot v8 构建峰值 4.2 GB、拼盘超过 5.6 GB）。8 GB 机器上把重任务设为内存不足时先被杀（`oom_score_adj` 1000），以免连累别的进程。
 9. **打样**，由用户看实物。
 
 ## 为什么这样做

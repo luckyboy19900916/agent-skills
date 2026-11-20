@@ -23,6 +23,8 @@ A repeated result includes the case's numeric metrics plus the following fields.
 python3 tests/task-orchestrator/quality_eval.py --score RUN_ROOT --require-comparison
 ```
 
+Use a JSONL session trace. Codex exec emits `thread.started` (with `thread_id`) and `turn.completed`. An exporter for another runner can map its observed lifecycle events to `{"type":"run.started","run_id":"…"}` and `{"type":"run.completed","run_id":"…"}`, preserving the underlying event evidence for review. Export failures as `run.failed`. The scorer checks that the trace identifies the declared session and records completion. Never manufacture lifecycle events from self-reported scores.
+
 The scorer verifies nonempty local evidence files against their hashes, rejects reused session IDs and trace bytes, and permits identical deliverables from separate runs. Live runs require measured positive wall time and token usage. Zero is valid for quality and defect metrics. Inspect `problems` for invalid metrics, `evidence_problems` for missing run evidence, and `pairing_problems` for unmatched repeats or controls. `evidence_verified` can pass for a single evidenced repeat even when comparison is ineligible. Without the strict flag, the exit code continues to report numeric completeness.
 
 A passing gate permits describing the supplied runs. Review trace provenance, whether controls were actually applied, rubric judgments, sample size and uncertainty before drawing a conclusion about a workflow.

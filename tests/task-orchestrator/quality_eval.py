@@ -31,7 +31,7 @@ def read_metrics(path: Path, required: list[str]) -> dict:
     return value
 
 
-def artifact_digest(directory: Path, item: object) -> str:
+def verified_artifact(directory: Path, item: object) -> tuple[Path, str]:
     if not isinstance(item, dict) or not isinstance(item.get("path"), str):
         raise ValueError("artifact requires a path and sha256")
     relative = Path(item["path"])
@@ -47,7 +47,32 @@ def artifact_digest(directory: Path, item: object) -> str:
     digest = hasher.hexdigest()
     if item.get("sha256") != digest:
         raise ValueError("artifact sha256 mismatch")
-    return digest
+    return target, digest
+
+
+def verify_session(trace: Path, run_id: str) -> None:
+    started = False
+    completed = False
+    with trace.open(encoding="utf-8") as source:
+        for line in source:
+            if not line.strip():
+                continue
+            event = json.loads(line)
+            if not isinstance(event, dict):
+                raise ValueError("trace events must be JSON objects")
+            kind = event.get("type")
+            if kind in ("thread.started", "run.started"):
+                if started or event.get("thread_id", event.get("run_id")) != run_id:
+                    raise ValueError("trace does not identify exactly one matching session")
+                started = True
+            elif kind in ("turn.started", "turn.failed", "error", "run.failed"):
+                completed = False
+            elif kind in ("turn.completed", "run.completed"):
+                if not started or (kind == "run.completed" and event.get("run_id") != run_id):
+                    raise ValueError("completion without matching session")
+                completed = True
+    if not completed:
+        raise ValueError("trace has no completed session")
 
 
 def run_evidence(value: dict, directory: Path) -> tuple[str, str, tuple]:
@@ -61,8 +86,9 @@ def run_evidence(value: dict, directory: Path) -> tuple[str, str, tuple]:
         raise ValueError("invalid fixture_sha256")
     if not value["wall_seconds"] or not value["total_tokens"]:
         raise ValueError("live runs require positive time and token counts")
-    trace = artifact_digest(directory, value.get("trace"))
-    output = artifact_digest(directory, value.get("output"))
+    trace_path, trace = verified_artifact(directory, value.get("trace"))
+    _, output = verified_artifact(directory, value.get("output"))
+    verify_session(trace_path, run_id)
     if trace == output:
         raise ValueError("trace and output must be separate evidence")
     return run_id, trace, tuple(controls[k] for k in CONTROL_FIELDS)

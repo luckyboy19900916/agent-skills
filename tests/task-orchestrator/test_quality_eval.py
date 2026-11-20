@@ -32,7 +32,9 @@ class QualityEvidenceTests(unittest.TestCase):
                             "model": "fixture-model-v1", "reasoning_effort": "medium",
                             "budget": "1000 tokens", "fixture_sha256": "0" * 64,
                         })
-                        for kind, payload in (("trace", run_id.encode()), ("output", b"same valid answer")):
+                        events = [{"type": "thread.started", "thread_id": run_id}, {"type": "turn.completed"}]
+                        trace_bytes = "\n".join(json.dumps(e) for e in events).encode()
+                        for kind, payload in (("trace", trace_bytes), ("output", b"same valid answer")):
                             (folder / kind).write_bytes(payload)
                             value[kind] = {"path": kind, "sha256": hashlib.sha256(payload).hexdigest()}
                     path = folder / "result.json"
@@ -82,6 +84,13 @@ class QualityEvidenceTests(unittest.TestCase):
             with self.subTest(changes=changes):
                 p.write_text(json.dumps({**initial, **changes}))
                 self.assertFalse(score(self.root)["comparison_claim_allowed"])
+        for events in ([{"type": "turn.completed"}],
+                       [{"type": "thread.started", "thread_id": initial["run_id"]}],
+                       [{"type": "thread.started", "thread_id": "some-other-run"}, {"type": "turn.completed"}]):
+            raw = "\n".join(json.dumps(e) for e in events).encode()
+            (p.parent / "trace").write_bytes(raw)
+            p.write_text(json.dumps({**initial, "trace": {"path": "trace", "sha256": hashlib.sha256(raw).hexdigest()}}))
+            self.assertFalse(score(self.root)["evidence_verified"])
         (p.parent / "trace").write_bytes((other.parent / "trace").read_bytes())
         p.write_text(json.dumps({**initial, "trace": reused["trace"]}))
         self.assertFalse(score(self.root)["comparison_claim_allowed"])

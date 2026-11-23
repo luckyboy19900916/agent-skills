@@ -20,6 +20,7 @@
 ## 在另一台设备或另一个产品使用
 
 - 在本仓开 Codex 或 Claude Code，直接使用上面的句子。
+- 已配置的 iMac 和 Linux 共用同一约定路径。在任一产品仓可直接说「读取 `~/.local/share/agent-skills/DESIGN.md`，启用设计入口，试玩 Hootnest 首关」。需要本仓最新版时，先执行 `git -C ~/.local/share/agent-skills pull --ff-only`。
 - 在另一个产品仓开会话，把本文件的 GitHub 链接和产品任务放在同一条消息里，例如「启用设计入口。先读 <共享 DESIGN.md 链接>，按本仓的游戏设计试玩 Hootnest」。客户端没有 GitHub 读取权限时，可提供本机本仓检出的 `DESIGN.md` 文件路径；表内链接都相对它解析。
 - 产品仓的 `PRODUCT.md`、已批准设计和状态记录决定验收。尤其是 `ai-minigames/games/<id>/docs/DESIGN.md`，它记的是该游戏该做成什么样。本文件只选择做这项工作的方法。
 - 换设备接手同一轮时，带上共享方法的 commit 链接、产品 commit 或构建号、已批准目标和当前证据。新任务可读默认分支最新版。相同版本的文件与路线可跨机复用；真机、模拟器、模型、订阅与第三方授权在执行设备上分别确认。

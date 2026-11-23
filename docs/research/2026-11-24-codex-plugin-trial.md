@@ -36,6 +36,16 @@
 | 如何复查 | 在同版本、有构建及 Chrome 的游戏仓运行 `node tools/browser-check.mjs rooftop-rescue`，返回的 `actions`、`errors` 和 `bad` 可逐项比对 |
 | 证据边界 | 这是实际浏览器输入的一次冒烟检查。新玩家能否在 10 秒学会、实体手机手感、平台广告回调和独立盲测都要另外验收 |
 
+## 两台设备的实际接手结果
+
+共享入口初版 `c80f312` 分别在 iMac 和 Linux 读取：同一提交、同一文件 SHA-256、六条方法链接均可解析。两台均已在 `~/.local/share/agent-skills` 建立持久检出，后续从该路径读取或快进更新；仓库验证和 52 项自动测试通过。
+
+| 入口 | 实测结果 |
+| --- | --- |
+| Codex Work 的 GitHub 连接 | 从提交打开入口，按「检查已有画面和转场」读取到对应的 `skills/screen-motion-qa/SKILL.md` |
+| iMac Codex CLI | 默认模型在当前登录方式下被服务拒绝。仅本次指定 `gpt-6.1-sol`，只读会话正确返回 `DESIGN.md` 和 `skills/screen-motion-qa/SKILL.md` |
+| Linux Codex CLI、Claude Code | 两者各自返回 401，Claude 报登录授权失效。两台设备均通过 Claude 读取 `AGENTS.md` 的静态导入测试；Claude 模型实际调用仍待有效登录 |
+
 ## 如何复算公开目录
 
 以下命令只读，需要 GitHub CLI 和 jq。完整性检查失败时，应先重新取得完整目录再统计。

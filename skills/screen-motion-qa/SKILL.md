@@ -15,6 +15,7 @@ description: "Explicit-only visual and motion QA for app screens (画面与动�
 - 有源视觉目标：设计稿、概念图或已批准的帧。
 - 有产品约束原文：界面风格、审美准则、动效规则（例如 Sleep 的 PRODUCT §7.5、§9.0–§9.2.1）。
 - 能在本机打开真实产品表面：App 实际加载的页面或网页版，不是旁路原型页。
+- 原生端（iOS 模拟器、Android 模拟器）在别的机器上跑时，按 [references/remote-native-runs.md](references/remote-native-runs.md) 写工单、收结果。
 
 ## 流程
 

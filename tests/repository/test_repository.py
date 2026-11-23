@@ -31,6 +31,19 @@ class RepositoryValidationTests(unittest.TestCase):
     def test_repository_contract(self):
         validator.validate(ROOT)
 
+    def test_design_entry_is_shared_by_both_clients(self):
+        self.assertIn("@AGENTS.md", (ROOT / "CLAUDE.md").read_text().splitlines())
+        instructions = (ROOT / "AGENTS.md").read_text()
+        self.assertIn("启用设计入口", instructions)
+        self.assertIn("[DESIGN.md](DESIGN.md)", instructions)
+        entry = (ROOT / "DESIGN.md").read_text()
+        for skill in ("screen-motion-qa", "app-design-pipeline", "falsifiable-design-loop",
+                      "game-release-playtest", "sprite-animation-pipeline", "concept-to-print"):
+            route = Path("skills") / skill / "SKILL.md"
+            with self.subTest(skill=skill):
+                self.assertIn(f"]({route.as_posix()})", entry)
+                self.assertTrue((ROOT / route).is_file())
+
     def test_falsifiable_design_loop_is_explicit_only(self):
         skill = (ROOT / "skills" / "falsifiable-design-loop" / "SKILL.md").read_text()
         yaml = (ROOT / "skills" / "falsifiable-design-loop" / "agents" / "openai.yaml").read_text()

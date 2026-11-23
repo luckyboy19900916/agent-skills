@@ -6,6 +6,8 @@
 
 | 日期 | 内容 |
 | --- | --- |
+| 2026-11-24 | [Codex 插件实测与原帖核验](2026-11-24-codex-plugin-trial.md) |
+| 2026-11-24 | [Owl、Utopia、Minigames 与全项目适配评估](2026-11-24-project-skill-fit.md) |
 | 2026-11-17 | [三条官方工作流的实测核验](2026-11-17-official-workflow-trials.md)：App 画面与动效、网页游戏试玩、概念图到 3D 打印 |
 | 2026-11-17 | [复刻官方完整流程](2026-11-17-official-pipeline-replication.md)：Product Design 全链路用在 Sleep 首页，sprite-pipeline 加 game-playtest 用在 Hootnest 扑翼 |
 

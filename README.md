@@ -4,6 +4,8 @@ Skills shared by Codex and Claude Code. Every Skill is a folder under `skills/` 
 
 This repository is the single home of our working methods. Product repositories (Sleep, Focus, Dot, ai-minigames) only link here; improvements to a method are made here, then picked up by every product.
 
+[跨设备设计入口](DESIGN.md) · [项目技能与插件评估](docs/research/2026-11-24-project-skill-fit.md)
+
 | Skill | Invocation | What it does | Details |
 | --- | --- | --- | --- |
 | [task-orchestrator](skills/task-orchestrator/SKILL.md) | implicit, lightweight | Decides whether work stays in the main thread or is delegated, and with which role and runtime | [docs](docs/task-orchestrator/README.md) |

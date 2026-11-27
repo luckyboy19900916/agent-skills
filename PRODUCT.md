@@ -29,6 +29,7 @@ This repository owns:
 - managed-copy consistency between source and installation;
 - atomic install, check, adoption, uninstall, backup, and restore semantics;
 - evaluation fixtures that make routing and lifecycle claims inspectable;
+- the shared development loop under `loop/`: the four roles, the one-page `AGENTS.md` template, the method and format documents, and the three checks that product repositories copy into `scripts/loop/`; product repositories keep their own product document, glossary, stage plans, and task cards;
 - short evidence for each workflow Skill in `skills/<name>/references/evidence.md`, and the full dated records and research agenda in `docs/research/`.
 
 It does not own the Codex or Claude Code platforms, models, account permissions, user repositories, product findings discovered while running a workflow, or delegated work products. A Skill may narrow authority but cannot expand the user's request, platform permissions, write scope, or permission to create agents. Repository checks and evaluations do not by themselves prove that the Skills improve every real task.

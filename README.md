@@ -4,7 +4,7 @@ Skills shared by Codex and Claude Code. Every Skill is a folder under `skills/` 
 
 This repository is the single home of our working methods. Product repositories (Sleep, Focus, Dot, ai-minigames) only link here; improvements to a method are made here, then picked up by every product.
 
-[三个 App 共用的开发流程](loop/README.md) · [跨设备设计入口](DESIGN.md) · [项目技能与插件评估](docs/research/2026-11-24-project-skill-fit.md)
+[跨设备设计入口](DESIGN.md) · [项目技能与插件评估](docs/research/2026-11-24-project-skill-fit.md)
 
 | Skill | Invocation | What it does | Details |
 | --- | --- | --- | --- |
@@ -25,8 +25,6 @@ docs/research/   not installed: dated trial records and the research agenda
 tests/<name>/    not installed: tests, eval cases and eval scripts for one Skill
 tests/repository/  tests for the installer and repository checks
 scripts/         repository tools: install.py, validate_repository.py
-loop/            not installed: the shared development loop for product repositories (roles, one-page AGENTS template, methods, formats, three checks)
-tests/loop/      tests for the loop checks
 archive/         superseded material kept for reference only
 ```
 

@@ -1,0 +1,7 @@
+interface:
+  display_name: "产品规划模板"
+  short_description: "大致需求 → 宪章 → 详细设计 → 设计落实 → 反馈循环；问题按根源往上回；搭建或整改产品仓的文档与规划"
+  default_prompt: "Use $product-loop to set up or overhaul this repository's product documents and planning."
+
+policy:
+  allow_implicit_invocation: false

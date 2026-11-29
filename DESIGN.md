@@ -14,6 +14,7 @@
 | 发布前从玩家角度试玩网页游戏 | [game-release-playtest](skills/game-release-playtest/SKILL.md) | 指定构建、输入路径、问题复现及仍需人工或平台验证的项目 |
 | 给已上线的网页游戏加短 2D 精灵动画 | [sprite-animation-pipeline](skills/sprite-animation-pipeline/SKILL.md) | 批准的源帧、锚点一致的动画条带、游戏内逐帧回放 |
 | 将已批准的硬件概念图做成可打印模型 | [concept-to-print](skills/concept-to-print/SKILL.md) | 正侧轮廓、关键特征、尺寸和切片记录，实物装配单独验证 |
+| 搭建或整改一个产品仓的文档与规划；判断反复出现的问题该回到哪一层 | [product-loop](skills/product-loop/SKILL.md) | 只读宪章、产品、规划、交接四份就能接手；同一事实只出现一处；无断链 |
 
 新产品若尚无界面或批准的目标，先交付用户旅程、草图或方案，并写明待确认的选择。优先用当前设备可用的原型工具。第三方设计插件可补充出图、取稿或评审，具体接入取决于本机权限。现有方法的触发范围、对执行和独立评审的要求仍以各自的说明为准。
 

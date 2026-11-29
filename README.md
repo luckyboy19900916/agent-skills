@@ -15,6 +15,7 @@ This repository is the single home of our working methods. Product repositories 
 | [game-release-playtest](skills/game-release-playtest/SKILL.md) | explicit only | Has an independent agent play a browser game build like a player before release | [evidence](skills/game-release-playtest/references/evidence.md) |
 | [sprite-animation-pipeline](skills/sprite-animation-pipeline/SKILL.md) | explicit only | Adds a short 2D sprite animation to a shipped browser game: one-strip generation from the shipped sprite, anchor registration, bake, step-check in the real build | [evidence](skills/sprite-animation-pipeline/references/evidence.md) |
 | [concept-to-print](skills/concept-to-print/SKILL.md) | explicit only | Takes an approved concept image to a gated, printable 3D model and drawings | [evidence](skills/concept-to-print/references/evidence.md) |
+| [product-loop](skills/product-loop/SKILL.md) | explicit only | Product planning template: rough needs → constitution → detailed design → implementation → feedback loop, with problems sent back to the layer that caused them; sets up or overhauls a product repo's documents | [evidence](skills/product-loop/references/evidence.md) |
 
 ## Layout
 

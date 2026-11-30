@@ -25,6 +25,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SKILLS = (
     "task-orchestrator",
     "falsifiable-design-loop",
+    "ui-draft-pipeline",
     "screen-motion-qa",
     "app-design-pipeline",
     "game-release-playtest",

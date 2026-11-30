@@ -6,6 +6,8 @@
 
 | 日期 | 内容 |
 | --- | --- |
+| 2026-11-30 | [`ui-draft-pipeline` v1 失败复盘与 v2 成品工艺重校准蓝图](2026-11-30-ui-draft-v2-craft-recalibration.md)：PO 实图证伪、苦行极简偏置根因定位、开源成品工艺调研与 Round 2 校准量表 |
+| 2026-11-30 | [三大官方 UI/前端设计技能综合评估与 0→1 起稿蓝图](2026-11-30-big-three-ui-skills-synthesis.md)：Anthropic、Google、OpenAI 四仓核验与 `ui-draft-pipeline` 设计蓝图 |
 | 2026-11-24 | [Codex 插件实测与原帖核验](2026-11-24-codex-plugin-trial.md) |
 | 2026-11-24 | [Owl、Utopia、Minigames 与全项目适配评估](2026-11-24-project-skill-fit.md) |
 | 2026-11-17 | [三条官方工作流的实测核验](2026-11-17-official-workflow-trials.md)：App 画面与动效、网页游戏试玩、概念图到 3D 打印 |

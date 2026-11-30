@@ -37,7 +37,7 @@ class RepositoryValidationTests(unittest.TestCase):
         self.assertIn("启用设计入口", instructions)
         self.assertIn("[DESIGN.md](DESIGN.md)", instructions)
         entry = (ROOT / "DESIGN.md").read_text()
-        for skill in ("screen-motion-qa", "app-design-pipeline", "falsifiable-design-loop",
+        for skill in ("ui-draft-pipeline", "screen-motion-qa", "app-design-pipeline", "falsifiable-design-loop",
                       "game-release-playtest", "sprite-animation-pipeline",
                       "tripo-3d-web-pipeline", "game-art-2d-pipeline", "game-audio-soundscape",
                       "game-feel-juice-opt", "game-mechanics-balance-opt", "web-game-perf-mobile-opt",
@@ -52,6 +52,16 @@ class RepositoryValidationTests(unittest.TestCase):
         yaml = (ROOT / "skills" / "falsifiable-design-loop" / "agents" / "openai.yaml").read_text()
         self.assertIn("Do not activate it from topic similarity alone", skill)
         self.assertIn("allow_implicit_invocation: false", yaml)
+
+    def test_ui_draft_pipeline_is_explicit_only_with_references(self):
+        skill_dir = ROOT / "skills" / "ui-draft-pipeline"
+        skill = (skill_dir / "SKILL.md").read_text(encoding="utf-8")
+        yaml = (skill_dir / "agents" / "openai.yaml").read_text(encoding="utf-8")
+        self.assertTrue(skill.startswith('---\nname: ui-draft-pipeline\ndescription: "Explicit-only '))
+        self.assertIn("allow_implicit_invocation: false", yaml)
+        for ref in ("design-md-template.md", "anti-slop-and-rubric.md", "evidence.md"):
+            with self.subTest(reference=ref):
+                self.assertTrue((skill_dir / "references" / ref).is_file())
 
 
 class InstallerTests(unittest.TestCase):

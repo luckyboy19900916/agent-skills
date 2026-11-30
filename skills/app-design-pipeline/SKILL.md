@@ -7,7 +7,7 @@ description: "Explicit-only end-to-end redesign of an existing app screen to rai
 
 ## 何时用
 
-- 要提高一块已有界面的品位，而不只是查它和设计稿的偏差。只查偏差用 screen-motion-qa。
+- 要提高一块已有界面的品位，而不只是查它和设计稿的偏差。只查偏差用 [screen-motion-qa](../screen-motion-qa/SKILL.md)，0→1 起稿尚无界面的新页面用 [ui-draft-pipeline](../ui-draft-pipeline/SKILL.md)。
 - 不用于从零定产品方向，也不用于场景美术或角色画本身。
 
 ## 来源

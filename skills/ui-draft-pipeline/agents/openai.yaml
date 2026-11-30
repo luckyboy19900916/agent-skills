@@ -1,0 +1,7 @@
+interface:
+  display_name: "0→1 界面起稿流程"
+  short_description: "先落盘情绪适配的语义 DESIGN.md 与线框、做题材与反线框双审、令牌驱动触感实现，再以桌面与手机双视口精修去噪和刻意保留清单清零 P0–P2"
+  default_prompt: "Use $ui-draft-pipeline to draft this 0-to-1 UI: write a mood-matched semantic DESIGN.md with tokens and ASCII wireframes, run a fit-and-anti-wireframe critique, implement tactile responsive code, and gate with desktop/mobile screenshots plus a craft-preserving de-noise and Kept review."
+
+policy:
+  allow_implicit_invocation: false

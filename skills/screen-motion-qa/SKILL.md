@@ -8,7 +8,7 @@ description: "Explicit-only visual and motion QA for app screens (画面与动�
 ## 何时用
 
 - 判断已经实现的画面或转场，是否达到源设计和产品自己的审美准则。
-- 不用于生成新界面、代码正确性或真机性能。生成新界面用生成类 skill（如 Anthropic frontend-design），起稿前把产品的字体与动效规则写进提示。
+- 不用于生成新界面、代码正确性或真机性能。0→1 起稿新界面用 [ui-draft-pipeline](../ui-draft-pipeline/SKILL.md)，已有页面多方向重设计用 [app-design-pipeline](../app-design-pipeline/SKILL.md)。
 
 ## 前提
 

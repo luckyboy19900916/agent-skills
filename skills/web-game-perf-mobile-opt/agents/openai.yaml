@@ -1,0 +1,7 @@
+interface:
+  display_name: "网页与移动端游戏性能及包体优化"
+  short_description: "以帧预算和流式首屏红线驱动模拟手机剖析、热路径零 GC、批处理与着色器预热、高刷稳定和触控人体工学验收"
+  default_prompt: "Use $web-game-perf-mobile-opt to profile simulated mobile performance, eliminate GC/draw-call/shader hitches, enforce <= 20 MB streaming web boot budgets, and verify high-refresh and touch ergonomics."
+
+policy:
+  allow_implicit_invocation: false

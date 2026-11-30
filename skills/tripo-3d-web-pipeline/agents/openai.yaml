@@ -1,0 +1,7 @@
+interface:
+  display_name: "Tripo 3D 网页资产流水线"
+  short_description: "先设定图后图生 3D，结合 CC0 道具库、Blender 规范化与 Web GLB 压缩，按预算交付商用网页 3D 资产"
+  default_prompt: "Use $tripo-3d-web-pipeline to create, clean, rig, and optimize web-ready 3D GLB assets for this game within size and draw-call budgets."
+
+policy:
+  allow_implicit_invocation: false

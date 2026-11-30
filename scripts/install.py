@@ -22,7 +22,22 @@ except ModuleNotFoundError:  # Python 3.9-3.10
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SKILLS = ("task-orchestrator", "falsifiable-design-loop", "screen-motion-qa", "app-design-pipeline", "game-release-playtest", "sprite-animation-pipeline", "concept-to-print", "product-loop")
+SKILLS = (
+    "task-orchestrator",
+    "falsifiable-design-loop",
+    "screen-motion-qa",
+    "app-design-pipeline",
+    "game-release-playtest",
+    "sprite-animation-pipeline",
+    "tripo-3d-web-pipeline",
+    "game-art-2d-pipeline",
+    "game-audio-soundscape",
+    "game-feel-juice-opt",
+    "game-mechanics-balance-opt",
+    "web-game-perf-mobile-opt",
+    "concept-to-print",
+    "product-loop",
+)
 INSTALLER_VERSION = 17
 VALIDATOR_VERSION = 17  # must match validate_repository.py
 

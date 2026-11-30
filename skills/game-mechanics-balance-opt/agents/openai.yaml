@@ -1,0 +1,7 @@
+interface:
+  display_name: "游戏机制、关卡节奏与数值平衡优化"
+  short_description: "无头测量控制器指标、检查软锁与锯齿节奏、运行求解器与蒙特卡洛平衡机器人并建设次日留存循环"
+  default_prompt: "Use $game-mechanics-balance-opt to verify level pacing, soft-lock safety, numerical balance via deterministic/Monte Carlo bots, and design chapter mechanics and replayability hooks."
+
+policy:
+  allow_implicit_invocation: false

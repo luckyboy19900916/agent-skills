@@ -1,0 +1,7 @@
+interface:
+  display_name: "2D 游戏美术资产流水线"
+  short_description: "锁定视角比例色板与种子图，批量产出并验证真透明精灵、无缝瓦片、视差背景与可伸缩 UI 框件"
+  default_prompt: "Use $game-art-2d-pipeline to lock the 2D art direction and produce verified sprites, seamless tiles, parallax backdrops, and 9-slice UI art for this game."
+
+policy:
+  allow_implicit_invocation: false

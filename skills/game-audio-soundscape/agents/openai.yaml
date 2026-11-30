@@ -1,0 +1,7 @@
+interface:
+  display_name: "游戏音频与自适应配乐流水线"
+  short_description: "建设游戏总线混音、-18 LUFS 网页响度、独立闪避、多变体 SFX、自适应分轨配乐与唯一性校验"
+  default_prompt: "Use $game-audio-soundscape to design, process, mix, and verify adaptive music and randomized SFX for this game."
+
+policy:
+  allow_implicit_invocation: false

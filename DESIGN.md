@@ -13,6 +13,12 @@
 | 把「更自然」「更有手感」变成可检查的要求 | [falsifiable-design-loop](skills/falsifiable-design-loop/SKILL.md) | 正例、反例，以及什么观察结果会推翻这次判断 |
 | 发布前从玩家角度试玩网页游戏 | [game-release-playtest](skills/game-release-playtest/SKILL.md) | 指定构建、输入路径、问题复现及仍需人工或平台验证的项目 |
 | 给已上线的网页游戏加短 2D 精灵动画 | [sprite-animation-pipeline](skills/sprite-animation-pipeline/SKILL.md) | 批准的源帧、锚点一致的动画条带、游戏内逐帧回放 |
+| 为网页 3D 游戏生成、清理、绑骨与压缩商用模型 | [tripo-3d-web-pipeline](skills/tripo-3d-web-pipeline/SKILL.md) | 设定图、Blender 规范化与 WebP/Meshopt 压缩预算、实机截屏与来源哈希 |
+| 成体系制作或升级 2D 游戏美术、无缝瓦片、视差背景与 9-slice UI | [game-art-2d-pipeline](skills/game-art-2d-pipeline/SKILL.md) | 锁定种子图、真透明与抗毛边校验、3×3 平铺与双视口实机对照 |
+| 建设游戏音频总线、自适应配乐与多变体拟音音效 | [game-audio-soundscape](skills/game-audio-soundscape/SKILL.md) | `ebur128` 响度与峰值表、独立闪避、唯一 `SHA-256` 清单及待真人听审项 |
+| 优化游戏手感、打击感、顿帧、镜头抖动与光敏无障碍 | [game-feel-juice-opt](skills/game-feel-juice-opt/SKILL.md) | 三档反馈表、重叠顿帧与归位断言、逐帧截图及待真人手感验证项 |
+| 深化游戏机制、校验关卡节奏与软锁、跑平衡机器人与次日留存 | [game-mechanics-balance-opt](skills/game-mechanics-balance-opt/SKILL.md) | 实测控制器指标、软锁图/蒙特卡洛机器人报告、新机制与每日/无尽验证 |
+| 剖析网页与移动端性能、压低首屏包体、稳住高刷与触控热区 | [web-game-perf-mobile-opt](skills/web-game-perf-mobile-opt/SKILL.md) | 3× DPR / 4× CPU 模拟剖析、首屏 `<= 20 MB` 分解、60/144 Hz 与 5 视口验图 |
 | 将已批准的硬件概念图做成可打印模型 | [concept-to-print](skills/concept-to-print/SKILL.md) | 正侧轮廓、关键特征、尺寸和切片记录，实物装配单独验证 |
 | 搭建或整改一个产品仓的文档与规划；判断反复出现的问题该回到哪一层 | [product-loop](skills/product-loop/SKILL.md) | 只读宪章、产品、规划、交接四份就能接手；同一事实只出现一处；无断链 |
 

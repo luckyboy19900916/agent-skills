@@ -4,7 +4,7 @@ Skills shared by Codex and Claude Code. Every Skill is a folder under `skills/` 
 
 This repository is the single home of our working methods. Product repositories (Sleep, Focus, Dot, ai-minigames) only link here; improvements to a method are made here, then picked up by every product.
 
-[跨设备设计入口](DESIGN.md) · [项目技能与插件评估](docs/research/2026-11-24-project-skill-fit.md)
+[跨设备设计入口](DESIGN.md) · [共享游戏商用资产与工具链](docs/game-assets-pipeline.md) · [项目技能与插件评估](docs/research/2026-11-24-project-skill-fit.md)
 
 | Skill | Invocation | What it does | Details |
 | --- | --- | --- | --- |
@@ -14,6 +14,12 @@ This repository is the single home of our working methods. Product repositories 
 | [app-design-pipeline](skills/app-design-pipeline/SKILL.md) | explicit only | Raises the taste of an existing app screen: audit, three image directions, blind pick, implement in the real client, design-qa gate | [evidence](skills/app-design-pipeline/references/evidence.md) |
 | [game-release-playtest](skills/game-release-playtest/SKILL.md) | explicit only | Has an independent agent play a browser game build like a player before release | [evidence](skills/game-release-playtest/references/evidence.md) |
 | [sprite-animation-pipeline](skills/sprite-animation-pipeline/SKILL.md) | explicit only | Adds a short 2D sprite animation to a shipped browser game: one-strip generation from the shipped sprite, anchor registration, bake, step-check in the real build | [evidence](skills/sprite-animation-pipeline/references/evidence.md) |
+| [tripo-3d-web-pipeline](skills/tripo-3d-web-pipeline/SKILL.md) | explicit only | Produces commercial web 3D GLBs via concept-first Tripo Studio MCP, 3dassets.dev CC0 props, Blender normalization, and Draco/Meshopt compression | [evidence](skills/tripo-3d-web-pipeline/references/evidence.md) |
+| [game-art-2d-pipeline](skills/game-art-2d-pipeline/SKILL.md) | explicit only | Locks 2D art direction and delivers verified sprites, seamless 3x3 tiles, parallax layers, and decorated 9-slice UI art from one hero seed | [evidence](skills/game-art-2d-pipeline/references/evidence.md) |
+| [game-audio-soundscape](skills/game-audio-soundscape/SKILL.md) | explicit only | Builds bus mixing (-18 LUFS web/mobile), dedicated MusicDuck ducking, randomized SFX pools, seamless loops, and adaptive music stems | [evidence](skills/game-audio-soundscape/references/evidence.md) |
+| [game-feel-juice-opt](skills/game-feel-juice-opt/SKILL.md) | explicit only | Layers event-driven tiered feedback, real-time trauma-squared shake, ID-guarded hit-stop, input buffering, and WCAG 2.3.1 motion accessibility | [evidence](skills/game-feel-juice-opt/references/evidence.md) |
+| [game-mechanics-balance-opt](skills/game-mechanics-balance-opt/SKILL.md) | explicit only | Measures real controllers headlessly, verifies sawtooth pacing and soft-lock graphs, runs Monte Carlo balance bots, and builds Day-2+ loops | [evidence](skills/game-mechanics-balance-opt/references/evidence.md) |
+| [web-game-perf-mobile-opt](skills/web-game-perf-mobile-opt/SKILL.md) | explicit only | Profiles simulated mobile perf (3x DPR, 4x CPU), eliminates GC/shader hitches, enforces <= 20 MB streaming boot, and checks 5-viewport ergonomics | [evidence](skills/web-game-perf-mobile-opt/references/evidence.md) |
 | [concept-to-print](skills/concept-to-print/SKILL.md) | explicit only | Takes an approved concept image to a gated, printable 3D model and drawings | [evidence](skills/concept-to-print/references/evidence.md) |
 | [product-loop](skills/product-loop/SKILL.md) | explicit only | Product planning template: rough needs → constitution → detailed design → implementation → feedback loop, with problems sent back to the layer that caused them; sets up or overhauls a product repo's documents | [evidence](skills/product-loop/references/evidence.md) |
 

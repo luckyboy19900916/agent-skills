@@ -1,0 +1,7 @@
+# 上游与实测依据
+
+- **awesome-gamedev-agent-skills — `game-feel` & `feedback-recipes`**（[gamedev-skills/awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills)，2026-11-11 经 Claude Opus 5.5 / Haiku 5.5 与真实引擎实测验证）：
+  - 三档事件反馈表（`small / medium / large`）、Squirrel Eiserloh Trauma² 正弦叠加抖动且按真实时间衰减、ID 守卫防重叠顿帧、面积守恒挤压拉伸与归位断言。
+  - WCAG 2.2 成功标准 2.3.1（每秒大面积闪烁不超过 3 次）与减闪/减抖无障碍开关。
+- **Xyloforge `claude-game-skills` — `game-detail-bar`**（[Xyloforge/claude-game-skills](https://github.com/Xyloforge/claude-game-skills)，MIT，2026-11-20 更新）：把操作前摇、打击顿帧、输入宽容窗口与逐层视觉自检固化为首版默认标准而非返工项。
+- **《雾锁山门》网页 3D 动作手感教训**（[op7418/guizang-game-skill](https://github.com/op7418/guizang-game-skill)，2026-11-11，Fable 5.2 + Opus 5.5）：第一天内置 `?level=` 直达参数、确定性步进与 `F3` 诊断面板，以网格+着色器替代过度粒子堆积，并把“是否打得爽”保留给真人多轮实机试玩。

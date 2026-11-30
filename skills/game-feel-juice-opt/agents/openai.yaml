@@ -1,0 +1,7 @@
+interface:
+  display_name: "游戏手感与打击感优化"
+  short_description: "建设分级视听反馈、实时衰减 Trauma 抖动、防重叠顿帧、归位形变、输入缓冲与无障碍光敏保护"
+  default_prompt: "Use $game-feel-juice-opt to audit and upgrade input responsiveness, tiered hit feedback, camera shake, hit-stop, easing, and motion accessibility for this game."
+
+policy:
+  allow_implicit_invocation: false

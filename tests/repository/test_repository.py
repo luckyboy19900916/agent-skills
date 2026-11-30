@@ -38,7 +38,10 @@ class RepositoryValidationTests(unittest.TestCase):
         self.assertIn("[DESIGN.md](DESIGN.md)", instructions)
         entry = (ROOT / "DESIGN.md").read_text()
         for skill in ("screen-motion-qa", "app-design-pipeline", "falsifiable-design-loop",
-                      "game-release-playtest", "sprite-animation-pipeline", "concept-to-print"):
+                      "game-release-playtest", "sprite-animation-pipeline",
+                      "tripo-3d-web-pipeline", "game-art-2d-pipeline", "game-audio-soundscape",
+                      "game-feel-juice-opt", "game-mechanics-balance-opt", "web-game-perf-mobile-opt",
+                      "concept-to-print"):
             route = Path("skills") / skill / "SKILL.md"
             with self.subTest(skill=skill):
                 self.assertIn(f"]({route.as_posix()})", entry)

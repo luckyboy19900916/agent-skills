@@ -1,0 +1,7 @@
+interface:
+  display_name: "Devin 云端测试机"
+  short_description: "把 Devin 云端会话（macOS 真 GPU / Ubuntu / Windows）当一次性测试机：只传产物、保活执行、拉回结果、用完立即关"
+  default_prompt: "Use $devin-test-machine to run checks this host cannot run (real-GPU WebGL, WebKit, macOS/Xcode) on a throwaway Devin cloud session: ship only build artifacts, keep the box awake while it works, pull results back verified by SHA-256, and shut the session down as soon as the job ends."
+
+policy:
+  allow_implicit_invocation: false

@@ -9,6 +9,7 @@
 | 用户想完成什么 | 打开的方法 | 交付时拿什么验证 |
 | --- | --- | --- |
 | 从零起稿一个新页面、新工具或新产品界面 | [ui-draft-pipeline](skills/ui-draft-pipeline/SKILL.md) | 产品级语义 `DESIGN.md`、桌面 `1440×900` 与手机 `390×844` 精修自审、刻意保留（Kept）清单与 P0–P2 清零记录 |
+| 按参考短片复刻带运镜的实时 Three.js 场景 | [reference-video-to-threejs](skills/reference-video-to-threejs/SKILL.md) | 浏览器场景、可操作视角范围、原片与导出的同时间对照 |
 | 检查已有画面、转场与定稿的差别 | [screen-motion-qa](skills/screen-motion-qa/SKILL.md) | 相同视口、状态和时间的对照图；动效用连续帧，标出须上真机的结论 |
 | 重新设计一个已有 App 页面 | [app-design-pipeline](skills/app-design-pipeline/SKILL.md) | 真实页面旅程、候选方向、选定目标及客户端复核，实施范围随任务确定 |
 | 把「更自然」「更有手感」变成可检查的要求 | [falsifiable-design-loop](skills/falsifiable-design-loop/SKILL.md) | 正例、反例，以及什么观察结果会推翻这次判断 |

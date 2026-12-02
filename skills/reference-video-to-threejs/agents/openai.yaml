@@ -1,0 +1,7 @@
+interface:
+  display_name: "参考短片复刻为 Three.js"
+  short_description: "从原片重建受限视角的实时场景，校准运镜、动态遮挡并逐帧对照导出"
+  default_prompt: "使用 $reference-video-to-threejs 按我给的参考短片复刻实时场景，并对照关键时刻验收。"
+
+policy:
+  allow_implicit_invocation: false

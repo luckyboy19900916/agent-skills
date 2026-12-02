@@ -26,6 +26,7 @@ SKILLS = (
     "task-orchestrator",
     "falsifiable-design-loop",
     "ui-draft-pipeline",
+    "reference-video-to-threejs",
     "screen-motion-qa",
     "app-design-pipeline",
     "game-release-playtest",

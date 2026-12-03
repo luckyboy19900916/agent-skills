@@ -6,6 +6,7 @@
 
 | 日期 | 内容 |
 | --- | --- |
+| 2026-12-02 | [X28 Mastercraft 实战提炼与跨模型实测记录](2026-12-02-x28-mastercraft-distillation.md)：S02/S03 活动件 GLB、S05 交互可访问性、51 张抗毛边 2D 资产、GPU 权威形变与多视口构图、跨模型审图反自欺规律，以及新增显式 `atmospheric-micro-experience` Skill 实证 |
 | 2026-11-30 | [`ui-draft-pipeline` v1 失败复盘与 v2 成品工艺重校准蓝图](2026-11-30-ui-draft-v2-craft-recalibration.md)：PO 实图证伪、苦行极简偏置根因定位、开源成品工艺调研与 Round 2 校准量表 |
 | 2026-11-30 | [三大官方 UI/前端设计技能综合评估与 0→1 起稿蓝图](2026-11-30-big-three-ui-skills-synthesis.md)：Anthropic、Google、OpenAI 四仓核验与 `ui-draft-pipeline` 设计蓝图 |
 | 2026-11-24 | [Codex 插件实测与原帖核验](2026-11-24-codex-plugin-trial.md) |

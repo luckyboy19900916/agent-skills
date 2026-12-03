@@ -19,8 +19,9 @@ description: "Explicit-only game audio, mixing, and adaptive music pipeline (游
    - 标准总线拓扑：`Master ← MusicDuck ← Music`、`SFX`、`Ambience`、`UI`、`Voice`。任何音源不得直连 `Master`，确保静音键与分类滑块 100% 生效。
    - 音量滑块先平方再映射分贝（`gain = clamp(slider, 0, 1)^2`，`slider <= 0` 真静音），避免线性滑块只在底部 20% 有变化。
    - 闪避（Ducking）只作用于独立的 `MusicDuck` 总线或侧链压缩器，绝不覆写玩家自己的 `Music` 滑块值。
-3. **禁止运行时合成器蜂鸣占位。**
-   - 正式构建不保留裸 `OscillatorNode` 占位音效；高频触发事件（脚步、撞击、拾取、发射）使用 **3–5 个变体池** + 防连播上一条 + 细微音高（`±0.5–1.0` 半音）与音量（`±1.5–2.0 dB`）随机扰动，彻底消灭机械重复感。
+3. **禁止廉价蜂鸣占位；程序化拟音须满足同级混音纪律。**
+   - 正式商业发行构建不保留裸 `OscillatorNode` 尖锐方波/锯齿波占位蜂鸣；高频触发事件（脚步、撞击、拾取、发射）使用 **3–5 个变体池** + 防连播上一条 + 细微音高（`±0.5–1.0` 半音）与音量（`±1.5–2.0 dB`）随机扰动，彻底消灭机械重复感。
+   - 若离线零外部依赖的微体验/轻网页作品采用 **Web Audio 工程化程序拟音**，必须同样走完整混音总线（`music → musicDuck → master → masterMute → visibilityFade → softLimiter → -1.2 dB ceiling`，禁直连 `Master`）、平方音量曲线、缓存的**过零无缝噪声缓冲**（`<= -1 dBTP`、零直流偏置）、**速度门控连续拟音**（静止 `velocity === 0` 时严格静音，如折纸折痕或船体滑水）、多变体防连发冷却与并发上限，以及按声源位置/树种映射的立体声声像（`StereoPannerNode`）；绝不借程序合成绕过响度与听审边界。
 4. **自适应音乐与无缝循环。**
    - 强度递进用**纵向分轨（Vertical Layering）**：同 BPM、同长度的平静底轨 + 打击/紧张轨同步启动，随平滑且带迟滞（Hysteresis）的玩法强度 `0..1` 做 `0.5–1.5 s` 淡入淡出，避免临界抖动。
    - 状态切换（探索 → Boss / 狂热 / 结算）用**横向小节对齐（Horizontal Bar-Quantized Switch）**或短过门/Stinger，按音频时钟而非帧耗时调度。

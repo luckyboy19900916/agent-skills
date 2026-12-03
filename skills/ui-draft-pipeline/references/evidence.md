@@ -32,4 +32,10 @@
 - 生成方与两轮盲评裁判同属 `Gemini 4 Neon`，虽在 Round 2 做了翻面盲化与 PO 双极锚点校准，仍不等同于跨模型交叉评审；
 - 实体手机触感、真实扬声器环境音声学体验与跨系统字体渲染尚未覆盖，仍须真机验证。
 
-完整两轮来源盘点、v1 尸检、v2 校准蓝图与对照详表在 agent-skills 仓库的 `docs/research/2026-11-30-big-three-ui-skills-synthesis.md` 与 `docs/research/2026-11-30-ui-draft-v2-craft-recalibration.md`，不随安装分发。
+## Round 3 补充：S05 交互可访问性与空间浮层实测（2026-12-02，X28 Mastercraft）
+
+- **D04/D06/D15 折页观察站（编辑级纸面 UI）**：验证无动画基线、168 ms / 134 ms 中段可打断物理弹簧（60 ms 三连击连续反折）、实时 `prefers-reduced-motion` 立即终止、删除/LIFO 撤销焦点交接、`320×568` 零溢出，以及按实际背景底面校验焦点环对比度（`#1f5940` 在木纹桌底 `5.32:1` 改用 `#16432f` 后达 `7.26:1` / 纸面 `10.0:1`，正文墨 `#1d2420` 达 `14.16:1`）。
+- **多 Demo 跨模型评审复现的高频交互陷阱**：全局 `Space` 劫持已聚焦角落按钮（D14 R2）、建造浮层盖住相邻塔基与交汇路（D10 R1 → R2 改为反侧停靠/手机底坞）、负外边距造成相邻 44px 控件 `7 px` 重叠与单向卡死开关（D08/D13 R1）、以及触屏端漏删桌面快捷键说明（D14/D07/D08-D13）。
+- **未覆盖边界**：真实 macOS 系统级 Reduce Motion、VoiceOver 读屏体验与真机触控手感仍须人工复核，不以自动化脚本代签无障碍合规。
+
+完整两轮来源盘点、v1 尸检、v2 校准蓝图、对照详表与 2026-12-02 X28 实测记录在 agent-skills 仓库的 `docs/research/2026-11-30-big-three-ui-skills-synthesis.md`、`docs/research/2026-11-30-ui-draft-v2-craft-recalibration.md` 与 `docs/research/2026-12-02-x28-mastercraft-distillation.md`，不随安装分发。

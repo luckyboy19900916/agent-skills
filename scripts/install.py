@@ -37,6 +37,7 @@ SKILLS = (
     "game-feel-juice-opt",
     "game-mechanics-balance-opt",
     "web-game-perf-mobile-opt",
+    "atmospheric-micro-experience",
     "devin-test-machine",
     "concept-to-print",
     "product-loop",

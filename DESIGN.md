@@ -21,6 +21,7 @@
 | 优化游戏手感、打击感、顿帧、镜头抖动与光敏无障碍 | [game-feel-juice-opt](skills/game-feel-juice-opt/SKILL.md) | 三档反馈表、重叠顿帧与归位断言、逐帧截图及待真人手感验证项 |
 | 深化游戏机制、校验关卡节奏与软锁、跑平衡机器人与次日留存 | [game-mechanics-balance-opt](skills/game-mechanics-balance-opt/SKILL.md) | 实测控制器指标、软锁图/蒙特卡洛机器人报告、新机制与每日/无尽验证 |
 | 剖析网页与移动端性能、压低首屏包体、稳住高刷与触控热区 | [web-game-perf-mobile-opt](skills/web-game-perf-mobile-opt/SKILL.md) | 3× DPR / 4× CPU 模拟剖析、首屏 `<= 20 MB` 分解、60/144 Hz 与 5 视口验图 |
+| 制作或打磨无分数、无仪表盘的交互式氛围微体验与陪伴场景 | [atmospheric-micro-experience](skills/atmospheric-micro-experience/SKILL.md) | 零 HUD 静谧角标、误触保轻语、焦点静默与零漂移守恒、横竖屏空间对照及跨模型审图 |
 | 将已批准的硬件概念图做成可打印模型 | [concept-to-print](skills/concept-to-print/SKILL.md) | 正侧轮廓、关键特征、尺寸和切片记录，实物装配单独验证 |
 | 搭建或整改一个产品仓的文档与规划；判断反复出现的问题该回到哪一层 | [product-loop](skills/product-loop/SKILL.md) | 只读宪章、产品、规划、交接四份就能接手；同一事实只出现一处；无断链 |
 

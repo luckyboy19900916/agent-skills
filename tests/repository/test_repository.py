@@ -37,11 +37,11 @@ class RepositoryValidationTests(unittest.TestCase):
         self.assertIn("启用设计入口", instructions)
         self.assertIn("[DESIGN.md](DESIGN.md)", instructions)
         entry = (ROOT / "DESIGN.md").read_text()
-        for skill in ("ui-draft-pipeline", "screen-motion-qa", "app-design-pipeline", "falsifiable-design-loop",
+        for skill in ("ui-draft-pipeline", "reference-video-to-threejs", "screen-motion-qa", "app-design-pipeline", "falsifiable-design-loop",
                       "game-release-playtest", "sprite-animation-pipeline",
                       "tripo-3d-web-pipeline", "game-art-2d-pipeline", "game-audio-soundscape",
                       "game-feel-juice-opt", "game-mechanics-balance-opt", "web-game-perf-mobile-opt",
-                      "concept-to-print"):
+                      "atmospheric-micro-experience", "concept-to-print"):
             route = Path("skills") / skill / "SKILL.md"
             with self.subTest(skill=skill):
                 self.assertIn(f"]({route.as_posix()})", entry)
@@ -62,6 +62,16 @@ class RepositoryValidationTests(unittest.TestCase):
         for ref in ("design-md-template.md", "anti-slop-and-rubric.md", "evidence.md"):
             with self.subTest(reference=ref):
                 self.assertTrue((skill_dir / "references" / ref).is_file())
+
+    def test_atmospheric_micro_experience_is_explicit_only_with_evidence(self):
+        skill_dir = ROOT / "skills" / "atmospheric-micro-experience"
+        skill = (skill_dir / "SKILL.md").read_text(encoding="utf-8")
+        yaml = (skill_dir / "agents" / "openai.yaml").read_text(encoding="utf-8")
+        self.assertTrue(skill.startswith('---\nname: atmospheric-micro-experience\ndescription: "Explicit-only '))
+        self.assertIn("allow_implicit_invocation: false", yaml)
+        self.assertTrue((skill_dir / "references" / "evidence.md").is_file())
+        self.assertTrue((ROOT / "skills" / "screen-motion-qa" / "references" / "interaction-a11y-checklist.md").is_file())
+        self.assertTrue((ROOT / "skills" / "falsifiable-design-loop" / "references" / "evidence.md").is_file())
 
 
 class InstallerTests(unittest.TestCase):

@@ -42,7 +42,8 @@ description: "Explicit-only 3D web game asset pipeline (Tripo 3D 网页资产流
    - 贴图按实际屏幕像素占比降采样到 `512×512` 或 `1024×1024` 并转 WebP（或平台支持的 GPU 压缩纹素）；几何与动画走 `gltf-transform`（去重、裁剪、量化、Draco 或 Meshopt 压缩）。
    - 核对 Three.js 加载器是否已配置对应解码器（`DRACOLoader` / `MeshoptDecoder`）且离线可用，不引入运行时外链 CDN 依赖。
 6. **实机场景验证。**
-   - 放进真实游戏构建，以固定机位与固定时钟截屏核对：比例、着地是否悬空或穿模、阴影投射、高光/泛光是否过曝、动画根位移是否把角色甩离碰撞体，以及总 Draw Calls 与三角面数变化。
+   - 放进真实游戏构建，以固定机位与固定时钟截屏核对：比例、着地是否悬空或穿模、阴影投射（镂空片须验 `customDepthMaterial` 剪影影而非矩形块）、高光/泛光是否过曝、动画根位移是否把角色甩离碰撞体，以及总 Draw Calls 与三角面数变化。
+   - 有活动件/折页铰链时，补固定机位中段多角度条带并记录实测角度；竖屏 `390×844` 须核对 3D 地标投影留白（`>= 12 px`），因 DOM 零横向溢出检测不到被相机裁切的 3D 物体。
 7. **记录来源与哈希。**
    - 在产品仓来源记录中登记：`source.kind`（如 `tripo-pro` / `3dassets-cc0`）、生成工具与版本、原始提示或检索 slug、商用授权类型、原始归档路径与运行时 GLB 的 `SHA-256`。
 
@@ -58,5 +59,7 @@ description: "Explicit-only 3D web game asset pipeline (Tripo 3D 网页资产流
 - **打包或重导后模型缩小一半或侧躺**：Blender 导出 GLB 前未 `Apply Scale/Rotation`，或混用 Y-up 与 Z-up。
 - **贴图过大撑爆网页首屏**：Tripo 默认高分辨率 PNG 贴图常达 `4–12 MB`，未经降采样和 WebP/Draco 压缩直接塞进 Vite 产物会触发平台 20 MB 红线。
 - **未验解码器就盲目开 Draco**：未在运行包内自托管解码器或未注册 `DRACOLoader`，线上直接白模/报错。
+- **镂空片忘配 `customDepthMaterial`**：Three.js 里草叶、纸艺或栅栏本体已透明抠边，地面却落下一整块矩形阴影。
+- **活动件只验首尾帧、不验目标加载器**：Blender 视口里看起来能开合，进 Three.js 后中段角度穿模或与相机共面侧切成细条；且竖屏拉近相机易把边缘地标直接裁出视口。
 
 实测与上游依据见 [references/evidence.md](references/evidence.md)。

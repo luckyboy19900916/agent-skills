@@ -55,6 +55,14 @@ Keep user-facing summaries concrete: say what changes, where, what evidence is n
 8. Validate with unit and regression tests, one-variable counterfactuals, fixed replay, and long or repeated replay for dominance and drift.
 9. Conclude with what changed, why it is reasonable, what proves the execution chain, what proves behavior, and what remains open.
 
+## Cross-Model Visual & Telemetry Audit (For Visual / Interactive Claims)
+
+When acceptance involves visual craft, spatial legibility, animation continuity, or mobile responsiveness, self-grading and unit tests are insufficient — builders routinely pass 100% of unit assertions while shipping broken framing, edge-on geometry, or misleading UI feedback. Run an independent cross-model audit loop:
+
+1. **Same-viewport 3-panel comparison**: composite `Baseline/Original | Previous Build | New Candidate` at identical viewport/state, plus dedicated secondary states and narrow mobile (`390×844` / `844×390`) captures.
+2. **Read-only cross-model vision + source critique**: pass the captures (`-i <img...>`) and live browser telemetry (including isolated 4× CPU frame pacing and runtime error count) to a separate model in `read-only` mode so it correlates visual symptoms directly to source lines without modifying code.
+3. **Explicit verdict & falsifiable closure**: accept `PASS` only with zero blocking defects; on `REVISE`, every numbered finding must cite exact image/code evidence and state what the next capture or simulation must prove. Re-run until `PASS` while keeping human blind testing and physical-device ergonomics strictly under `还没证明`.
+
 ## Evidence Rules
 
 Separate facts, plans, and judgments.
@@ -91,3 +99,9 @@ For implementation, add concrete paths, code targets, trace fields, tests, and r
 - Update policy without updating golden tables, trace, replay, or defining docs.
 - Ask only engineering reviewers when the claim concerns behavior quality.
 - Record neutral-review feedback without changing design, constraints, or scope.
+- Pass an audit check via an implementation-owned CSS class or internal boolean flag (e.g. `.quiet` or `concealed=true`) instead of independently observing rendered pixels or behavior.
+- Treat nominal layout metrics (`horizontalOverflow: false`, `w,h >= 44px`) as proof of good composition when 3D landmarks are clipped, canvases shrink to illegible stamps, or adjacent hitboxes overlap.
+- Trust a capture's filename (`angle25`) without logging and asserting the actual measured state recorded in that frame.
+- Assume a solver proving a winning move *exists* validates the UI's own player-facing recommendation — always execute the recommended move directly in simulation.
+
+Empirical evidence: see [references/evidence.md](references/evidence.md).

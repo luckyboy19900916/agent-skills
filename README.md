@@ -74,4 +74,4 @@ python3 tests/task-orchestrator/live_dispatch_eval.py
 python3 tests/task-orchestrator/quality_eval.py
 ```
 
-All eval commands default to dry-run. `live_eval.py --live` validates parent-authored choices without tool calls. `live_dispatch_eval.py --live` authorizes ordinary read-only agents in disposable fixtures and verifies actual spawn/completion events; it never creates top-level tasks. `quality_eval.py --score RUN_ROOT` compares no-Skill, ignition-main, and ignition-Subagent result bundles without claiming that a single smoke run proves quality superiority.
+All eval commands default to dry-run. `live_eval.py --live` validates parent-authored choices without tool calls. `live_dispatch_eval.py --live` authorizes ordinary read-only agents in disposable fixtures and verifies actual spawn/completion events; it never creates top-level tasks. `quality_eval.py --score RUN_ROOT` reads no-Skill, ignition-main, and ignition-Subagent scores. Use `--require-comparison` in comparison jobs to fail on unpaired or missing evidence. See the [quality result format](tests/task-orchestrator/evals/quality-evidence.md).

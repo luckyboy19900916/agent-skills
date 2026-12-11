@@ -8,6 +8,7 @@
 
 | 用户想完成什么 | 打开的方法 | 交付时拿什么验证 |
 | --- | --- | --- |
+| 设计产品核心功能、完整 App 体验、硬件概念或跨触点产品结构 | [Product Design Harness](harnesses/product-design/HARNESS.md) | 与当前产品事实相符的机制/旅程/形态产物、实际独立评审及待验证项；按任务选择最短路径，默认停在产品设计 |
 | 从零起稿一个新页面、新工具或新产品界面 | [ui-draft-pipeline](skills/ui-draft-pipeline/SKILL.md) | 产品级语义 `DESIGN.md`、桌面 `1440×900` 与手机 `390×844` 精修自审、刻意保留（Kept）清单与 P0–P2 清零记录 |
 | 按参考短片复刻带运镜的实时 Three.js 场景 | [reference-video-to-threejs](skills/reference-video-to-threejs/SKILL.md) | 浏览器场景、可操作视角范围、原片与导出的同时间对照 |
 | 检查已有画面、转场与定稿的差别 | [screen-motion-qa](skills/screen-motion-qa/SKILL.md) | 相同视口、状态和时间的对照图；动效用连续帧，标出须上真机的结论 |
@@ -26,6 +27,12 @@
 | 搭建或整改一个产品仓的文档与规划；判断反复出现的问题该回到哪一层 | [product-loop](skills/product-loop/SKILL.md) | 只读宪章、产品、规划、交接四份就能接手；同一事实只出现一处；无断链 |
 
 新产品或新页面若尚无界面或批准视觉稿，直接按 [ui-draft-pipeline](skills/ui-draft-pipeline/SKILL.md) 在目标产品或项目目录落盘产品级语义 `DESIGN.md` 并跑通首版自审；只要求先定方向或用户旅程时，交付停在旅程、草图与待确认选择。本仓根目录的 `DESIGN.md` 始终只作方法路由，不被产品规格覆盖。第三方设计插件可补充出图、取稿或评审，具体接入取决于本机权限。现有方法的触发范围、对执行和独立评审的要求仍以各自的说明为准。
+
+## 产品设计 Harness 的版本边界
+
+也可明确说「启用产品设计 Harness」并给出产品和本轮设计目标。它与 Skills 平级，由主 Agent 负责专业决策，按需选择实际子 Agent 与方法；不会自动进入数据库、API、代码结构、PCB 或制造工程。当前是待实测的 V1 候选，运行成功不等于设计质量更好。
+
+Harness 暂从源码检出目录读取，安装器不会复制根 `harnesses/`。同一轮从同一个 commit 读取 Harness、角色、prompt、契约与方法，避免混入旧安装副本。现有 App/UI 方法仍按自己的触发条件启用；只要求设计时，使用 Harness 写明的设计阶段和停止点。
 
 ## 在另一台设备或另一个产品使用
 

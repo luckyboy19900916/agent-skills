@@ -90,6 +90,36 @@ class RoutingTests(unittest.TestCase):
         self.assertEqual(choice["execution_mode"], "contrast")
         self.assertEqual(choice["selected_roles"], ["principal_system_architect"] * 2)
 
+    def test_product_generators_have_generation_routes_without_review_authority(self):
+        self.assertEqual(router.VALID_ROLES, set(resolver.load_roles()))
+        base = {
+            "execution_mode": "single_sidecar",
+            "single_trajectory_loss": "one proposal may miss a viable value mechanism",
+            "trajectory_strategy": "add_independent",
+            "independent_value": "an independently generated bounded proposal",
+            "delegated_slices": ["generate a product concept"],
+            "acceptance_strategy": "parent checks the proposal against the supplied brief",
+            "reason": "independent alternatives can expose a better product mechanism",
+            "independently_sliceable": True, "result_verifiable": True,
+            "material_benefit": True, "context_can_be_compact": True,
+        }
+        for role_id in ("product_designer", "industrial_designer"):
+            with self.subTest(role_id=role_id):
+                case = {**base, "selected_roles": [role_id]}
+                choice = router.orchestration_choice(case)
+                self.assertEqual(choice["choice_status"], "selected")
+                self.assertEqual(choice["execution_mode"], "single_sidecar")
+                contrast = {**case, "execution_mode": "contrast", "contrast_mode": "solution",
+                            "delegated_slices": ["proposal a", "proposal b"],
+                            "selected_roles": [role_id, role_id]}
+                self.assertEqual(router.orchestration_choice(contrast)["execution_mode"], "contrast")
+                review = {**case, "execution_mode": "independent_review"}
+                self.assertEqual(router.orchestration_choice(review)["fallback_reason"],
+                                 "review_requires_judgment_role")
+                evidence = {**contrast, "execution_mode": "parallel_evidence", "contrast_mode": "none"}
+                self.assertEqual(router.orchestration_choice(evidence)["fallback_reason"],
+                                 "parallel_evidence_requires_evidence_roles")
+
     def test_route_checkpoints_recheck_material_transitions_only(self):
         for transition in router.CHECKPOINT_TRANSITIONS:
             with self.subTest(transition=transition):
@@ -283,6 +313,37 @@ class RoleResolutionTests(unittest.TestCase):
             self.assertEqual(role["write_authority"], "none")
             self.assertIn(role["selected_runtime"]["agent_type"], {"default", "explorer", "worker"})
             self.assertFalse(role["selected_runtime"]["fork_context"])
+
+    def test_product_generators_are_read_only_execution_roles_outside_expert_panels(self):
+        panel_roles = {role_id for panel in resolver.load_panels().values() for role_id in panel["roles"]}
+        for role_id, contract in (("product_designer", "product_design"),
+                                  ("industrial_designer", "industrial_design")):
+            with self.subTest(role_id=role_id):
+                result = resolver.resolve(role_id)
+                self.assertEqual(result["kind"], "execution")
+                self.assertEqual(result["write_authority"], "none")
+                self.assertEqual(result["context_policy"], "compact_no_fork")
+                self.assertFalse(result["selected_runtime"]["fork_context"])
+                self.assertEqual(result["quality_profile"]["judgment_scope"], "bounded")
+                self.assertEqual(result["quality_profile"]["minimum_runtime_class"], "frontier")
+                self.assertEqual(result["output_contract"], contract)
+                self.assertNotIn(role_id, panel_roles)
+
+    def test_generation_contracts_do_not_replace_existing_review_contracts(self):
+        expected = {
+            "experience_architect": ("experience_review", {"journey_evidence", "broken_transitions", "recovery_gaps"}),
+            "creative_director": ("creative_review", {"coherence_findings", "strongest_direction", "removals"}),
+            "design_auditor": ("design_audit", {"reviewed_viewports_and_states", "findings", "missing_states"}),
+            "principal_system_architect": ("architecture_decision", {"ownership_and_boundaries", "migration_risks", "rollback"}),
+        }
+        for role_id, (contract, fields) in expected.items():
+            with self.subTest(role_id=role_id):
+                result = resolver.resolve(role_id, include_prompt=False)
+                self.assertEqual(result["kind"], "expert")
+                self.assertEqual(result["write_authority"], "none")
+                self.assertEqual(result["output_contract"], contract)
+                self.assertTrue(fields <= set(result["output_fields"]))
+                self.assertTrue({"proposal", "form_directions"}.isdisjoint(result["output_fields"]))
 
     def test_quality_profiles_and_panels_resolve(self):
         for role_id in resolver.load_roles():

@@ -1,0 +1,7 @@
+interface:
+  display_name: "Product Concept Design"
+  short_description: "Shape product functions and complete App journeys"
+  default_prompt: "Use $product-concept-design to propose a focused product mechanism and its complete user journey."
+
+policy:
+  allow_implicit_invocation: false

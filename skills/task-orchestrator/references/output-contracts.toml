@@ -57,3 +57,9 @@ fields = ["role_id", "verdict", "measurement_scope", "baseline", "hot_paths", "f
 
 [contracts.contrast_decision]
 fields = ["run_id", "contrast_mode", "verdict", "shared_facts", "independent_positions", "real_conflicts", "resolved_tradeoffs", "final_decision", "implementation_path", "validation", "residual_risk"]
+
+[contracts.product_design]
+fields = ["role_id", "design_scope", "context_basis", "problem_frame", "proposal", "function_model", "product_structure", "journey_and_states", "visual_direction", "alternatives_and_deletions", "assumptions_and_unknowns", "validation_plan"]
+
+[contracts.industrial_design]
+fields = ["role_id", "context_basis", "usage_scenarios", "form_directions", "physical_interaction", "ergonomic_assumptions", "cmf_direction", "physical_digital_mapping", "feasibility_limits", "alternatives_and_deletions", "validation_plan"]

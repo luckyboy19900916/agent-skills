@@ -1,0 +1,7 @@
+interface:
+  display_name: "Industrial Concept Design"
+  short_description: "Explore physical form and product interaction"
+  default_prompt: "Use $industrial-concept-design to explore a physical product concept and test its interaction assumptions."
+
+policy:
+  allow_implicit_invocation: false

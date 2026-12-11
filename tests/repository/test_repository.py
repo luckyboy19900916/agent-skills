@@ -9,6 +9,7 @@ import tempfile
 import threading
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -46,6 +47,15 @@ class RepositoryValidationTests(unittest.TestCase):
             with self.subTest(skill=skill):
                 self.assertIn(f"]({route.as_posix()})", entry)
                 self.assertTrue((ROOT / route).is_file())
+
+    def test_product_design_harness_is_reachable_from_the_shared_entry(self):
+        entry = (ROOT / "DESIGN.md").read_text(encoding="utf-8")
+        self.assertIn("](harnesses/product-design/HARNESS.md)", entry)
+        harness = ROOT / "harnesses" / "product-design"
+        for relative in ("HARNESS.md", "workflows/functional.md", "workflows/app.md",
+                         "workflows/hardware.md", "evaluation.md"):
+            with self.subTest(path=relative):
+                self.assertTrue((harness / relative).read_text(encoding="utf-8").strip())
 
     def test_falsifiable_design_loop_is_explicit_only(self):
         skill = (ROOT / "skills" / "falsifiable-design-loop" / "SKILL.md").read_text()
@@ -100,8 +110,17 @@ class InstallerTests(unittest.TestCase):
             (home / "agents").mkdir()
             (home / "agents" / "user.toml").write_text("name='user'\n")
             (home / "config.toml").write_text("[agents]\nmax_depth = 1\n")
+            additions = {"product-concept-design", "industrial-concept-design"}
+            previous_skills = tuple(name for name in installer.SKILLS if name not in additions)
+            with patch.object(installer, "SKILLS", previous_skills):
+                installer.install(ROOT, home)
+                installer.check(ROOT, home)
+            for name in additions:
+                self.assertFalse((home / "skills" / name).exists())
             installer.install(ROOT, home)
             installer.check(ROOT, home)
+            self.assertEqual(set(installer.read_manifest(home)["skills"]) - set(previous_skills), additions)
+            self.assertFalse((home / "harnesses").exists())
             installer.uninstall(home)
             installer.check_uninstalled(home)
             state = installer.read_manifest(home)
@@ -110,6 +129,8 @@ class InstallerTests(unittest.TestCase):
             installer.restore(home, backup)
             installer.check(ROOT, home)
             self.assertTrue((home / "agents" / "user.toml").exists())
+            for name in additions:
+                self.assertTrue((home / "skills" / name / "SKILL.md").is_file())
 
     def test_uninstall_rejects_modified_managed_file(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -120,6 +141,29 @@ class InstallerTests(unittest.TestCase):
             target.write_text(target.read_text() + "changed\n")
             with self.assertRaisesRegex(ValueError, "modified managed skill"):
                 installer.uninstall(home)
+
+    def test_catalog_upgrade_refuses_managed_drift_without_losing_local_material(self):
+        with tempfile.TemporaryDirectory() as directory:
+            home = Path(directory)
+            additions = {"product-concept-design", "industrial-concept-design"}
+            previous_skills = tuple(name for name in installer.SKILLS if name not in additions)
+            with patch.object(installer, "SKILLS", previous_skills):
+                installer.install(ROOT, home)
+            target = home / "skills" / "atmospheric-micro-experience"
+            entry = target / "SKILL.md"
+            entry.write_text(entry.read_text(encoding="utf-8") + "\nLocal design note.\n", encoding="utf-8")
+            extra = target / "references" / "local-concept-notes.md"
+            extra.write_text("Local material awaiting source review.\n", encoding="utf-8")
+            before = installer.digest(home)
+            manifest_before = installer.manifest_path(home).read_bytes()
+            for adopt_existing in (False, True):
+                with self.subTest(adopt_existing=adopt_existing):
+                    with self.assertRaisesRegex(ValueError, "modified managed skill: atmospheric-micro-experience"):
+                        installer.install(ROOT, home, adopt_existing=adopt_existing)
+                    self.assertEqual(installer.digest(home), before)
+                    self.assertEqual(installer.manifest_path(home).read_bytes(), manifest_before)
+            for name in additions:
+                self.assertFalse((home / "skills" / name).exists())
 
     def test_installed_resolver_carries_offline_toml_fallback(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -135,12 +179,20 @@ class InstallerTests(unittest.TestCase):
                 text=True, capture_output=True,
             )
             self.assertEqual(import_probe.returncode, 0, import_probe.stderr)
-            resolver_probe = subprocess.run(
-                [sys.executable, str(scripts / "resolve_role.py"), "evidence_extractor", "--without-prompt"],
-                text=True, capture_output=True,
-            )
-            self.assertEqual(resolver_probe.returncode, 0, resolver_probe.stderr)
-            self.assertEqual(json.loads(resolver_probe.stdout)["role_id"], "evidence_extractor")
+            for name in ("product-concept-design", "industrial-concept-design"):
+                validator.validate_markdown_links(home / "skills" / name)
+            for role_id in ("evidence_extractor", "product_designer", "industrial_designer"):
+                with self.subTest(role_id=role_id):
+                    resolver_probe = subprocess.run(
+                        [sys.executable, "-B", str(scripts / "resolve_role.py"), role_id],
+                        text=True, capture_output=True,
+                    )
+                    self.assertEqual(resolver_probe.returncode, 0, resolver_probe.stderr)
+                    resolved = json.loads(resolver_probe.stdout)
+                    self.assertEqual(resolved["role_id"], role_id)
+                    self.assertEqual(resolved["write_authority"], "none")
+                    self.assertTrue(Path(resolved["prompt_path"]).resolve().is_relative_to(home.resolve()))
+                    self.assertIn("# Shared Role Contract", resolved["prompt"])
 
 
 if __name__ == "__main__":

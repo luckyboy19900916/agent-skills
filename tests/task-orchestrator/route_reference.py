@@ -24,6 +24,7 @@ VALID_ROLES = {
     "principal_system_architect", "senior_psychologist", "experience_architect",
     "creative_director", "design_auditor", "critical_thinker", "scientist", "social_thinker",
     "game_director", "world_architect",
+    "product_designer", "industrial_designer",
 }
 EVIDENCE_ROLES = {"evidence_extractor", "summary_worker", "code_explorer", "test_log_analyst", "researcher"}
 JUDGMENT_ROLES = {

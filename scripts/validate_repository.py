@@ -32,6 +32,7 @@ REQUIRED_ROLES = {
     "researcher", "product_visionary", "principal_system_architect", "senior_psychologist",
     "experience_architect", "creative_director", "design_auditor", "critical_thinker", "scientist",
     "social_thinker", "game_director", "world_architect",
+    "product_designer", "industrial_designer",
 }
 LOCAL_LINK = re.compile(r"\[[^\]]+\]\(([^)]+)\)")
 
@@ -131,6 +132,10 @@ def validate(root: Path = ROOT) -> None:
         assert role["verification_difficulty"] in {"easy", "moderate", "difficult"}, role_id
         assert role["recommended_agent_type"] in {"default", "explorer", "worker"}, role_id
         assert role["write_authority"] in {"none", "bounded"}, role_id
+        if role_id in {"product_designer", "industrial_designer"}:
+            assert role["kind"] == "execution", role_id
+            assert role["write_authority"] == "none", role_id
+            assert role["judgment_scope"] == "bounded", role_id
         runtime_class = {"gpt-5.6-luna": "throughput", "gpt-5.6-terra": "balanced",
                          "gpt-5.6-sol": "frontier"}.get(role["recommended_model"])
         assert runtime_class is not None, role_id

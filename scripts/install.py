@@ -41,6 +41,8 @@ SKILLS = (
     "devin-test-machine",
     "concept-to-print",
     "product-loop",
+    "product-concept-design",
+    "industrial-concept-design",
 )
 INSTALLER_VERSION = 17
 VALIDATOR_VERSION = 17  # must match validate_repository.py

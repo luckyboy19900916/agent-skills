@@ -1,10 +1,10 @@
 # Agent Skills
 
-Skills shared by Codex and Claude Code. Every Skill is a folder under `skills/` with a `SKILL.md`; the installer currently installs them into Codex (`~/.codex/skills`).
+Shared Skills and an experimental Product Design Harness for Codex and Claude Code. Every Skill is a folder under `skills/` with a `SKILL.md`; the installer currently installs them into Codex (`~/.codex/skills`).
 
 This repository is the single home of our working methods. Product repositories (Sleep, Focus, Dot, ai-minigames) only link here; improvements to a method are made here, then picked up by every product.
 
-[跨设备设计入口](DESIGN.md) · [共享游戏商用资产与工具链](docs/game-assets-pipeline.md) · [项目技能与插件评估](docs/research/2026-11-24-project-skill-fit.md)
+[跨设备设计入口](DESIGN.md) · [产品设计 Harness](harnesses/product-design/HARNESS.md) · [共享游戏商用资产与工具链](docs/game-assets-pipeline.md) · [项目技能与插件评估](docs/research/2026-11-24-project-skill-fit.md)
 
 | Skill | Invocation | What it does | Details |
 | --- | --- | --- | --- |
@@ -26,10 +26,21 @@ This repository is the single home of our working methods. Product repositories 
 | [devin-test-machine](skills/devin-test-machine/SKILL.md) | explicit only | Runs checks the host cannot run (real-GPU WebGL frame time and renderer, WebKit/Safari smoke, macOS/Xcode) on a throwaway Devin cloud session: ships only build artifacts, keeps the box awake while it works, pulls results back by SHA-256, and shuts it down when the job ends | [evidence](skills/devin-test-machine/references/evidence.md) |
 | [concept-to-print](skills/concept-to-print/SKILL.md) | explicit only | Takes an approved concept image to a gated, printable 3D model and drawings | [evidence](skills/concept-to-print/references/evidence.md) |
 | [product-loop](skills/product-loop/SKILL.md) | explicit only | Product planning template: rough needs → constitution → detailed design → implementation → feedback loop, with problems sent back to the layer that caused them; sets up or overhauls a product repo's documents | [evidence](skills/product-loop/references/evidence.md) |
+| [product-concept-design](skills/product-concept-design/SKILL.md) | explicit only | Designs product mechanisms, nontechnical product structure and complete App journeys; stops at the requested design artifact | [evidence](skills/product-concept-design/references/evidence.md) |
+| [industrial-concept-design](skills/industrial-concept-design/SKILL.md) | explicit only | Explores function/form, physical interaction, ergonomic assumptions and soft/hard concept coherence before engineering | [evidence](skills/industrial-concept-design/references/evidence.md) |
+
+## Product Design Harness (experimental V1)
+
+Open [HARNESS.md](harnesses/product-design/HARNESS.md) explicitly from this checkout to design product functions, complete App journeys or industrial concepts. Example: “启用产品设计 Harness，先读取当前产品事实和批准设计，设计核心使用旅程，按需选择方法与独立评审，交付停在产品设计。”
+
+The Harness is a peer of `skills/`, with five documents and no separate role registry or scheduler. Two candidate read-only generators (`product_designer`, `industrial_designer`) join task-orchestrator; existing experience/creative/critical reviewers retain their contracts. Simple tasks stay with the main Agent. Actual runtime dispatch must be supported and observed; same-context role rotation is not independent review.
+
+Use Harness, roles and methods from one checkout/revision. The installer still copies only Skills and existing native templates; it does not install the Harness. Both clients can read the source entry, but runtime and tool support must be checked per client. The [evaluation protocol](harnesses/product-design/evaluation.md) separates integration, design capability and controlled quality gains. V1 does not yet establish superior design.
 
 ## Layout
 
 ```text
+harnesses/<name>/  not installed: explicit source entry, workflows and evaluation
 skills/<name>/   installed: SKILL.md, agents/openai.yaml, references/ (incl. short evidence), scripts/
 docs/<name>/     not installed: design notes for one Skill
 docs/research/   not installed: dated trial records and the research agenda
@@ -52,7 +63,9 @@ python3 scripts/install.py
 python3 scripts/install.py --check
 ```
 
-The installer preflights configuration and ownership before writing, refuses to replace unmanaged same-name Skills, manages all Skills atomically, preserves unrelated personal files, and supports Python 3.9+ offline. Use `--adopt-existing` only when intentionally moving a hand-installed Skill under repository management; the previous directory is retained under `~/.codex/skill-installations/backups/adopted-*`.
+The installer preflights configuration and ownership before writing, refuses to replace unmanaged same-name Skills, replaces each managed target atomically, preserves unrelated personal files, and supports Python 3.9+ offline. Use `--adopt-existing` only when intentionally moving a hand-installed Skill under repository management; the previous directory is retained under `~/.codex/skill-installations/backups/adopted-*`.
+
+If a managed installation has local edits, preserve and reconcile those edits before updating; do not use adoption or a forced reinstall to hide drift. Harness branch trials can use a disposable `--codex-home` and must not overwrite personal installations.
 
 ## Uninstall And Restore
 

@@ -38,6 +38,7 @@ SKILLS = (
     "game-mechanics-balance-opt",
     "web-game-perf-mobile-opt",
     "atmospheric-micro-experience",
+    "interactive-picture-book",
     "devin-test-machine",
     "concept-to-print",
     "product-loop",

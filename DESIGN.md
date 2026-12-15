@@ -22,6 +22,7 @@
 | 深化游戏机制、校验关卡节奏与软锁、跑平衡机器人与次日留存 | [game-mechanics-balance-opt](skills/game-mechanics-balance-opt/SKILL.md) | 实测控制器指标、软锁图/蒙特卡洛机器人报告、新机制与每日/无尽验证 |
 | 剖析网页与移动端性能、压低首屏包体、稳住高刷与触控热区 | [web-game-perf-mobile-opt](skills/web-game-perf-mobile-opt/SKILL.md) | 3× DPR / 4× CPU 模拟剖析、首屏 `<= 20 MB` 分解、60/144 Hz 与 5 视口验图 |
 | 制作或打磨无分数、无仪表盘的交互式氛围微体验与陪伴场景 | [atmospheric-micro-experience](skills/atmospheric-micro-experience/SKILL.md) | 零 HUD 静谧角标、误触保轻语、焦点静默与零漂移守恒、横竖屏空间对照及跨模型审图 |
+| 把参考帖或参考视频做成给三到六岁孩子看的互动绘本 | [interactive-picture-book](skills/interactive-picture-book/SKILL.md) | 仓库主人点头的主画面、与原作的同屏对比、竖横两种模拟手机走完一遍、`verify.mjs` 与字体缺字检查、署名与许可表，真手机试玩单列 |
 | 将已批准的硬件概念图做成可打印模型 | [concept-to-print](skills/concept-to-print/SKILL.md) | 正侧轮廓、关键特征、尺寸和切片记录，实物装配单独验证 |
 | 搭建或整改一个产品仓的文档与规划；判断反复出现的问题该回到哪一层 | [product-loop](skills/product-loop/SKILL.md) | 只读宪章、产品、规划、交接四份就能接手；同一事实只出现一处；无断链 |
 

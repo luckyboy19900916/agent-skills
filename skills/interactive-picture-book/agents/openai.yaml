@@ -1,0 +1,7 @@
+interface:
+  display_name: "互动绘本复刻"
+  short_description: "把参考帖或视频做成三到六岁、竖屏离线的互动绘本：先看原作、改写成无输赢的睡前故事、主画面点头后再做完整版、光圈提示、手指抬起启动声音、字体缺字检查与署名"
+  default_prompt: "Use $interactive-picture-book to turn this reference post or video into an offline, phone-first interactive picture book: confirm the original is visible, rewrite it as a bedtime story with no win or loss, stop for the owner's approval of one main picture, then build the full book with tap cues, music, font check, verify script and credits."
+
+policy:
+  allow_implicit_invocation: false

@@ -1,6 +1,6 @@
 # 雨夜街景复刻验证 · 2026-12-02
 
-可复跑的构建入口位于同账号的 `interesting-demos` 仓库，目录为 `demos/rain-in-la/`。Eddie Lee 公开说明原作用了实时高斯泼溅。本例采用标定视角、深度网格和纹理重投影。[作者原帖](https://x.com/eddietree/status/2127925348516176049) · [作者技术说明](https://x.com/eddietree/status/2127925350768509061)
+可复跑的构建入口位于同账号的 `interesting-demos` 仓库，分支 `cases/rain-in-la` 的 `demos/rain-in-la/`（未并入主分支）。Eddie Lee 公开说明原作用了实时高斯泼溅。本例采用标定视角、深度网格和纹理重投影。[作者原帖](https://x.com/eddietree/status/2127925348516176049) · [作者技术说明](https://x.com/eddietree/status/2127925350768509061)
 
 | 实测项目 | 观察结果 |
 | --- | --- |

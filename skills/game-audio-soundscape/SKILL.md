@@ -39,7 +39,7 @@ description: "Explicit-only game audio, mixing, and adaptive music pipeline (游
 4. **批处理规范化与无缝裁剪。**
    - 统一母带预处理：去除首尾多余静音（SFX 触发延迟 `< 10 ms`）、统一采样率（`44.1 kHz` 或 `48 kHz`）、静音/防削波检查、音乐找过零循环点并验证首尾衔接；网页运行包按需编码为高效 MP3/OGG/AAC（长音乐流式按需加载，短 SFX 预解码常驻内存）。
 5. **接入混音总线与平台合规钩子。**
-   - 接通浏览器首次手势解锁 `AudioContext`、页面失焦/隐藏自动静音挂起、广告播放前强制静音且广告结束后按用户原状态恢复（含 `adError` 安全回退）。
+   - 接通浏览器首次手势解锁 `AudioContext`（在 `pointerup`／`touchend`／`click` 里调用 `resume()`；手机上在 `pointerdown`／`touchstart` 里调用无效），页面失焦/隐藏自动静音挂起且隐藏期间不恢复（只在 `!document.hidden` 时 `resume()`）、广告播放前强制静音且广告结束后按用户原状态恢复（含 `adError` 安全回退）。
 6. **客观计量 + 真人听审分离报告。**
    - 用 `ffmpeg -hide_banner -nostats -i <clip> -vn -af ebur128=peak=true:framelog=quiet -f null -` 测量每条资产及合成会话的集成响度（`I`）与真峰值（`Peak`），同时检查频谱/静音比例/循环接缝。
    - 在状态报告中明确区分：**客观响度与播放链路已验** vs **真人耳机/外放听感（织体平衡、闪避呼吸感、踩点顺滑度）仍待人工听审**，绝不冒充已听审。

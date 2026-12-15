@@ -8,6 +8,7 @@ description: "Explicit-only craft workflow for non-gamified interactive atmosphe
 ## 何时用
 
 - 制作或打磨**无分数、无胜负、无仪表盘**的交互式氛围场景、可探索微景观、睡前/专注陪伴画面或交互式绘本切片（例如雨夜水洼倒影、立体纸艺展开、风吹林地、海岸候潮、注视交互、轻点云观察匣）。
+- 不用于给三到六岁孩子看、每一步用光圈明示的互动绘本（用 [interactive-picture-book](../interactive-picture-book/SKILL.md)）；本 Skill 的「藏而后显」与绘本的「下一步看得见」相反。
 - 不用于表单/看板/工具页面（用 [ui-draft-pipeline](../ui-draft-pipeline/SKILL.md)），不用于按参考短片复刻带运镜的 Three.js 场景（用 [reference-video-to-threejs](../reference-video-to-threejs/SKILL.md)），也不用于战斗打击感与胜负数值循环（用 [game-feel-juice-opt](../game-feel-juice-opt/SKILL.md) 与 [game-mechanics-balance-opt](../game-mechanics-balance-opt/SKILL.md)）。
 - 仅在用户显式调用 `$atmospheric-micro-experience` 或明确要求按本流程制作/审查氛围微体验时启用；不因话题相似隐式触发。
 

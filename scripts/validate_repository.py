@@ -105,7 +105,9 @@ def validate(root: Path = ROOT) -> None:
         assert skill_text.startswith(f"---\nname: {name}\ndescription: "), name
         skill_yaml = (root / "skills" / name / "agents" / "openai.yaml").read_text(encoding="utf-8")
         assert skill_yaml.startswith("interface:\n") and "policy:\n" in skill_yaml, name
-        if name != "task-orchestrator":
+        if name == "design-translator":
+            assert "allow_implicit_invocation: true" in skill_yaml
+        elif name != "task-orchestrator":
             assert "allow_implicit_invocation: false" in skill_yaml, f"{name} must be explicit-only"
 
     roles_path = skill / "references" / "roles.toml"

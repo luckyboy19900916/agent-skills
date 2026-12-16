@@ -4,4 +4,4 @@ interface:
   default_prompt: "Use $design-translator to turn my feedback into a precise design prompt in Chinese, preserving my constraints and adding observable checks."
 
 policy:
-  allow_implicit_invocation: false
+  allow_implicit_invocation: true

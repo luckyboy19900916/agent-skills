@@ -25,6 +25,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SKILLS = (
     "task-orchestrator",
     "falsifiable-design-loop",
+    "design-translator",
     "ui-draft-pipeline",
     "reference-video-to-threejs",
     "screen-motion-qa",
@@ -43,8 +44,8 @@ SKILLS = (
     "concept-to-print",
     "product-loop",
 )
-INSTALLER_VERSION = 17
-VALIDATOR_VERSION = 17  # must match validate_repository.py
+INSTALLER_VERSION = 18
+VALIDATOR_VERSION = 18  # must match validate_repository.py
 
 
 def digest(path: Path) -> str:

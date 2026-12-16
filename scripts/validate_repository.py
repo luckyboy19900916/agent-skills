@@ -16,7 +16,7 @@ except ModuleNotFoundError:  # Python 3.9-3.10
 
 
 ROOT = Path(__file__).resolve().parents[1]
-VALIDATOR_VERSION = 17
+VALIDATOR_VERSION = 18
 OLD_SKILLS = ("task-router", "expert-role-router", "context-offload-router", "sol-ultra-handoff")
 REMOVED_FILES = (
     "skills/task-orchestrator/references/expert-roles.md",
@@ -209,7 +209,7 @@ def validate(root: Path = ROOT) -> None:
         assert not (root / relative).exists(), f"removed contract still present: {relative}"
 
     install_values = constants(root / "scripts" / "install.py")
-    assert install_values["INSTALLER_VERSION"] == 17
+    assert install_values["INSTALLER_VERSION"] == 18
     assert install_values["VALIDATOR_VERSION"] == VALIDATOR_VERSION
     validate_markdown_links(root)
 

@@ -5,7 +5,7 @@ Lifecycle: ACTIVE
 
 ## Repository Role
 
-This repository is the source, release, installation, and lifecycle Owner for the agent Skills under `skills/`: `task-orchestrator`, `falsifiable-design-loop`, and the explicit-only workflow Skills `design-translator`, `ui-draft-pipeline`, `reference-video-to-threejs`, `screen-motion-qa`, `app-design-pipeline`, `game-release-playtest`, `sprite-animation-pipeline`, `tripo-3d-web-pipeline`, `game-art-2d-pipeline`, `game-audio-soundscape`, `game-feel-juice-opt`, `game-mechanics-balance-opt`, `web-game-perf-mobile-opt`, `atmospheric-micro-experience`, `interactive-picture-book`, `devin-test-machine`, `concept-to-print`, and `product-loop`. It owns their invocation boundaries, routing and role contracts, managed installation copies, uninstall/restore behavior, and the dated evidence behind the workflow Skills.
+This repository is the source, release, installation, and lifecycle Owner for the agent Skills under `skills/`: `task-orchestrator`, `falsifiable-design-loop`, the automatic `design-translator`, and the explicit-only workflow Skills `ui-draft-pipeline`, `reference-video-to-threejs`, `screen-motion-qa`, `app-design-pipeline`, `game-release-playtest`, `sprite-animation-pipeline`, `tripo-3d-web-pipeline`, `game-art-2d-pipeline`, `game-audio-soundscape`, `game-feel-juice-opt`, `game-mechanics-balance-opt`, `web-game-perf-mobile-opt`, `atmospheric-micro-experience`, `interactive-picture-book`, `devin-test-machine`, `concept-to-print`, and `product-loop`. It owns their invocation boundaries, routing and role contracts, managed installation copies, uninstall/restore behavior, and the dated evidence behind the workflow Skills.
 
 It is also the single place where these methods are improved. Product repositories (Sleep, Focus, Dot, ai-minigames) link to the Skills here and keep only their own product parameters and findings; they do not fork or rewrite a method. The long-term purpose is that the same methods carry from one product to many apps and games, so research on adapting them lives in `docs/research/`.
 
@@ -18,7 +18,7 @@ It is also the single place where these methods are improved. Product repositori
 
 ## Intended Outcome
 
-A user can install the Skills and receive their declared behavior without losing authority over scope or delegation: explicit-only Skills run only when explicitly requested, while task orchestration may perform its lightweight implicit ignition but delegates only when platform policy and user authorization permit it and the independent work is worth its coordination cost.
+A user can install the Skills and receive their declared behavior without losing authority over scope or delegation: explicit-only Skills run only when explicitly requested, while design feedback can invoke design-translator automatically and task orchestration may perform its lightweight implicit ignition but delegates only when platform policy and user authorization permit it and the independent work is worth its coordination cost.
 
 ## Scope / Non-Goals
 
@@ -37,9 +37,11 @@ It does not own the Codex or Claude Code platforms, models, account permissions,
 
 - This repository is the only source and release Owner for every Skill under `skills/`.
 - Installed copies are managed derivatives, not an independent source of truth; their content must match the owned source version and installation manifest.
-- `falsifiable-design-loop`, `design-translator`, `ui-draft-pipeline`, `reference-video-to-threejs`, `screen-motion-qa`, `app-design-pipeline`, `game-release-playtest`, `sprite-animation-pipeline`, `tripo-3d-web-pipeline`, `game-art-2d-pipeline`, `game-audio-soundscape`, `game-feel-juice-opt`, `game-mechanics-balance-opt`, `web-game-perf-mobile-opt`, `atmospheric-micro-experience`, `interactive-picture-book`, `devin-test-machine`, `concept-to-print`, and `product-loop` are explicit-only and must not activate from topic similarity.
+- `falsifiable-design-loop`, `ui-draft-pipeline`, `reference-video-to-threejs`, `screen-motion-qa`, `app-design-pipeline`, `game-release-playtest`, `sprite-animation-pipeline`, `tripo-3d-web-pipeline`, `game-art-2d-pipeline`, `game-audio-soundscape`, `game-feel-juice-opt`, `game-mechanics-balance-opt`, `web-game-perf-mobile-opt`, `atmospheric-micro-experience`, `interactive-picture-book`, `devin-test-machine`, `concept-to-print`, and `product-loop` are explicit-only and must not activate from topic similarity.
 - `task-orchestrator` may activate implicitly under its declared ignition rule, but repository size, complexity, or cheaper workers never authorizes delegation.
 - The Codex runtime owns actual tool availability and platform authorization; the Skill must report unsupported capabilities honestly.
+
+- `design-translator` automatically interprets informal design feedback in context. It grants no execution or delegation authority. Exclude unrelated status checks, debugging, and literal translation.
 
 ## Authority
 

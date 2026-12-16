@@ -1,0 +1,7 @@
+interface:
+  display_name: "设计翻译"
+  short_description: "把硬件、App 和游戏的口语反馈转成具体设计指令，保留约束并给出验收方法"
+  default_prompt: "Use $design-translator to turn my feedback into a precise design prompt in Chinese, preserving my constraints and adding observable checks."
+
+policy:
+  allow_implicit_invocation: false

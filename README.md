@@ -9,6 +9,7 @@ This repository is the single home of our working methods. Product repositories 
 | Skill | Invocation | What it does | Details |
 | --- | --- | --- | --- |
 | [task-orchestrator](skills/task-orchestrator/SKILL.md) | implicit, lightweight | Decides whether work stays in the main thread or is delegated, and with which role and runtime | [docs](docs/task-orchestrator/README.md) |
+| [design-translator](skills/design-translator/SKILL.md) | explicit only | 说“设计翻译”并附上原话，将硬件、App、游戏反馈转为专业提示词和验收点。未安装时可手动提供技能正文及相关词条。 | [examples](skills/design-translator/references/evidence.md) |
 | [falsifiable-design-loop](skills/falsifiable-design-loop/SKILL.md) | explicit only | Turns subjective design or tuning claims into falsifiable, replayable acceptance (incl. cross-model visual/source audit) | [evidence](skills/falsifiable-design-loop/references/evidence.md) |
 | [ui-draft-pipeline](skills/ui-draft-pipeline/SKILL.md) | explicit only | Drafts a 0-to-1 new UI before code: mood-matched semantic `DESIGN.md` with tokens and ASCII wireframes, fit-and-anti-wireframe critique, tactile responsive build, desktop/mobile screenshot self-audit with craft-preserving de-noise and `Kept` review | [evidence](skills/ui-draft-pipeline/references/evidence.md) |
 | [reference-video-to-threejs](skills/reference-video-to-threejs/SKILL.md) | explicit only | Reconstructs a filmed camera path, scene depth and moving effects in Three.js, with offline playback and timed frame comparisons | [evidence](skills/reference-video-to-threejs/references/evidence.md) |

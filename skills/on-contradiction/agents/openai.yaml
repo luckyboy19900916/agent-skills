@@ -1,0 +1,7 @@
+interface:
+  display_name: "On Contradiction"
+  short_description: "从具体事实判断当前主要矛盾、主导方面及其发生转化的条件"
+  default_prompt: "请用 $on-contradiction 分析当前阶段的主要矛盾、主要方面和可能推翻判断的证据。"
+
+policy:
+  allow_implicit_invocation: true

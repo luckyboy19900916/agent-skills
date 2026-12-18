@@ -9,7 +9,8 @@ This repository is the single home of our working methods. Product repositories 
 | Skill | Invocation | What it does | Details |
 | --- | --- | --- | --- |
 | [task-orchestrator](skills/task-orchestrator/SKILL.md) | implicit, lightweight | Decides whether work stays in the main thread or is delegated, and with which role and runtime | [docs](docs/task-orchestrator/README.md) |
-| [contradiction-analysis](skills/contradiction-analysis/SKILL.md) | automatic on dialectical analysis requests | 用《矛盾论》分析具体过程、主次关系和转化条件，支持持续只读观察；小决策可用三步简版。 | [案例](skills/contradiction-analysis/references/evidence.md) |
+| [On Practice](skills/on-practice/SKILL.md) | automatic on requests to test explanations against outcomes | 用《实践论》从成败差异中提出解释，检验预期，修正做法，判断经验能否迁移。 | [案例](skills/on-practice/references/evidence.md) |
+| [On Contradiction](skills/on-contradiction/SKILL.md) | automatic on dialectical analysis requests | 用《矛盾论》分析具体过程、主次关系和转化条件，支持持续只读观察；小决策可用三步简版。 | [案例](skills/on-contradiction/references/evidence.md) |
 | [design-translator](skills/design-translator/SKILL.md) | automatic on design feedback | 直接描述想调整的设计效果，将硬件、App、游戏反馈转为专业提示词和验收点。未安装时可手动提供技能正文及相关词条。 | [examples](skills/design-translator/references/evidence.md) |
 | [falsifiable-design-loop](skills/falsifiable-design-loop/SKILL.md) | explicit only | Turns subjective design or tuning claims into falsifiable, replayable acceptance (incl. cross-model visual/source audit) | [evidence](skills/falsifiable-design-loop/references/evidence.md) |
 | [ui-draft-pipeline](skills/ui-draft-pipeline/SKILL.md) | explicit only | Drafts a 0-to-1 new UI before code: mood-matched semantic `DESIGN.md` with tokens and ASCII wireframes, fit-and-anti-wireframe critique, tactile responsive build, desktop/mobile screenshot self-audit with craft-preserving de-noise and `Kept` review | [evidence](skills/ui-draft-pipeline/references/evidence.md) |
@@ -43,6 +44,8 @@ archive/         superseded material kept for reference only
 ```
 
 Research on adapting these methods to each product, and to producing many apps and games, is tracked in [docs/research](docs/research/README.md). Product findings from running a method belong to that product's repository, not here.
+
+Use `$on-practice` for 《实践论》 and `$on-contradiction` for 《矛盾论》. The latter replaces `$contradiction-analysis`. Reinstall to update managed copies and change saved prompts that use the old name.
 
 The installation manifest keeps its historical file name, `~/.codex/skill-installations/codex-skills.json`, so existing installations stay managed after the repository rename.
 

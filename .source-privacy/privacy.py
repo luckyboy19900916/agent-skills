@@ -204,7 +204,23 @@ def filename(path,rules):
         raise ValueError('local private material must not enter Git history')
     CHECKED_FILENAMES.add(cache_key)
 
-def audit(tips, rules, allow_trees=False):
+def push_audit(updates, rules):
+    # Only the server-advertised old tip of this same ref proves prior publication.
+    # New refs and missing bases receive a full audit. Never trust tracking refs.
+    for line in updates:
+        fields=line.split()
+        if len(fields)!=4 or not all(re.fullmatch('(?:[0-9a-f]{40}|[0-9a-f]{64})',x) for x in fields[1::2]):
+            raise ValueError('invalid push update')
+        tip,base=fields[1::2]
+        if set(tip)=={'0'}:continue
+        published=set()
+        if (fields[2].startswith('refs/heads/') and set(base)!={'0'}
+                and subprocess.run(['git','cat-file','-e',base+'^{commit}'],
+                                   stderr=subprocess.DEVNULL).returncode==0):
+            published=set(git('rev-list',base).decode().splitlines())
+        audit([tip],rules,published=published)
+
+def audit(tips, rules, allow_trees=False, *, published=()):
     objects=set(); commits=set(); tags=set();root_trees=set()
     for tip in tips:
         kind=git('cat-file','-t',tip).strip()
@@ -244,7 +260,13 @@ def audit(tips, rules, allow_trees=False):
                 for label in (b'author ',b'committer '):
                     values=[line[len(label):] for line in h.splitlines() if line.startswith(label)]
                     if len(values)!=1:raise ValueError('missing commit identity')
-                    ident(values[0],rules)
+                    if oid not in published:
+                        ident(values[0],rules)
+                if oid in published:
+                    # Existing identities cannot be changed by this update. Still
+                    # scan the other headers, message and entire reachable tree.
+                    h=b'\n'.join(line for line in h.split(b'\n')
+                                 if not line.startswith((b'author ',b'committer ')))
                 content(h,rules);message_content(msg,rules)
             elif header[1]==b'tree':content(data,rules)
             elif header[1]==b'blob':
@@ -294,12 +316,7 @@ def main():
         finally:proc.stdin.close();proc.stdout.close();proc.wait()
     elif mode=='message':message_content(Path(sys.argv[2]).read_bytes(),rules)
     elif mode=='push':
-        tips=[]
-        for line in sys.stdin:
-            fields=line.split()
-            if len(fields)!=4 or not re.fullmatch('[0-9a-f]{40,64}',fields[1]):raise ValueError('invalid push update')
-            if set(fields[1])!={'0'}:tips.append(fields[1])
-        if tips:audit(tips,rules)
+        push_audit(sys.stdin,rules)
     elif mode=='audit':audit(sys.argv[2:] or ['HEAD'],rules,allow_trees=True)
     else:raise ValueError('unknown privacy check mode')
 

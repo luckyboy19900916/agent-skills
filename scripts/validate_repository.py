@@ -16,7 +16,7 @@ except ModuleNotFoundError:  # Python 3.9-3.10
 
 
 ROOT = Path(__file__).resolve().parents[1]
-VALIDATOR_VERSION = 18
+VALIDATOR_VERSION = 19
 OLD_SKILLS = ("task-router", "expert-role-router", "context-offload-router", "sol-ultra-handoff")
 REMOVED_FILES = (
     "skills/task-orchestrator/references/expert-roles.md",
@@ -105,7 +105,7 @@ def validate(root: Path = ROOT) -> None:
         assert skill_text.startswith(f"---\nname: {name}\ndescription: "), name
         skill_yaml = (root / "skills" / name / "agents" / "openai.yaml").read_text(encoding="utf-8")
         assert skill_yaml.startswith("interface:\n") and "policy:\n" in skill_yaml, name
-        if name == "design-translator":
+        if name in {"design-translator", "contradiction-analysis"}:
             assert "allow_implicit_invocation: true" in skill_yaml
         elif name != "task-orchestrator":
             assert "allow_implicit_invocation: false" in skill_yaml, f"{name} must be explicit-only"
@@ -211,7 +211,7 @@ def validate(root: Path = ROOT) -> None:
         assert not (root / relative).exists(), f"removed contract still present: {relative}"
 
     install_values = constants(root / "scripts" / "install.py")
-    assert install_values["INSTALLER_VERSION"] == 18
+    assert install_values["INSTALLER_VERSION"] == 19
     assert install_values["VALIDATOR_VERSION"] == VALIDATOR_VERSION
     validate_markdown_links(root)
 

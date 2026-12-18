@@ -5,7 +5,7 @@ Lifecycle: ACTIVE
 
 ## Repository Role
 
-This repository is the source, release, installation, and lifecycle Owner for the agent Skills under `skills/`: `task-orchestrator`, `falsifiable-design-loop`, the automatic `design-translator`, and the explicit-only workflow Skills `ui-draft-pipeline`, `reference-video-to-threejs`, `screen-motion-qa`, `app-design-pipeline`, `game-release-playtest`, `sprite-animation-pipeline`, `tripo-3d-web-pipeline`, `game-art-2d-pipeline`, `game-audio-soundscape`, `game-feel-juice-opt`, `game-mechanics-balance-opt`, `web-game-perf-mobile-opt`, `atmospheric-micro-experience`, `interactive-picture-book`, `devin-test-machine`, `concept-to-print`, and `product-loop`. It owns their invocation boundaries, routing and role contracts, managed installation copies, uninstall/restore behavior, and the dated evidence behind the workflow Skills.
+This repository is the source, release, installation, and lifecycle Owner for the agent Skills under `skills/`: `task-orchestrator`, `falsifiable-design-loop`, the automatic `design-translator` and `contradiction-analysis`, and the explicit-only workflow Skills `ui-draft-pipeline`, `reference-video-to-threejs`, `screen-motion-qa`, `app-design-pipeline`, `game-release-playtest`, `sprite-animation-pipeline`, `tripo-3d-web-pipeline`, `game-art-2d-pipeline`, `game-audio-soundscape`, `game-feel-juice-opt`, `game-mechanics-balance-opt`, `web-game-perf-mobile-opt`, `atmospheric-micro-experience`, `interactive-picture-book`, `devin-test-machine`, `concept-to-print`, and `product-loop`. It owns their invocation boundaries, routing and role contracts, managed installation copies, uninstall/restore behavior, and the dated evidence behind the workflow Skills.
 
 It is also the single place where these methods are improved. Product repositories (Sleep, Focus, Dot, ai-minigames) link to the Skills here and keep only their own product parameters and findings; they do not fork or rewrite a method. The long-term purpose is that the same methods carry from one product to many apps and games, so research on adapting them lives in `docs/research/`.
 
@@ -41,6 +41,7 @@ It does not own the Codex or Claude Code platforms, models, account permissions,
 - `task-orchestrator` may activate implicitly under its declared ignition rule, but repository size, complexity, or cheaper workers never authorizes delegation.
 - The Codex runtime owns actual tool availability and platform authorization; the Skill must report unsupported capabilities honestly.
 
+- `contradiction-analysis` may activate for requests to analyze principal contradictions and their development or for ongoing observation already assigned this method. It grants no action authority. Ordinary status checks and consistency checks are outside this trigger.
 - `design-translator` automatically interprets informal design feedback in context. It grants no execution or delegation authority. Exclude unrelated status checks, debugging, and literal translation.
 
 ## Authority

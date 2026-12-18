@@ -1,0 +1,7 @@
+interface:
+  display_name: "On Practice"
+  short_description: "从实际经历中找出规律，用行动检验判断，再根据结果修正做法"
+  default_prompt: "用 $on-practice 检验当前解释。哪些实际结果会让我们改变判断？请据此推进下一步。"
+
+policy:
+  allow_implicit_invocation: true

@@ -26,7 +26,8 @@ SKILLS = (
     "task-orchestrator",
     "falsifiable-design-loop",
     "design-translator",
-    "contradiction-analysis",
+    "on-contradiction",
+    "on-practice",
     "ui-draft-pipeline",
     "reference-video-to-threejs",
     "screen-motion-qa",
@@ -45,8 +46,8 @@ SKILLS = (
     "concept-to-print",
     "product-loop",
 )
-INSTALLER_VERSION = 19
-VALIDATOR_VERSION = 19  # must match validate_repository.py
+INSTALLER_VERSION = 20
+VALIDATOR_VERSION = 20  # must match validate_repository.py
 
 
 def digest(path: Path) -> str:

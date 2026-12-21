@@ -20,12 +20,12 @@ Codex、Claude Code 与 Antigravity 共用的共享技能仓库。本仓是所�
 
 ## 基础入口与快速上手
 
-本仓共收录 **25 个技能**，全部按**最终职责**分为 **6 类**——先分清角色，再按当前场景只装需要的包，避免无关品类技能挤占或污染新对话上下文：
+本仓共收录 **26 个技能**，全部按**最终职责**分为 **6 类**——先分清角色，再按当前场景只装需要的包，避免无关品类技能挤占或污染新对话上下文：
 
 | 类别 | 角色定位 | 数量 | 一句话分工 |
 | --- | --- | :---: | --- |
 | **A · 判断与决策** | 军师 | 5 | 只给判断、解释、翻译指令或分工／信息路由选择，**不拥有后续阶段推进权** |
-| **B · 生命周期工作流** | 总包工头 | 4 | **仓库中仅有的 4 个真正多阶段工作流**，明确定义进入、继续、回退与结束规则 |
+| **B · 生命周期工作流** | 总包工头 | 5 | **仓库中仅有的 5 个真正多阶段工作流**，明确定义进入、继续、回退与结束规则 |
 | **C · 专项工艺** | 单项师傅 | 11 | 生产或优化明确的专业对象（2D/3D/音频/手感/平衡/性能/UI/转换），验收独立于完整品类 |
 | **D · 品类配方** | 固定模板 | 2 | 规定完整终端体验的成立条件与受众／规则形态（氛围微体验、3–6 岁互动绘本） |
 | **E · 独立验收** | 质检员 | 2 | 输入已有实现，按独立标准输出缺陷、偏差与通过结论，**不承担制作修复** |
@@ -33,16 +33,16 @@ Codex、Claude Code 与 Antigravity 共用的共享技能仓库。本仓是所�
 
 ### 按场景选择安装范围（Profile）
 
-默认 `python3 scripts/install.py` 安装全部 25 个技能（`--profile all`，完全向后兼容）。进入单一产品仓或控制上下文体积时，推荐按场景选择 Profile 与附加包（`--with`）：
+默认 `python3 scripts/install.py` 安装全部 26 个技能（`--profile all`，完全向后兼容）。进入单一产品仓或控制上下文体积时，推荐按场景选择 Profile 与附加包（`--with`）：
 
 | 使用场景 | 推荐命令 | 安装内容（含数量） |
 | --- | --- | --- |
-| 全量安装（默认，Codex 常用） | `python3 scripts/install.py` | 全部 **25** 个技能（`--profile all`） |
+| 全量安装（默认，Codex 常用） | `python3 scripts/install.py` | 全部 **26** 个技能（`--profile all`） |
 | 游戏开发（完整：2D/3D/音频/手感/平衡/性能 + 规划与协作） | `python3 scripts/install.py --profile game-full --with planning,validation,collab,delivery --target-dir ~/.agents/skills` | **17** 个游戏＋核心＋治理技能（自动排除 App/硬件/绘本/氛围等无关品类） |
 | 2D 游戏精修 | `python3 scripts/install.py --profile game-2d` | `core` + `game` + `art-2d`（**10** 个） |
 | 3D 游戏精修 | `python3 scripts/install.py --profile game-3d` | `core` + `game` + `art-3d`（**9** 个） |
 | 通用游戏核心 | `python3 scripts/install.py --profile game` | `core` + `game`（**8** 个） |
-| App / Web 界面设计与评审 | `python3 scripts/install.py --profile app` | `core` + `ui` + `visual-qa`（**6** 个） |
+| App 全周期推进与界面设计评审 | `python3 scripts/install.py --profile app` | `core` + `app` + `ui` + `visual-qa`（**7** 个） |
 | 氛围微体验 | `python3 scripts/install.py --profile ambient` | `core` + `atmospheric-micro-experience` + `screen-motion-qa`（**5** 个） |
 | 3–6 岁互动绘本 | `python3 scripts/install.py --profile storybook` | `core` + `interactive-picture-book`（**4** 个） |
 | 短片复刻 Three.js | `python3 scripts/install.py --profile reconstruction` | `core` + `reference-video-to-threejs`（**4** 个） |
@@ -60,7 +60,7 @@ Codex、Claude Code 与 Antigravity 共用的共享技能仓库。本仓是所�
 
 ---
 
-## Skills（全部 25 项，按 6 类职责分组）
+## Skills（全部 26 项，按 6 类职责分组）
 
 ### A · 判断与决策（军师，5 个）
 
@@ -74,9 +74,9 @@ Codex、Claude Code 与 Antigravity 共用的共享技能仓库。本仓是所�
 | [task-orchestrator](skills/task-orchestrator/SKILL.md) | implicit, lightweight | Decides whether work stays in the main thread or is delegated, and with which role and runtime | [docs](docs/task-orchestrator/README.md) |
 | [decision-flow](skills/decision-flow/SKILL.md) | explicit only | 多方协作时，按决定受影响的时间分流普通进展与重大异议，追查研究是否改变取舍。 | [案例](skills/decision-flow/references/evidence.md) |
 
-### B · 生命周期工作流（总包工头，4 个）
+### B · 生命周期工作流（总包工头，5 个）
 
-仓库中仅有的 4 个真正多阶段工作流，明确定义进入、继续、回退与结束规则。
+仓库中仅有的 5 个真正多阶段工作流，明确定义进入、继续、回退与结束规则。
 
 | Skill | Invocation | What it does | Details |
 | --- | --- | --- | --- |
@@ -84,6 +84,7 @@ Codex、Claude Code 与 Antigravity 共用的共享技能仓库。本仓是所�
 | [product-loop](skills/product-loop/SKILL.md) | explicit only | Product planning template: rough needs → constitution → detailed design → implementation → feedback loop, with problems sent back to the layer that caused them; sets up or overhauls a product repo's documents | [evidence](skills/product-loop/references/evidence.md) |
 | [falsifiable-design-loop](skills/falsifiable-design-loop/SKILL.md) | explicit only | Turns subjective design or tuning claims into falsifiable, replayable acceptance (incl. cross-model visual/source audit) | [evidence](skills/falsifiable-design-loop/references/evidence.md) |
 | [game-polish-pipeline](skills/game-polish-pipeline/SKILL.md) | explicit only | Dynamic post-Demo game progression & 11-category polish workflow: main-contradiction pick, reference/Skill matching, mandatory user approval gate, single-dimension polish, real-input + human exit gate | [routing](skills/game-polish-pipeline/references/11-categories-routing.md) · [evidence](skills/game-polish-pipeline/references/evidence.md) |
+| [app-polish-pipeline](skills/app-polish-pipeline/SKILL.md) | explicit only | Universal full-lifecycle 4-stage & 12-category App progression workflow: per-repo dynamic 100% attention table, main-contradiction 1-category 1-moment pick, conflict-guarded reference/Skill routing, 4-line plain-Chinese user approval gate, before/after comparison, 5-layer evidence + human/real-device exit | [routing](skills/app-polish-pipeline/references/12-categories-routing.md) · [template](skills/app-polish-pipeline/references/repo-table-template.md) · [evidence](skills/app-polish-pipeline/references/evidence.md) |
 
 ### C · 专项工艺（单项师傅，11 个）
 
@@ -154,7 +155,7 @@ The Codex installation manifest keeps its historical file name, `~/.codex/skill-
 Keep `[agents] max_depth = 1` in `~/.codex/config.toml` when overriding the platform default, then run:
 
 ```bash
-# 1) Default Codex install (all 25 skills)
+# 1) Default Codex install (all 26 skills)
 python3 scripts/install.py
 python3 scripts/install.py --check
 

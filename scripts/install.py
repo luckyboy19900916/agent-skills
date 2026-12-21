@@ -36,6 +36,7 @@ SKILLS = (
     "app-design-pipeline",
     "game-release-playtest",
     "game-polish-pipeline",
+    "app-polish-pipeline",
     "sprite-animation-pipeline",
     "tripo-3d-web-pipeline",
     "game-art-2d-pipeline",
@@ -61,6 +62,7 @@ PACKAGES: dict[str, tuple[str, ...]] = {
     "art-2d": ("game-art-2d-pipeline", "sprite-animation-pipeline"),
     "art-3d": ("tripo-3d-web-pipeline",),
     "game-audio": ("game-audio-soundscape",),
+    "app": ("app-polish-pipeline",),
     "ui": ("ui-draft-pipeline", "app-design-pipeline"),
     "visual-qa": ("screen-motion-qa",),
     "hardware": ("concept-to-print",),
@@ -76,7 +78,7 @@ PACKAGES: dict[str, tuple[str, ...]] = {
 PROFILES: dict[str, tuple[str, ...]] = {
     "all": (
         "core", "game", "art-2d", "art-3d", "game-audio",
-        "ui", "visual-qa", "hardware", "ambient", "storybook",
+        "app", "ui", "visual-qa", "hardware", "ambient", "storybook",
         "reconstruction", "collab", "delivery", "planning", "validation", "remote-test",
     ),
     "core": ("core",),
@@ -84,7 +86,7 @@ PROFILES: dict[str, tuple[str, ...]] = {
     "game-2d": ("core", "game", "art-2d"),
     "game-3d": ("core", "game", "art-3d"),
     "game-full": ("core", "game", "art-2d", "art-3d", "game-audio"),
-    "app": ("core", "ui", "visual-qa"),
+    "app": ("core", "app", "ui", "visual-qa"),
     "hardware": ("core", "hardware"),
     "ambient": ("core", "ambient"),
     "storybook": ("core", "storybook"),

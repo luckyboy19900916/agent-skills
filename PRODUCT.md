@@ -5,10 +5,10 @@ Lifecycle: ACTIVE
 
 ## Repository Role
 
-This repository is the source, release, installation, and lifecycle Owner for all **25** agent Skills under `skills/`, organized by **6 distinct roles**:
+This repository is the source, release, installation, and lifecycle Owner for all **26** agent Skills under `skills/`, organized by **6 distinct roles**:
 
 - **A · 判断与决策（5）**: `on-contradiction`, `on-practice`, `design-translator`, `task-orchestrator`, `decision-flow` (advisory judgment, translation, or routing only; no ownership of multi-stage progression).
-- **B · 生命周期工作流（4）**: `capability-delivery`, `product-loop`, `falsifiable-design-loop`, `game-polish-pipeline` (the only multi-stage lifecycle workflows defining entry, continuation, rollback, and exit rules).
+- **B · 生命周期工作流（5）**: `capability-delivery`, `product-loop`, `falsifiable-design-loop`, `game-polish-pipeline`, `app-polish-pipeline` (the only multi-stage lifecycle workflows defining entry, continuation, rollback, and exit rules).
 - **C · 专项工艺（11）**: game craft (`game-art-2d-pipeline`, `sprite-animation-pipeline`, `tripo-3d-web-pipeline`, `game-audio-soundscape`, `game-feel-juice-opt`, `game-mechanics-balance-opt`, `web-game-perf-mobile-opt`), App/UI craft (`ui-draft-pipeline`, `app-design-pipeline`), and cross-domain craft (`reference-video-to-threejs`, `concept-to-print`).
 - **D · 品类配方（2）**: `atmospheric-micro-experience`, `interactive-picture-book` (complete product recipes binding audience, rules, and interaction grammar).
 - **E · 独立验收（2）**: `screen-motion-qa`, `game-release-playtest` (independent evaluation/QA without authoring fixes).
@@ -27,7 +27,7 @@ It is also the single place where these methods are improved. Product repositori
 
 ## Intended Outcome
 
-A user can install the Skills (all 25 or a focused profile without unrelated-genre noise) and receive their declared behavior without losing authority over scope or delegation: explicit-only Skills run only when explicitly requested, while design feedback can invoke `design-translator` automatically and `task-orchestrator` may perform its lightweight implicit ignition but delegates only when platform policy and user authorization permit it and the independent work is worth its coordination cost.
+A user can install the Skills (all 26 or a focused profile without unrelated-genre noise) and receive their declared behavior without losing authority over scope or delegation: explicit-only Skills run only when explicitly requested, while design feedback can invoke `design-translator` automatically and `task-orchestrator` may perform its lightweight implicit ignition but delegates only when platform policy and user authorization permit it and the independent work is worth its coordination cost.
 
 For product development, the team can follow the user's goal through the current design, implementation and observed outcome, even across delegation. When the intended behavior needs to change, its authorized owner updates the governing design first. A correction that restores the existing design needs no specification churn. If a faithful implementation fails in use, reconsider the design assumption against the original goal. Reuse existing sources, roles and approvals.
 
@@ -36,7 +36,7 @@ For product development, the team can follow the user's goal through the current
 This repository owns:
 
 - canonical Skill instructions, references, role/output contracts, and supporting scripts;
-- explicit and implicit invocation boundaries across all 25 Skills;
+- explicit and implicit invocation boundaries across all 26 Skills;
 - the 6-role taxonomy and declarative profile/package installation sets (`scripts/install.py`);
 - managed-copy consistency between source and installation (both Codex home and custom `--target-dir` targets);
 - atomic install, check, adoption, uninstall, backup, and restore semantics;
@@ -50,9 +50,9 @@ It does not own the Codex, Claude Code, or Antigravity platforms, models, accoun
 - This repository is the only source and release Owner for every Skill under `skills/`.
 - Installed copies are managed derivatives, not an independent source of truth; their content must match the owned source version and that target's installation manifest.
 - `capability-delivery` is the self-contained development workflow from prioritization through research, design, implementation, review and actual use to the next decision. `decision-flow` can be used separately for communication and research uptake. Both require explicit invocation and confer no authority to contact others, delegate, change scope, or approve work.
-- **Explicit-only Skills (21)** — must not activate from topic similarity alone:
+- **Explicit-only Skills (22)** — must not activate from topic similarity alone:
   - Advisory (1): `decision-flow`.
-  - Lifecycle workflows (4): `capability-delivery`, `product-loop`, `falsifiable-design-loop`, `game-polish-pipeline`.
+  - Lifecycle workflows (5): `capability-delivery`, `product-loop`, `falsifiable-design-loop`, `game-polish-pipeline`, `app-polish-pipeline`.
   - Specialized craft (11): `game-art-2d-pipeline`, `sprite-animation-pipeline`, `tripo-3d-web-pipeline`, `game-audio-soundscape`, `game-feel-juice-opt`, `game-mechanics-balance-opt`, `web-game-perf-mobile-opt`, `ui-draft-pipeline`, `app-design-pipeline`, `reference-video-to-threejs`, `concept-to-print`.
   - Genre recipes (2): `atmospheric-micro-experience`, `interactive-picture-book`.
   - Independent QA (2): `screen-motion-qa`, `game-release-playtest`.

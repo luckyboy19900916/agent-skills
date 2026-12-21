@@ -1,0 +1,7 @@
+interface:
+  display_name: "App 全生命周期与12类动态精修流程"
+  short_description: "覆盖立项定调到真机收口4个阶段，每仓独立维护12类动态重心表，以主矛盾选1类1时刻，经四行拍板后集中施工并按五层证据与真人真机退场"
+  default_prompt: "Use $app-polish-pipeline to advance or polish an App across its 4 lifecycle stages and 12 categories: diagnose the current main contradiction from the repo's live 100% attention table, match references and Skills with conflict guardrails, obtain 4-line plain-Chinese user approval before locking styles or editing authority docs/code, polish one concrete moment with before/after comparison, exit through 5-layer separated evidence plus human/real-device sign-off, and update the repo table."
+
+policy:
+  allow_implicit_invocation: false

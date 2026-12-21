@@ -38,7 +38,7 @@ class RepositoryValidationTests(unittest.TestCase):
         self.assertIn("[DESIGN.md](DESIGN.md)", instructions)
         entry = (ROOT / "DESIGN.md").read_text()
         for skill in ("ui-draft-pipeline", "reference-video-to-threejs", "screen-motion-qa", "app-design-pipeline", "falsifiable-design-loop",
-                      "game-release-playtest", "game-polish-pipeline", "sprite-animation-pipeline",
+                      "game-release-playtest", "game-polish-pipeline", "app-polish-pipeline", "sprite-animation-pipeline",
                       "tripo-3d-web-pipeline", "game-art-2d-pipeline", "game-audio-soundscape",
                       "game-feel-juice-opt", "game-mechanics-balance-opt", "web-game-perf-mobile-opt",
                       "atmospheric-micro-experience", "interactive-picture-book", "concept-to-print",
@@ -93,7 +93,17 @@ class RepositoryValidationTests(unittest.TestCase):
         self.assertIn("allow_implicit_invocation: false", yaml)
         self.assertTrue((skill_dir / "references" / "11-categories-routing.md").is_file())
         self.assertTrue((skill_dir / "references" / "evidence.md").is_file())
-        self.assertEqual(len(installer.SKILLS), 25)
+        self.assertEqual(len(installer.SKILLS), 26)
+
+    def test_app_polish_pipeline_is_explicit_only_with_routing_template_and_evidence(self):
+        skill_dir = ROOT / "skills" / "app-polish-pipeline"
+        skill = (skill_dir / "SKILL.md").read_text(encoding="utf-8")
+        yaml = (skill_dir / "agents" / "openai.yaml").read_text(encoding="utf-8")
+        self.assertTrue(skill.startswith('---\nname: app-polish-pipeline\ndescription: "Explicit-only '))
+        self.assertIn("allow_implicit_invocation: false", yaml)
+        self.assertTrue((skill_dir / "references" / "12-categories-routing.md").is_file())
+        self.assertTrue((skill_dir / "references" / "repo-table-template.md").is_file())
+        self.assertTrue((skill_dir / "references" / "evidence.md").is_file())
 
 
 class InstallerTests(unittest.TestCase):
@@ -182,13 +192,13 @@ class InstallerTests(unittest.TestCase):
 
     def test_profile_and_with_resolution_counts(self):
         expected_counts = {
-            "all": 25,
+            "all": 26,
             "core": 3,
             "game": 8,
             "game-2d": 10,
             "game-3d": 9,
             "game-full": 12,
-            "app": 6,
+            "app": 7,
             "hardware": 4,
             "ambient": 5,
             "storybook": 4,

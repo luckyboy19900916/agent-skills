@@ -6,7 +6,7 @@
 
 | 角色 / 阶段 | 对应 Skill | 核心交付 |
 | --- | --- | --- |
-| **B · 生命周期工作流** · Demo 后 11 维动态推进与拍板精修总编排 | [game-polish-pipeline](../skills/game-polish-pipeline/SKILL.md) | 主矛盾诊断 → 参考与技能匹配 → 用户拍板 → 单项精修 → 实操与真人退场 |
+| 从可玩 Demo 选择游戏主攻大类（11 类） | [game-polish-pipeline](../skills/game-polish-pipeline/SKILL.md) | 用户选定参考与资源 → AI 评估和定目标 → 自主实施与返修 → 单轮及大类验收，实操对照与真人试玩 |
 | **C · 游戏工艺** · 3D 英雄/Boss/道具生成、绑定与网页压缩 | [tripo-3d-web-pipeline](../skills/tripo-3d-web-pipeline/SKILL.md) | 设定图 → Tripo/CC0 → Blender 规范化 → WebP/Meshopt GLB |
 | **C · 游戏工艺** · 2D 角色/道具/无缝瓦片/视差背景/9-slice UI | [game-art-2d-pipeline](../skills/game-art-2d-pipeline/SKILL.md) | 美术圣经、单一种子派生、真透明抗毛边与双视口验图 |
 | **C · 游戏工艺** · 已上线 2D 角色短动作条带 | [sprite-animation-pipeline](../skills/sprite-animation-pipeline/SKILL.md) | 单图整条生成、不动锚点对齐、洋葱皮与逐帧回放 |

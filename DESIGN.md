@@ -27,8 +27,8 @@
 | 从整体目标与能力实效出发，组织研究、设计、实施、评审与实际使用检验并决定下一步 | [capability-delivery](skills/capability-delivery/SKILL.md) | 有效设计正文同步、局部作用、后来选择与迁移三层证据及继续／换路／暂停判断 |
 | 搭建或整改一个产品仓的文档与规划；判断反复出现的问题该回到哪一层 | [product-loop](skills/product-loop/SKILL.md) | 只读宪章、产品、规划、交接四份就能接手；同一事实只出现一处；无断链 |
 | 把「更自然」「更有手感」变成可反证、可回放的验收闭环 | [falsifiable-design-loop](skills/falsifiable-design-loop/SKILL.md) | 正例、反例、固定回放／跨模型审图结论及仍未证明项 |
-| 从可玩 Demo 出发按 11 维动态精修游戏（主矛盾选维、用户拍板、单项打磨与真人退场） | [game-polish-pipeline](skills/game-polish-pipeline/SKILL.md) | 主矛盾诊断、参考与技能路由、用户拍板记录、唯一 `DESIGN.md` 同步与五层分离验证结论 |
-| 按 4 阶段与 12 类动态重心表全周期推进或精修任意 App（含零起手定调与真机收口） | [app-polish-pipeline](skills/app-polish-pipeline/SKILL.md) | 本仓 100% 活表与主矛盾诊断、冲突受控路由、四行白话用户拍板、同条件改前改后对比、五层证据与真人真机退场 |
+| 从可玩 Demo 选择游戏主攻大类（11 类） | [game-polish-pipeline](skills/game-polish-pipeline/SKILL.md) | 用户选定参考与资源 → AI 评估和定目标 → 自主实施与返修 → 单轮及大类验收，实操对照与真人试玩 |
+| 按 App 当前阶段选择主攻大类（4 阶段、12 类） | [app-polish-pipeline](skills/app-polish-pipeline/SKILL.md) | 用户选定参考与资源 → AI 评估和定目标 → 自主实施与返修 → 单轮及大类验收，任务对照与真人真机验证 |
 
 ### C · 专项工艺（单项师傅，11 个）— 生产或优化单一专业对象
 

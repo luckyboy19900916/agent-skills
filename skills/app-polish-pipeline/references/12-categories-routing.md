@@ -2,7 +2,7 @@
 
 本文档服务于 [app-polish-pipeline](../SKILL.md) 第 2 步（参照与专业技能匹配），按 **12 个具体 App 大类（`01–07` 全 App 通用，`08–12` 审美／视听／角色按需启用）** 提供产品无关的参考方式、共享技能映射、冲突禁令与明确技能缺口。
 
-> **编号规则**：`01–12` 只用于检索、派活与各仓活表对齐，**绝不代表执行顺序**。调用任何显式技能前，必须先经第 3 步四行白话用户拍板；使用任何参考案例时，只答三句：**看哪个案例 / 学哪一处 / 什么绝不搬进来**。
+编号只用于检索。第 2 步先给用户看可核实的原链接、具体交互与可复用的组件或资产，并说明取舍。按场景安装时下列技能可能未安装，核对实际可用性，用户明确选用后再调用显式技能。缺少技能时可用系统原生组件、真实任务样例与设备测试补证。
 
 ---
 
@@ -17,7 +17,7 @@
 | **05** | **操作手感与界面动效** *(通用)* | 点按／拖拽／滑动跟手度、面板进出与切页动效、可中断反向输入、减动效降级 | `X-BY-USE` App「交互动效」「创意交互」成熟交互短片 + 原生系统手势标杆 | [screen-motion-qa](../../screen-motion-qa/SKILL.md)（冻结时钟逐帧条带 + S05 `prefers-reduced-motion` 即时终止）、[falsifiable-design-loop](../../falsifiable-design-loop/SKILL.md)、[design-translator](../../design-translator/SKILL.md)；**硬禁令**：**严禁对安静／日用 App 启用 `game-feel-juice-opt`**（震屏／顿帧会毁掉克制感） | 缺少原生手势物理参数（SwiftUI / RN Reanimated 弹簧与阻尼）校准 Skill |
 | **06** | **记录、数据与再次使用** *(通用)* | 状态真相、本地持久化、草稿／手记／相册／计时准确、导出恢复与跨日复访承接 | **不靠 X 视频！** 拆成熟 App 复访与记录路径 + `X-BY-USE` App「数据与信息展示」「完整产品流程」+ 多日真实使用 | [falsifiable-design-loop](../../falsifiable-design-loop/SKILL.md)（状态机反证与固定回放）、[product-loop](../../product-loop/SKILL.md)（守住数据契约与上游真相） | 缺少本地存档迁移、草稿／计时状态真相核验及多日复访防疲劳验证 Skill |
 | **07** | **系统能力、真机性能与合规** *(通用)* | 锁屏后台、来电／蓝牙中断、小组件／BLE 硬件、冷启帧率发热耗电、OLED 暗室、权限与素材／AI 合规 | **不靠 X 视频！** 仅按需看 `X-BY-USE` App「系统与设备能力」形态，以真机实测清单与合规核查为准 | [web-game-perf-mobile-opt](../../web-game-perf-mobile-opt/SKILL.md)（**仅复用** WebView/Canvas 渲染帧耗、DPR≤2、4× CPU `p95/p99`、`.dispose()` 与 5 视口零重叠；**忽略** CrazyGames 20 MB 门户预算与 144 Hz 游戏物理）、[devin-test-machine](../../devin-test-machine/SKILL.md)、[screen-motion-qa 远端原生运行指引](../../screen-motion-qa/references/remote-native-runs.md) + [S05 清单](../../screen-motion-qa/references/interaction-a11y-checklist.md) | 缺少原生 iOS/Android 后台音频保活、30 分钟 OLED 暗室热耗、权限被拒降级、BLE 硬件联调，以及音画／字体版权许可与商店合规核查 Skill |
-| **08** | **画风定调与视觉基准** *(按需)* | 整体画风方向、主色板、材质语言与视觉基准锚点（0→0.3 或重构启用；锁定／冻结后归 0%） | `X-BY-USE` App「情绪与氛围」+ 游戏「场景与世界」「光影与特效」+ 用户选定的标杆图 | [game-art-2d-pipeline](../../game-art-2d-pipeline/SKILL.md)（**仅复用**单一种子图锁与色板约定；**覆盖**高饱和玩法对比度要求）、[app-design-pipeline](../../app-design-pipeline/SKILL.md)（多方向盲评定调）、[design-translator](../../design-translator/SKILL.md)；**规则**：未拍板前严禁批量产图 | 缺少面向低亮 OLED 暗室与美学／日用 App 的通用材质与光影基准 Skill |
+| **08** | **画风定调与视觉基准** *(按需)* | 整体画风方向、主色板、材质语言与视觉基准锚点（0→0.3 或重构启用；锁定后沿用已有决定） | `X-BY-USE` App「情绪与氛围」+ 游戏「场景与世界」「光影与特效」+ 用户选定的标杆图 | [game-art-2d-pipeline](../../game-art-2d-pipeline/SKILL.md)（**仅复用**单一种子图锁与色板约定；**覆盖**高饱和玩法对比度要求）、[app-design-pipeline](../../app-design-pipeline/SKILL.md)（多方向盲评定调）、[design-translator](../../design-translator/SKILL.md)；**规则**：未拍板前严禁批量产图 | 缺少面向低亮 OLED 暗室与美学／日用 App 的通用材质与光影基准 Skill |
 | **09** | **场景世界与空间光影** *(按需)* | 背景／空间构图、材质、光影明暗层次、昼夜与天气变化、前景留白与手机原大可读性 | `X-BY-USE` App「情绪与氛围」+ 游戏「场景与世界」「光影与特效」（视觉参考富矿） | [atmospheric-micro-experience](../../atmospheric-micro-experience/SKILL.md)（零 HUD、焦点静默、零漂移、竖屏空间）、[game-art-2d-pipeline](../../game-art-2d-pipeline/SKILL.md)（**仅复用**真透明防溢色、`#FF00FF` 泛洪、`(0,0)` 多时段对齐、可控色板与实测坐标；**忽略**敌人剪影与 3×3 地块）、[reference-video-to-threejs](../../reference-video-to-threejs/SKILL.md)、[tripo-3d-web-pipeline](../../tripo-3d-web-pipeline/SKILL.md) | 缺少着色器／光影分层与低端机帧耗分级预算 Skill（与 `game-polish-pipeline` 共用缺口） |
 | **10** | **角色设定与动作表演** *(按需)* | 角色原设锚点与跨镜头一致性、待机呼吸／眼神／微表演、触碰回应与可打断状态机 | `X-BY-USE` 游戏「角色与动画」为主；App「AI 与角色陪伴」仅作语音口型对话类参考 | [sprite-animation-pipeline](../../sprite-animation-pipeline/SKILL.md)（已有 2D 短动作条带、不动锚点对齐、逐帧核对）、[game-art-2d-pipeline](../../game-art-2d-pipeline/SKILL.md)（种子图与色板）；**冲突**：`interactive-picture-book` 高亮光圈提示与 `atmospheric-micro-experience`「藏而后显」互斥，不得混用 | 缺少跨镜头多姿态造型一致性审核，以及可打断角色微表演状态机（呼吸／视线／回应）Skill |
 | **11** | **镜头、转场与节奏演出** *(按需)* | 运镜视差、跨场景／跨门槛连续转场、关键仪式与时间节拍 | `X-BY-USE` 游戏「镜头与运镜」「互动叙事与绘本」+ App「交互动效」 | [screen-motion-qa](../../screen-motion-qa/SKILL.md)（连续逐帧条带）、[reference-video-to-threejs](../../reference-video-to-threejs/SKILL.md)（3D 镜头重建）、[falsifiable-design-loop](../../falsifiable-design-loop/SKILL.md)；**禁令**：禁整套套用 `interactive-picture-book` 或 `game-feel-juice-opt` | 缺少 2D 与跨场景连续转场及镜头调度专项 Skill |
@@ -44,13 +44,13 @@
 
 | 职责类别 | 共享技能 | 在 App 12 类流程中的位置 |
 | --- | --- | --- |
-| **A · 判断与决策** | [on-contradiction](../../on-contradiction/SKILL.md) | 第 1 步核心：结合本仓活表与一手事实，挑出当下唯一主矛盾（1 个主类 + 1 个具体时刻）。 |
+| **A · 判断与决策** | [on-contradiction](../../on-contradiction/SKILL.md) | 第 1 步核心：结合当前进度与一手事实，挑出当下唯一主矛盾（1 个主类 + 1 个具体时刻）。 |
 | | [design-translator](../../design-translator/SKILL.md) | 第 4 步高频：把用户口语反馈转成可执行动作与 1–3 个可观察检查点，保留原有约束。 |
 | | [on-practice](../../on-practice/SKILL.md) | 第 5 步核心：用改前改后对照与真人／真机实果检验预期，决定过关、返修还是回溯。 |
 | | [task-orchestrator](../../task-orchestrator/SKILL.md) / [decision-flow](../../decision-flow/SKILL.md) | 多人或多代理协作时决定留主线程还是拆分子任务，以及重大异议何时直达决策人。 |
-| **B · 生命周期工作流** | [product-loop](../../product-loop/SKILL.md) | 维护各产品仓单事实源文档，并在同一类问题连修两轮仍不成立时把问题送回根源层（`01` 或 `08`）。 |
+| **B · 生命周期工作流** | [product-loop](../../product-loop/SKILL.md) | 反复失败时可辅助区分实现、系统约束、设计或定位问题，按证据回到最早偏差处。 |
 | | [falsifiable-design-loop](../../falsifiable-design-loop/SKILL.md) | 将主观体验、状态机或动效声明转为正反例、固定回放与跨模型视觉核对闭环。 |
 | | [capability-delivery](../../capability-delivery/SKILL.md) | 跨多轮研发推进时，从整体目标与实际使用效果重判投入重点。 |
 | **E · 独立验收 / F · 执行设施** | [screen-motion-qa](../../screen-motion-qa/SKILL.md) / [devin-test-machine](../../devin-test-machine/SKILL.md) | 独立审图与逐帧动效核对、云端 macOS/WebKit/真 GPU 远端验包；**二者均不替代真机与真人退场**。 |
 
-**与产品仓的边界**：本仓（`agent-skills`）是工作方法的唯一事实源；各 App 仓库只维护自己的产品权威文档（`PRODUCT.md` / `DESIGN.md`）、活表（`PLAN.md` 或 `POLISH.md`）、缺陷台账（`ISSUES.md`）与交接指针（`HANDOFF.md`），不另抄方法正文。
+**与产品仓的分工**：在项目原有的设计、计划和问题记录中保存决定与证据，可参照[轻量记录](repo-table-template.md)。

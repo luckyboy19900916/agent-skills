@@ -106,6 +106,30 @@ class RepositoryValidationTests(unittest.TestCase):
         self.assertTrue((skill_dir / "references" / "evidence.md").is_file())
 
 
+    def test_polish_profiles_ship_selection_before_planning_and_retry(self):
+        for profile, count in (("game", 11), ("app", 12)):
+            with self.subTest(profile=profile), tempfile.TemporaryDirectory() as directory:
+                home = Path(directory)
+                target = home / "installed"
+                installer.install(ROOT, home, profile=profile, target_dir=target)
+                installer.check(ROOT, home, target_dir=target)
+                skill = target / f"{profile}-polish-pipeline"
+                text = (skill / "SKILL.md").read_text(encoding="utf-8")
+                routing = f"references/{count}-categories-routing.md"
+                self.assertTrue((skill / routing).is_file())
+                sections = text.split("\n## ")
+                self.assertEqual([s[:2] for s in sections[1:6]], ["1.", "2.", "3.", "4.", "5."])
+                self.assertIn(routing, sections[2])
+                self.assertIn("等用户选择", sections[2])
+                self.assertIn("制定目标", sections[3])
+                self.assertIn("自动推进", sections[4])
+                self.assertIn("返修", sections[5])
+                self.assertIn("本轮通过", sections[5])
+                prompt = (skill / "agents/openai.yaml").read_text(encoding="utf-8")
+                self.assertIn(f"${profile}-polish-pipeline", prompt)
+                self.assertNotIn("100%", prompt)
+
+
 class InstallerTests(unittest.TestCase):
     def test_install_preflight_preserves_unmanaged_target_and_accepts_default_depth(self):
         with tempfile.TemporaryDirectory() as directory:

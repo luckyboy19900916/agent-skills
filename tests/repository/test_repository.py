@@ -117,20 +117,21 @@ class RepositoryValidationTests(unittest.TestCase):
                 text = (skill / "SKILL.md").read_text(encoding="utf-8")
                 routing = f"references/{count}-categories-routing.md"
                 self.assertTrue((skill / routing).is_file())
-                sections = text.split("\n## ")
-                self.assertEqual([s[:2] for s in sections[1:6]], ["1.", "2.", "3.", "4.", "5."])
-                self.assertIn(routing, sections[2])
+                sections = [s for s in text.split("\n## ")[1:] if s[:1].isdigit()]
+                self.assertEqual([s[:2] for s in sections], ["1.", "2.", "3.", "4.", "5."])
+                _, selection, planning, execution, verification = sections
+                self.assertIn(routing, selection)
                 if profile == "app":
                     module = "product-positioning.md"
-                    self.assertIn(f"(references/{module})", sections[2])
+                    self.assertIn(f"(references/{module})", selection)
                     self.assertIn(f"({module})", (skill / routing).read_text(encoding="utf-8"))
                     questions = (skill / "references" / module).read_text(encoding="utf-8")
                     self.assertEqual(sum(line.startswith("## ") for line in questions.splitlines()), 3)
-                self.assertIn("等用户选择", sections[2])
-                self.assertIn("制定目标", sections[3])
-                self.assertIn("自动推进", sections[4])
-                self.assertIn("返修", sections[5])
-                self.assertIn("本轮通过", sections[5])
+                self.assertIn("等用户选择", selection)
+                self.assertIn("制定目标", planning)
+                self.assertIn("自动推进", execution)
+                self.assertIn("返修", verification)
+                self.assertIn("本轮通过", verification)
                 prompt = (skill / "agents/openai.yaml").read_text(encoding="utf-8")
                 self.assertIn(f"${profile}-polish-pipeline", prompt)
                 self.assertNotIn("100%", prompt)

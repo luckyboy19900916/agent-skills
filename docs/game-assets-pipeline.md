@@ -1,19 +1,20 @@
 # 共享游戏商用资产与工具链索引
 
-本文档为跨产品共用的游戏美术、3D 建模、音效配乐与网页优化工具索引，配合本仓 6 项新增游戏专业 Skill 协同使用。任何产品仓（如 `ai-minigames`）只需引用此处方法，并在各自仓库内记录本项目的 `source.kind`、授权证明与运行时 `SHA-256`。
+本文档为跨产品共用的游戏美术、3D 建模、音效配乐与网页优化工具索引，配合本仓 **B · 生命周期工作流**（`game-polish-pipeline`）、**C · 游戏专项工艺（7 项）**与 **E · 独立验收**（`game-release-playtest`）协同使用。任何产品仓（如 `ai-minigames`）只需引用此处方法，并在各自仓库内记录本项目的 `source.kind`、授权证明与运行时 `SHA-256`。
 
 ## 1. 专业游戏 Skill 路由表
 
-| 阶段 / 问题 | 对应 Skill | 核心交付 |
+| 角色 / 阶段 | 对应 Skill | 核心交付 |
 | --- | --- | --- |
-| 3D 英雄/Boss/道具生成、绑定与网页压缩 | [tripo-3d-web-pipeline](../skills/tripo-3d-web-pipeline/SKILL.md) | 设定图 → Tripo/CC0 → Blender 规范化 → WebP/Meshopt GLB |
-| 2D 角色/道具/无缝瓦片/视差背景/9-slice UI | [game-art-2d-pipeline](../skills/game-art-2d-pipeline/SKILL.md) | 美术圣经、单一种子派生、真透明抗毛边与双视口验图 |
-| 已上线 2D 角色短动作条带 | [sprite-animation-pipeline](../skills/sprite-animation-pipeline/SKILL.md) | 单图整条生成、不动锚点对齐、洋葱皮与逐帧回放 |
-| 自适应配乐、混音总线与拟音 SFX | [game-audio-soundscape](../skills/game-audio-soundscape/SKILL.md) | `-18 LUFS` 网页响度、`MusicDuck`、多变体 SFX、过零无缝循环 |
-| 打击感、镜头抖动、顿帧与无障碍 | [game-feel-juice-opt](../skills/game-feel-juice-opt/SKILL.md) | 三档事件反馈、实时 Trauma²、ID 守卫顿帧、WCAG 闪屏红线 |
-| 关卡节奏、软锁检验、数值平衡与次日留存 | [game-mechanics-balance-opt](../skills/game-mechanics-balance-opt/SKILL.md) | 控制器实测、状态图防软锁、蒙特卡洛机器人、每日/无尽循环 |
-| 移动端帧率、高刷稳定与 20 MB 流式首屏 | [web-game-perf-mobile-opt](../skills/web-game-perf-mobile-opt/SKILL.md) | 3× DPR / 4× CPU 模拟剖析、零 GC 池、着色器预热、5 视口触控 |
-| 发布前独立玩家盲测 | [game-release-playtest](../skills/game-release-playtest/SKILL.md) | 生产构建真实键鼠触控试玩、截图复现与缺陷分级 |
+| **B · 生命周期工作流** · Demo 后 11 维动态推进与拍板精修总编排 | [game-polish-pipeline](../skills/game-polish-pipeline/SKILL.md) | 主矛盾诊断 → 参考与技能匹配 → 用户拍板 → 单项精修 → 实操与真人退场 |
+| **C · 游戏工艺** · 3D 英雄/Boss/道具生成、绑定与网页压缩 | [tripo-3d-web-pipeline](../skills/tripo-3d-web-pipeline/SKILL.md) | 设定图 → Tripo/CC0 → Blender 规范化 → WebP/Meshopt GLB |
+| **C · 游戏工艺** · 2D 角色/道具/无缝瓦片/视差背景/9-slice UI | [game-art-2d-pipeline](../skills/game-art-2d-pipeline/SKILL.md) | 美术圣经、单一种子派生、真透明抗毛边与双视口验图 |
+| **C · 游戏工艺** · 已上线 2D 角色短动作条带 | [sprite-animation-pipeline](../skills/sprite-animation-pipeline/SKILL.md) | 单图整条生成、不动锚点对齐、洋葱皮与逐帧回放 |
+| **C · 游戏工艺** · 自适应配乐、混音总线与拟音 SFX | [game-audio-soundscape](../skills/game-audio-soundscape/SKILL.md) | `-18 LUFS` 网页响度、`MusicDuck`、多变体 SFX、过零无缝循环 |
+| **C · 游戏工艺** · 打击感、镜头抖动、顿帧与无障碍 | [game-feel-juice-opt](../skills/game-feel-juice-opt/SKILL.md) | 三档事件反馈、实时 Trauma²、ID 守卫顿帧、WCAG 闪屏红线 |
+| **C · 游戏工艺** · 关卡节奏、软锁检验、数值平衡与次日留存 | [game-mechanics-balance-opt](../skills/game-mechanics-balance-opt/SKILL.md) | 控制器实测、状态图防软锁、蒙特卡洛机器人、每日/无尽循环 |
+| **C · 游戏工艺** · 移动端帧率、高刷稳定与 20 MB 流式首屏 | [web-game-perf-mobile-opt](../skills/web-game-perf-mobile-opt/SKILL.md) | 3× DPR / 4× CPU 模拟剖析、零 GC 池、着色器预热、5 视口触控 |
+| **E · 独立验收** · 发布前独立玩家盲测 | [game-release-playtest](../skills/game-release-playtest/SKILL.md) | 生产构建真实键鼠触控试玩、截图复现与缺陷分级 |
 
 ## 2. 商用级资产采购与生成分层
 

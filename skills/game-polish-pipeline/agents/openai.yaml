@@ -1,0 +1,7 @@
+interface:
+  display_name: "游戏分阶段推进与11维打磨流程"
+  short_description: "从可玩 Demo 出发，以主矛盾诊断动态选定 11 维之一，先匹配参考与技能并经用户拍板，再单项精修并以实操与真人退场门收口"
+  default_prompt: "Use $game-polish-pipeline to diagnose the current main contradiction of a playable game Demo across the 11 game-dev categories, gather matching references and Skills, obtain user approval before editing DESIGN.md or code, polish that single dimension, and exit through real-input verification plus human playtest."
+
+policy:
+  allow_implicit_invocation: false

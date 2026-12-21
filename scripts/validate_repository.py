@@ -16,7 +16,7 @@ except ModuleNotFoundError:  # Python 3.9-3.10
 
 
 ROOT = Path(__file__).resolve().parents[1]
-VALIDATOR_VERSION = 21
+VALIDATOR_VERSION = 22
 OLD_SKILLS = ("task-router", "expert-role-router", "context-offload-router", "sol-ultra-handoff")
 REMOVED_FILES = (
     "skills/task-orchestrator/references/expert-roles.md",
@@ -211,8 +211,21 @@ def validate(root: Path = ROOT) -> None:
         assert not (root / relative).exists(), f"removed contract still present: {relative}"
 
     install_values = constants(root / "scripts" / "install.py")
-    assert install_values["INSTALLER_VERSION"] == 21
+    assert install_values["INSTALLER_VERSION"] == 22
     assert install_values["VALIDATOR_VERSION"] == VALIDATOR_VERSION
+    install_tree = ast.parse((root / "scripts" / "install.py").read_text(encoding="utf-8"))
+    packages_node = next(node.value for node in install_tree.body
+                         if isinstance(node, ast.AnnAssign) and getattr(node.target, "id", "") == "PACKAGES")
+    profiles_node = next(node.value for node in install_tree.body
+                         if isinstance(node, ast.AnnAssign) and getattr(node.target, "id", "") == "PROFILES")
+    packages_map = {k.value: {e.value for e in v.elts} for k, v in zip(packages_node.keys, packages_node.values)}
+    profiles_map = {k.value: [e.value for e in v.elts] for k, v in zip(profiles_node.keys, profiles_node.values)}
+    all_pkg_skills = set().union(*packages_map.values())
+    assert all_pkg_skills == managed, f"PACKAGES union != SKILLS: {sorted(all_pkg_skills ^ managed)}"
+    for prof, pkgs in profiles_map.items():
+        for pkg in pkgs:
+            assert pkg in packages_map, f"unknown package {pkg} in profile {prof}"
+    assert set().union(*(packages_map[p] for p in profiles_map["all"])) == managed, "profile 'all' must cover all SKILLS"
     validate_markdown_links(root)
 
 

@@ -38,10 +38,13 @@ class RepositoryValidationTests(unittest.TestCase):
         self.assertIn("[DESIGN.md](DESIGN.md)", instructions)
         entry = (ROOT / "DESIGN.md").read_text()
         for skill in ("ui-draft-pipeline", "reference-video-to-threejs", "screen-motion-qa", "app-design-pipeline", "falsifiable-design-loop",
-                      "game-release-playtest", "sprite-animation-pipeline",
+                      "game-release-playtest", "game-polish-pipeline", "sprite-animation-pipeline",
                       "tripo-3d-web-pipeline", "game-art-2d-pipeline", "game-audio-soundscape",
                       "game-feel-juice-opt", "game-mechanics-balance-opt", "web-game-perf-mobile-opt",
-                      "atmospheric-micro-experience", "interactive-picture-book", "concept-to-print"):
+                      "atmospheric-micro-experience", "interactive-picture-book", "concept-to-print",
+                      "product-loop", "decision-flow", "capability-delivery",
+                      "on-contradiction", "on-practice", "design-translator", "task-orchestrator",
+                      "devin-test-machine"):
             route = Path("skills") / skill / "SKILL.md"
             with self.subTest(skill=skill):
                 self.assertIn(f"]({route.as_posix()})", entry)
@@ -81,6 +84,16 @@ class RepositoryValidationTests(unittest.TestCase):
         self.assertTrue((skill_dir / "references" / "evidence.md").is_file())
         self.assertTrue((ROOT / "skills" / "screen-motion-qa" / "references" / "interaction-a11y-checklist.md").is_file())
         self.assertTrue((ROOT / "skills" / "falsifiable-design-loop" / "references" / "evidence.md").is_file())
+
+    def test_game_polish_pipeline_is_explicit_only_with_routing_and_evidence(self):
+        skill_dir = ROOT / "skills" / "game-polish-pipeline"
+        skill = (skill_dir / "SKILL.md").read_text(encoding="utf-8")
+        yaml = (skill_dir / "agents" / "openai.yaml").read_text(encoding="utf-8")
+        self.assertTrue(skill.startswith('---\nname: game-polish-pipeline\ndescription: "Explicit-only '))
+        self.assertIn("allow_implicit_invocation: false", yaml)
+        self.assertTrue((skill_dir / "references" / "11-categories-routing.md").is_file())
+        self.assertTrue((skill_dir / "references" / "evidence.md").is_file())
+        self.assertEqual(len(installer.SKILLS), 25)
 
 
 class InstallerTests(unittest.TestCase):
@@ -132,7 +145,7 @@ class InstallerTests(unittest.TestCase):
 
     def test_installed_roles_receive_current_shared_and_specific_instructions(self):
         with tempfile.TemporaryDirectory() as directory:
-            home = Path(directory)
+            home = Path(directory).resolve()
             installer.install(ROOT, home)
             installed = home / "skills" / "task-orchestrator"
             source = ROOT / "skills" / "task-orchestrator"
@@ -166,6 +179,65 @@ class InstallerTests(unittest.TestCase):
             )
             self.assertEqual(resolver_probe.returncode, 0, resolver_probe.stderr)
             self.assertEqual(json.loads(resolver_probe.stdout)["role_id"], "evidence_extractor")
+
+    def test_profile_and_with_resolution_counts(self):
+        expected_counts = {
+            "all": 25,
+            "core": 3,
+            "game": 8,
+            "game-2d": 10,
+            "game-3d": 9,
+            "game-full": 12,
+            "app": 6,
+            "hardware": 4,
+            "ambient": 5,
+            "storybook": 4,
+            "reconstruction": 4,
+        }
+        for profile, count in expected_counts.items():
+            with self.subTest(profile=profile):
+                self.assertEqual(len(installer.resolve_skills(profile)), count)
+        self.assertIn("screen-motion-qa", installer.resolve_skills("ambient"))
+        game_combo = installer.resolve_skills("game-full", ("planning", "validation", "collab", "delivery"))
+        self.assertEqual(len(game_combo), 17)
+        self.assertNotIn("concept-to-print", game_combo)
+        with self.assertRaisesRegex(ValueError, "unknown profile"):
+            installer.resolve_skills("nonexistent")
+        with self.assertRaisesRegex(ValueError, "unknown package"):
+            installer.resolve_skills("core", ("nonexistent",))
+
+    def test_target_dir_profile_install_preserves_unmanaged_dirs_and_checks(self):
+        with tempfile.TemporaryDirectory() as directory:
+            home = Path(directory) / "codex-home"
+            target_dir = Path(directory) / "agents-skills"
+            personal = target_dir / "agent-reach"
+            personal.mkdir(parents=True)
+            (personal / "SKILL.md").write_text("personal skill\n", encoding="utf-8")
+
+            installer.install(
+                ROOT,
+                home,
+                profile="game-full",
+                extra_packages=("planning", "validation", "collab", "delivery"),
+                target_dir=target_dir,
+            )
+            installer.check(ROOT, home, target_dir=target_dir)
+            self.assertTrue((target_dir / ".agent-skills-manifest.json").is_file())
+            self.assertFalse(installer.manifest_path(home).exists())
+            self.assertEqual((personal / "SKILL.md").read_text(encoding="utf-8"), "personal skill\n")
+            self.assertTrue((target_dir / "game-polish-pipeline" / "SKILL.md").is_file())
+            self.assertFalse((target_dir / "concept-to-print").exists())
+
+            # Switching to a smaller profile prunes previously managed skills without touching personal dirs
+            installer.install(ROOT, home, profile="core", target_dir=target_dir)
+            installer.check(ROOT, home, profile="core", extra_packages=(), target_dir=target_dir)
+            self.assertFalse((target_dir / "game-polish-pipeline").exists())
+            self.assertTrue((target_dir / "design-translator" / "SKILL.md").is_file())
+            self.assertEqual((personal / "SKILL.md").read_text(encoding="utf-8"), "personal skill\n")
+
+            installer.uninstall(home, target_dir=target_dir)
+            installer.check_uninstalled(home, target_dir=target_dir)
+            self.assertEqual((personal / "SKILL.md").read_text(encoding="utf-8"), "personal skill\n")
 
 
 if __name__ == "__main__":

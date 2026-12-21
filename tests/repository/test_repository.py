@@ -120,6 +120,12 @@ class RepositoryValidationTests(unittest.TestCase):
                 sections = text.split("\n## ")
                 self.assertEqual([s[:2] for s in sections[1:6]], ["1.", "2.", "3.", "4.", "5."])
                 self.assertIn(routing, sections[2])
+                if profile == "app":
+                    module = "product-positioning.md"
+                    self.assertIn(f"(references/{module})", sections[2])
+                    self.assertIn(f"({module})", (skill / routing).read_text(encoding="utf-8"))
+                    questions = (skill / "references" / module).read_text(encoding="utf-8")
+                    self.assertEqual(sum(line.startswith("## ") for line in questions.splitlines()), 3)
                 self.assertIn("等用户选择", sections[2])
                 self.assertIn("制定目标", sections[3])
                 self.assertIn("自动推进", sections[4])

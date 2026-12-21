@@ -10,7 +10,7 @@
 
 | 编号 | 大类 | 核心关注点 | 参照方式（防空壳查视频） | 匹配共享技能（`agent-skills`）与冲突／覆盖提示 | 明确技能缺口（如实标出） |
 | --- | --- | --- | --- | --- | --- |
-| **01** | **产品定位与核心流程** *(通用)* | 为谁解决什么、进入→进行→收尾／放手主线、不做什么、专属业务／AI／软硬件分工边界 | 拆同类成熟 App 实机操作 + 参考库 `X-BY-USE` App「完整产品流程」「创意交互」；**不硬找 X 炫技视频**，靠真人走通与删减验证 | [product-loop](../../product-loop/SKILL.md)（根因向上回溯、防打补丁）、[design-translator](../../design-translator/SKILL.md)、[on-contradiction](../../on-contradiction/SKILL.md)、[on-practice](../../on-practice/SKILL.md) | 缺少针对 App 核心业务流程与主线删减的专项打磨 Skill |
+| **01** | **产品定位与核心流程** *(通用)* | 为谁解决什么、进入→进行→收尾／放手主线、不做什么、专属业务／AI／软硬件分工边界；围绕项目已验证的核心定位与用户任务做迭代，不擅自跑偏换产品方向 | 拆同类成熟 App 实机操作 + 参考库 `X-BY-USE` App「完整产品流程」「创意交互」；**不硬找 X 炫技视频**，靠真人走通与删减验证 | [product-loop](../../product-loop/SKILL.md)（根因向上回溯、防打补丁）、[design-translator](../../design-translator/SKILL.md)、[on-contradiction](../../on-contradiction/SKILL.md)、[on-practice](../../on-practice/SKILL.md) | 缺少针对 App 核心业务流程与主线删减的专项打磨 Skill |
 | **02** | **页面结构与导航** *(通用)* | 信息层级、首页与二级页、弹层／抽屉层级、返回行为、滚动位置恢复与深链 | 成熟原生 App 实机录屏 + `X-BY-USE` App「页面与导航」（库内片段偏少时勿拿无关视频凑数） | [app-design-pipeline](../../app-design-pipeline/SKILL.md)（已有页重设计）、[ui-draft-pipeline](../../ui-draft-pipeline/SKILL.md)（0→1 新页起稿）、[screen-motion-qa](../../screen-motion-qa/SKILL.md)（切页状态核对）；**冲突**：禁把 `ui-draft-pipeline` 强套零 HUD 氛围主舞台 | 缺少原生导航栈、深链与滚动位置恢复专项 Skill |
 | **03** | **UI 视觉与排版** *(通用)* | 视觉层次、组件与卡片质感、字体层级与微排版、深浅色与暗室对比、多屏适配 | `X-BY-USE` App「UI 视觉设计」「数据与信息展示」+ 高品位成品 App 实机截屏 | [app-design-pipeline](../../app-design-pipeline/SKILL.md)、[ui-draft-pipeline](../../ui-draft-pipeline/SKILL.md)、[screen-motion-qa](../../screen-motion-qa/SKILL.md)、[design-translator](../../design-translator/SKILL.md)；**冲突**：同屏禁混用 `ui-draft-pipeline`（露出屏底续滚线索）与 `atmospheric-micro-experience`（全屏零 HUD）；禁把 `game-art-2d-pipeline` 9-slice 装饰框硬塞进极简 App | 缺少原生同套组件在深浅色 + 动态字号 + 禁用态下的联合验收 Skill |
 | **04** | **文案与信息表达** *(通用)* | 产品语气、状态与身份防误解、空态／报错说明、多语言与长文本、读屏标签、AI 来源诚实标注 | **不查 X 视频！** 直接拿真实状态文案、多语言／超长姓名样本与系统读屏实测核对 | [design-translator](../../design-translator/SKILL.md) + [ui-draft-pipeline](../../ui-draft-pipeline/SKILL.md)（中文微排版细则）+ [screen-motion-qa 交互无障碍清单](../../screen-motion-qa/references/interaction-a11y-checklist.md)（S05 语义与读屏标签） | 缺少产品文案语气、EN/ZH/JA 截断与复数、以及原生 VoiceOver／TalkBack 朗读专项 Skill |
@@ -53,4 +53,4 @@
 | | [capability-delivery](../../capability-delivery/SKILL.md) | 跨多轮研发推进时，从整体目标与实际使用效果重判投入重点。 |
 | **E · 独立验收 / F · 执行设施** | [screen-motion-qa](../../screen-motion-qa/SKILL.md) / [devin-test-machine](../../devin-test-machine/SKILL.md) | 独立审图与逐帧动效核对、云端 macOS/WebKit/真 GPU 远端验包；**二者均不替代真机与真人退场**。 |
 
-**与产品仓的分工**：在项目原有的设计、计划和问题记录中保存决定与证据，可参照[轻量记录](repo-table-template.md)。
+**与产品仓的分工**：各 App 仓在根目录独立文件 `POLISH.md` 中维护 12 大类进度统计与 5 步关键决策记录（格式见 [12 大类标准追踪与决策表模板](repo-table-template.md)），并在 `PLAN.md`、`HANDOFF.md` 链接它；产品决定仍归 `PRODUCT.md`，缺陷仍归 `ISSUES.md`。

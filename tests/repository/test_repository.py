@@ -260,6 +260,9 @@ class InstallerTests(unittest.TestCase):
             self.assertFalse(installer.manifest_path(home).exists())
             self.assertEqual((personal / "SKILL.md").read_text(encoding="utf-8"), "personal skill\n")
             self.assertTrue((target_dir / "game-polish-pipeline" / "SKILL.md").is_file())
+            self.assertTrue(
+                (target_dir / "game-polish-pipeline" / "references" / "repo-table-template.md").is_file()
+            )
             self.assertFalse((target_dir / "concept-to-print").exists())
 
             # Switching to a smaller profile prunes previously managed skills without touching personal dirs

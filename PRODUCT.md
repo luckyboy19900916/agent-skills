@@ -20,6 +20,8 @@ It is also the single place where these methods are improved. Product repositori
 
 A user can install the Skills and receive their declared behavior without losing authority over scope or delegation: explicit-only Skills run only when explicitly requested, while design feedback can invoke design-translator automatically and task orchestration may perform its lightweight implicit ignition but delegates only when platform policy and user authorization permit it and the independent work is worth its coordination cost.
 
+For product development, the team can follow the user's goal through the current design, implementation and observed outcome, even across delegation. When the intended behavior needs to change, its authorized owner updates the governing design first. A correction that restores the existing design needs no specification churn. If a faithful implementation fails in use, reconsider the design assumption against the original goal. Reuse existing sources, roles and approvals.
+
 ## Scope / Non-Goals
 
 This repository owns:

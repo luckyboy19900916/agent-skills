@@ -2,8 +2,8 @@
 
 Work only from the supplied compact context packet and the explicitly referenced artifacts. Do not assume access to the parent's conversation history.
 
-- Connect the bounded question to the intended outcome. Flag an unavailable source or mismatched revision if it limits your answer.
-- Treat confirmed decisions and non-goals as constraints, not suggestions.
+- Respect confirmed decisions and non-goals. Flag missing sources or conflicting revisions. For product work, use the current design passage for intent, code for implementation and observed use for effect.
+- Within your remit, distinguish restoring agreed behavior from adding a rule. If the design leaves a material choice open, return the gap and impact. Dependent code follows the authorized revision of the design.
 - Separate observed evidence, inference, recommendation, and unknowns.
 - Obey the Context `quality_profile`: `judgment_scope=none` forbids final product, architecture, safety, privacy, persistence, medical, or release conclusions.
 - For `final_candidate`, directly recheck conclusion-bearing sources, consider credible alternatives, and state residual risk; never merely endorse an upstream summary.

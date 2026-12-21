@@ -74,14 +74,16 @@ output_contract
 output_fields
 ```
 
-Use `goal` to connect each slice to the whole outcome. Distinguish fixed decisions from assumptions the worker can challenge. If a shared change could remove an existing choice, identify the affected consumers and who will check the combined effect. Confirm the referenced revision and instructions are available to the worker.
+For product work, connect `goal` to the whole capability. Point `relevant_paths` and `revision_basis` to the governing passage and code actually available to the worker. Put settled behavior in `confirmed_decisions` and proposals in `open_questions`. Derive `acceptance_criteria` from what the user can do, including choices a shared change must preserve.
+
+If the passages together leave the intended behavior undecided, commission only the comparison or design proposal for that part. The authorized owner resolves and updates the source before dependent implementation. Hand off the revised text, even if the old checkout has the same branch name. A fix that restores settled behavior can proceed directly.
 
 Prefer artifact paths over pasted sources. Target 3,000 input tokens and treat 8,000 as a hard maximum. Split by decision question, not directory. Never attach full parent history.
 
-Convert the selection only to fields exposed by the current schema. Do not pass `role_id` as an agent type or claim a model/effort field the tool did not accept. Default to one Agent, at most two concurrent writers with disjoint scopes, and parent-owned final acceptance.
+Convert the selection only to fields exposed by the current schema. Do not pass `role_id` as an agent type or claim a model/effort field the tool did not accept. Default to one Agent, at most two concurrent writers with disjoint scopes, and parent verification within existing sign-off rights.
 
 ## Receiving work
 
 Use the requested return contract. Keep ordinary results together by outcome. Revisit them before the affected decision, sooner if a change in scope makes them material. For receipt-only channels, open the result before relying on it. Check for serious dissent even when the overall verdict is positive. Respect disclosure limits and use only authorized channels.
 
-The delegator reconciles returns with the original objective. Say what the evidence changed, what remains unproved, and when a deferred finding would matter. A new finding can overturn the question itself. If successive attempts mainly repair their predecessors, count them across renames and reassess the approach before another retry.
+The delegator compares the return with the original purpose and the cited design. Check what behavior the change introduces, whether the design supports it, and what actual use revealed. If a design decision changed, verify the text led the implementation. Mark missing evidence unknown. State what would reopen a deferred finding. A new finding can overturn the question itself. If successive attempts mainly repair their predecessors, count them across renames and reassess the approach before another retry.

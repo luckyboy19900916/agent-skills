@@ -10,9 +10,11 @@ This repository is the single home of our working methods. Product repositories 
 
 用 [`$capability-delivery`](skills/capability-delivery/SKILL.md) 就能从当前进度接续。不必逐项调用其他技能。
 
-> 用 $capability-delivery 接续现有研发。根据整体目标和抽象能力实效独立判断轻重，在授权内推进，回到使用者后来能做什么，再决定继续、转向或停止。
+> 用 $capability-delivery 接续现有研发。从整体目标与能力实效判断轻重，依据有效设计正文推进，用实际使用检验设计。
 
-**看整体目标和实际缺口 → 选题前独立反证 → 主控取舍 → 校准设计与实施 → 复核连带影响 → 看本人后来选择和跨处境效果 → 重排投入。**
+**设计目的 → 有效设计正文 → 代码与实际使用方 → 本人后来的选择与效果 → 重判设计和投入。**
+
+研究先挑战选题和设计假设。主控判断偏差发生在哪一层。设计不合理或缺失，先在原处修订，再据此实施。代码偏离有效设计，直接纠正实现。评审既核是否按设计做，也看做到了是否真有用。
 
 普通进展按能力合看，能改变决定的异议及时直达。只需处理沟通问题时，可单独用 [`$decision-flow`](skills/decision-flow/SKILL.md)。[看一轮完整推演](skills/capability-delivery/references/evidence.md)
 

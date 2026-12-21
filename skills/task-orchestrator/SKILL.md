@@ -53,7 +53,7 @@ Reconsider only at material transitions: analysis to implementation, local to re
 - Evidence output cannot become a high-risk conclusion without direct review of conclusion-bearing sources.
 - Effective write authority is the least privilege granted by Role and Context. Prevent overlapping writes.
 - Expert Roles are evidence-constrained lenses, not identities or professional credentials.
-- The parent verifies returns against the original outcome and owns the final answer.
+- For product work, pass the governing design passage. Verify returns against it and observed use. The parent owns the final answer.
 
 ## Reporting
 

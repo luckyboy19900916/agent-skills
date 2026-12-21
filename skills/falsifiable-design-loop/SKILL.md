@@ -38,22 +38,22 @@ Do not force the full loop onto deterministic syntax fixes, formatting, or direc
   -> 工程落地
   -> 固定场景回放
   -> 行为复评
-  -> 固化文档、trace、测试和风险结论
+  -> 对照原设计记录实际效果，必要时重审假设
 ```
 
 Keep user-facing summaries concrete: say what changes, where, what evidence is needed, and what remains outside scope.
 
 ## Step Guide
 
-1. Define the problem and acceptance standard. Name the behavior, owning package or layer, public proof, and non-goals.
+1. Derive the expected behavior from the goal and current design passage. Identify the owner, observable proof and non-goals.
 2. Write target scenarios and expected observable behavior in plain language, not only numeric directions.
 3. Generate hypotheses, not final answers. Use ranges, bounds, cooldowns, decay, guardrails, and known risks.
 4. Review through domain-matched lenses. For agent tuning consider engineering, psychology or behavior, social/common sense, sandbox or game balance, data/statistics, and a neutral reviewer. For product work use user and workflow expertise.
 5. Hunt neutral counterexamples: overpowered actions, unrealistic behavior, bypassed constraints, missing trace, owner violations, repeated-use exploits, and tests that pass while capability is absent.
-6. Absorb each valid concern as a design change, guardrail, or explicit not-adopted note with scope reason.
+6. For a changed or missing behavioral rule, resolve the tradeoff within existing authority and amend the governing design before implementation. Correct deviations from valid design directly. Retain the reasons for deferrals.
 7. Land the engineering change across policy, executor/writeback, public export, trace, documentation, tests, and replay summary while preserving ownership boundaries.
 8. Validate with unit and regression tests, one-variable counterfactuals, fixed replay, and long or repeated replay for dominance and drift.
-9. Conclude with what changed, why it is reasonable, what proves the execution chain, what proves behavior, and what remains open.
+9. Compare observed use with the design prediction. Separate execution from impact. If a faithful implementation fails the goal, revisit the assumption before another tuning pass.
 
 ## Cross-Model Visual & Telemetry Audit (For Visual / Interactive Claims)
 
@@ -98,7 +98,7 @@ For implementation, add concrete paths, code targets, trace fields, tests, and r
 - Treat a recoverable suggestion as a currently available action.
 - Update policy without updating golden tables, trace, replay, or defining docs.
 - Ask only engineering reviewers when the claim concerns behavior quality.
-- Record neutral-review feedback without changing design, constraints, or scope.
+- Treat every review comment as a mandate to patch, or rewrite the goal to fit a passing replay.
 - Pass an audit check via an implementation-owned CSS class or internal boolean flag (e.g. `.quiet` or `concealed=true`) instead of independently observing rendered pixels or behavior.
 - Treat nominal layout metrics (`horizontalOverflow: false`, `w,h >= 44px`) as proof of good composition when 3D landmarks are clipped, canvases shrink to illegible stamps, or adjacent hitboxes overlap.
 - Trust a capture's filename (`angle25`) without logging and asserting the actual measured state recorded in that frame.

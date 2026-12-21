@@ -1,7 +1,7 @@
 interface:
   display_name: "研发工作流 · 从目标到能力生效"
-  short_description: "从整体目标和抽象能力实效选题，贯通研究、设计、实施、复核与后续取舍"
-  default_prompt: "用 $capability-delivery 接续当前研发，找出最制约完整目标的能力，在授权内自主推进，用实际使用结果决定下一步。"
+  short_description: "从整体目标和能力实效选题，依设计正文实施与复核，用真实结果检验设计"
+  default_prompt: "用 $capability-delivery 接续当前研发。先找出目标与实际效果之间的主要制约，依据有效设计推进，必要时先修订设计，再用实际使用检验判断。"
 
 policy:
   allow_implicit_invocation: false

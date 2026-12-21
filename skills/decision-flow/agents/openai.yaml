@@ -1,0 +1,7 @@
+interface:
+  display_name: "协作中的信息分流"
+  short_description: "按决策影响分流进展与异议，核实研究怎样改变取舍，减少无效打扰"
+  default_prompt: "请用 $decision-flow 只读复核这批交付，哪些能合看，哪些会改变眼前的决定，谁需要在何时知道？"
+
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,7 @@
+interface:
+  display_name: "完整能力交付"
+  short_description: "从整体目标和抽象能力实效判断优先级，识别反复修补与目标降级"
+  default_prompt: "请用 $capability-delivery 独立复核这轮工作，区分局部修复、实际使用和跨处境效果，指出什么证据会改变优先级。"
+
+policy:
+  allow_implicit_invocation: false

@@ -6,6 +6,7 @@
 
 | 日期 | 内容 |
 | --- | --- |
+| 2026-12-21 | [信息分流与完整能力交付](2026-12-21-decision-flow-and-delivery.md) · 从反复返工与打断中提炼两项方法，核对安装、调用与角色提示 |
 | 2026-12-14 | [互动绘本复刻提炼记录](2026-12-14-picture-book-distillation.md)：interesting-demos 30 本互动绘本写回新增显式 `interactive-picture-book` Skill，补 `game-audio-soundscape` 的手机声音解锁，记录未写回的建模帖 |
 | 2026-12-02 | [X28 Mastercraft 实战提炼与跨模型实测记录](2026-12-02-x28-mastercraft-distillation.md)：S02/S03 活动件 GLB、S05 交互可访问性、51 张抗毛边 2D 资产、GPU 权威形变与多视口构图、跨模型审图反自欺规律，以及新增显式 `atmospheric-micro-experience` Skill 实证 |
 | 2026-11-30 | [`ui-draft-pipeline` v1 失败复盘与 v2 成品工艺重校准蓝图](2026-11-30-ui-draft-v2-craft-recalibration.md)：PO 实图证伪、苦行极简偏置根因定位、开源成品工艺调研与 Round 2 校准量表 |

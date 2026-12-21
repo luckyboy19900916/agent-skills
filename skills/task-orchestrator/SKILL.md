@@ -5,7 +5,7 @@ description: "Default lightweight repository ignition for deliberate delegation 
 
 # Task Orchestrator
 
-The main conversation owns requirements, permissions, execution mode, Roles, runtime, context, synthesis, acceptance, and user communication. This Skill supplies choices, never a route decision.
+The main conversation owns requirements, permissions, execution, Roles, runtime, context, synthesis, acceptance and communication. The parent chooses the route.
 
 ## Light Ignition
 
@@ -53,8 +53,8 @@ Reconsider only at material transitions: analysis to implementation, local to re
 - Evidence output cannot become a high-risk conclusion without direct review of conclusion-bearing sources.
 - Effective write authority is the least privilege granted by Role and Context. Prevent overlapping writes.
 - Expert Roles are evidence-constrained lenses, not identities or professional credentials.
-- The parent validates all returned work and owns the final answer.
+- The parent verifies returns against the original outcome and owns the final answer.
 
 ## Reporting
 
-Remain silent for `main_thread`. When delegating, report one concise line with mode, Role, and accepted runtime. Expand only for authorization, runtime fallback, risk, Relay creation, or sustained/Ultra handoff.
+Keep `main_thread` routing silent. Report delegation mode, Role and accepted runtime in one line. Group routine progress by outcome. Surface material objections, blockers and scope loss promptly. Explain authorization, fallback, risk, Relay or sustained/Ultra handoff as needed.

@@ -130,6 +130,22 @@ class InstallerTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "modified managed skill"):
                 installer.uninstall(home)
 
+    def test_installed_roles_receive_current_shared_and_specific_instructions(self):
+        with tempfile.TemporaryDirectory() as directory:
+            home = Path(directory)
+            installer.install(ROOT, home)
+            installed = home / "skills" / "task-orchestrator"
+            source = ROOT / "skills" / "task-orchestrator"
+            resolver = load("installed_resolver", installed / "scripts" / "resolve_role.py")
+            shared = Path("prompts/_shared.md")
+            for name, role in resolver.load_roles().items():
+                with self.subTest(role=name):
+                    result = resolver.resolve(name)
+                    parts = [shared, Path(role["prompt"])]
+                    self.assertEqual(result["prompt_parts"], [str(installed / part) for part in parts])
+                    for part in parts:
+                        self.assertIn((source / part).read_text().strip(), result["prompt"])
+
     def test_installed_resolver_carries_offline_toml_fallback(self):
         with tempfile.TemporaryDirectory() as directory:
             home = Path(directory)

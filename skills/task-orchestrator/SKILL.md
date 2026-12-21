@@ -1,11 +1,11 @@
 ---
 name: task-orchestrator
-description: "Default lightweight repository ignition for deliberate delegation and expert comparison. The parent owns every choice and final acceptance."
+description: "Lightweight routing for delegation and expert comparison within assigned responsibilities."
 ---
 
 # Task Orchestrator
 
-The main conversation owns requirements, permissions, execution, Roles, runtime, context, synthesis, acceptance and communication. The parent chooses the route.
+The parent chooses the route and checks the result within its mandate. Delegates own authorized decisions in their slice. Preserve existing approval and sign-off rights.
 
 ## Light Ignition
 
@@ -57,4 +57,4 @@ Reconsider only at material transitions: analysis to implementation, local to re
 
 ## Reporting
 
-Keep `main_thread` routing silent. Report delegation mode, Role and accepted runtime in one line. Group routine progress by outcome. Surface material objections, blockers and scope loss promptly. Explain authorization, fallback, risk, Relay or sustained/Ultra handoff as needed.
+Keep routine routing silent. Group ordinary returns by outcome. Include mode, Role and runtime when requested or consequential. Flag material dissent, blockers and scope loss promptly. Explain authorization, fallback, Relay or sustained/Ultra handoff as needed.

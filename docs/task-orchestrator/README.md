@@ -4,7 +4,7 @@
 
 ## Overview
 
-`task-orchestrator` is a default lightweight ignition Skill. Before expensive work it identifies the concrete loss from a single parent trajectory, decides whether to strengthen that trajectory or add an independent one, and delegates only when the independent loop owns a clear artifact that is cheaper to verify. The main conversation owns every choice and final acceptance.
+`task-orchestrator` is a default lightweight ignition Skill. Before expensive work it identifies the concrete loss from a single parent trajectory, decides whether to strengthen that trajectory or add an independent one, and delegates only when the independent loop owns a clear artifact that is cheaper to verify. The parent owns the delegation decision and checks the result. Technical choices within the assigned scope stay with the implementer. The project retains its existing sign-off authority.
 
 ```text
 execution/mode

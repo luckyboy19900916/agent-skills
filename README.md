@@ -6,11 +6,23 @@ This repository is the single home of our working methods. Product repositories 
 
 [跨设备设计入口](DESIGN.md) · [共享游戏商用资产与工具链](docs/game-assets-pipeline.md) · [项目技能与插件评估](docs/research/2026-11-24-project-skill-fit.md)
 
+## 研发工作流
+
+用 [`$capability-delivery`](skills/capability-delivery/SKILL.md) 就能从当前进度接续。不必逐项调用其他技能。
+
+> 用 $capability-delivery 接续现有研发。根据整体目标和抽象能力实效独立判断轻重，在授权内推进，回到使用者后来能做什么，再决定继续、转向或停止。
+
+**看整体目标和实际缺口 → 选题前独立反证 → 主控取舍 → 校准设计与实施 → 复核连带影响 → 看本人后来选择和跨处境效果 → 重排投入。**
+
+普通进展按能力合看，能改变决定的异议及时直达。只需处理沟通问题时，可单独用 [`$decision-flow`](skills/decision-flow/SKILL.md)。[看一轮完整推演](skills/capability-delivery/references/evidence.md)
+
+## Skills
+
 | Skill | Invocation | What it does | Details |
 | --- | --- | --- | --- |
 | [task-orchestrator](skills/task-orchestrator/SKILL.md) | implicit, lightweight | Decides whether work stays in the main thread or is delegated, and with which role and runtime | [docs](docs/task-orchestrator/README.md) |
 | [decision-flow](skills/decision-flow/SKILL.md) | explicit only | 多方协作时，按决定受影响的时间分流普通进展与重大异议，追查研究是否改变取舍。 | [案例](skills/decision-flow/references/evidence.md) |
-| [capability-delivery](skills/capability-delivery/SKILL.md) | explicit only | 从整体目标和抽象能力实效判断研发重点，追到拆分后的实际使用、连带影响与迁移。 | [案例](skills/capability-delivery/references/evidence.md) |
+| [capability-delivery](skills/capability-delivery/SKILL.md) | explicit only | 研发工作流。从目标和实效选题，组织研究、设计、实施与评审，按实际结果决定下一步。 | [案例](skills/capability-delivery/references/evidence.md) |
 | [On Practice](skills/on-practice/SKILL.md) | automatic on requests to test explanations against outcomes | 用《实践论》从成败差异中提出解释，检验预期，修正做法，判断经验能否迁移。 | [案例](skills/on-practice/references/evidence.md) |
 | [On Contradiction](skills/on-contradiction/SKILL.md) | automatic on dialectical analysis requests | 用《矛盾论》分析具体过程、主次关系和转化条件，支持持续只读观察；小决策可用三步简版。 | [案例](skills/on-contradiction/references/evidence.md) |
 | [design-translator](skills/design-translator/SKILL.md) | automatic on design feedback | 直接描述想调整的设计效果，将硬件、App、游戏反馈转为专业提示词和验收点。未安装时可手动提供技能正文及相关词条。 | [examples](skills/design-translator/references/evidence.md) |
@@ -32,11 +44,6 @@ This repository is the single home of our working methods. Product repositories 
 | [devin-test-machine](skills/devin-test-machine/SKILL.md) | explicit only | Runs checks the host cannot run (real-GPU WebGL frame time and renderer, WebKit/Safari smoke, macOS/Xcode) on a throwaway Devin cloud session: ships only build artifacts, keeps the box awake while it works, pulls results back by SHA-256, and shuts it down when the job ends | [evidence](skills/devin-test-machine/references/evidence.md) |
 | [concept-to-print](skills/concept-to-print/SKILL.md) | explicit only | Takes an approved concept image to a gated, printable 3D model and drawings | [evidence](skills/concept-to-print/references/evidence.md) |
 | [product-loop](skills/product-loop/SKILL.md) | explicit only | Product planning template: rough needs → constitution → detailed design → implementation → feedback loop, with problems sent back to the layer that caused them; sets up or overhauls a product repo's documents | [evidence](skills/product-loop/references/evidence.md) |
-
-工作拆给多人后，可按需单独调用。两项都可以只读使用，无需新建岗位或表格。
-
-- `$decision-flow` 这批交付里，哪些可以合看，哪条异议必须在下一次决定前让谁知道？只分析，不发送。
-- `$capability-delivery` 各项检查都通过了。按原目标看，使用者后来能做什么？哪些证据支持继续、换路或暂停？
 
 ## Layout
 

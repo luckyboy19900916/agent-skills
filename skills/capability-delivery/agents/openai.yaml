@@ -1,7 +1,7 @@
 interface:
-  display_name: "完整能力交付"
-  short_description: "从整体目标和抽象能力实效判断优先级，识别反复修补与目标降级"
-  default_prompt: "请用 $capability-delivery 独立复核这轮工作，区分局部修复、实际使用和跨处境效果，指出什么证据会改变优先级。"
+  display_name: "研发工作流 · 从目标到能力生效"
+  short_description: "从整体目标和抽象能力实效选题，贯通研究、设计、实施、复核与后续取舍"
+  default_prompt: "用 $capability-delivery 接续当前研发，找出最制约完整目标的能力，在授权内自主推进，用实际使用结果决定下一步。"
 
 policy:
   allow_implicit_invocation: false

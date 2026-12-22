@@ -53,4 +53,4 @@
 | | [capability-delivery](../../capability-delivery/SKILL.md) | 跨多轮研发推进时，从整体目标与实际使用效果重判投入重点。 |
 | **E · 独立验收 / F · 执行设施** | [screen-motion-qa](../../screen-motion-qa/SKILL.md) / [devin-test-machine](../../devin-test-machine/SKILL.md) | 独立审图与逐帧动效核对、云端 macOS/WebKit/真 GPU 远端验包；**二者均不替代真机与真人退场**。 |
 
-**与产品仓的分工**：各 App 仓在根目录独立文件 `POLISH.md` 中维护 12 大类进度统计与 5 步关键决策记录（格式见 [12 大类标准追踪与决策表模板](repo-table-template.md)），并在 `PLAN.md`、`HANDOFF.md` 链接它；产品决定仍归 `PRODUCT.md`，缺陷仍归 `ISSUES.md`。
+**与产品仓的分工**：各 App 仓在根目录独立文件 `POLISH.md` 中维护 一张总评分表、12 张分评分表与每轮决策证据（格式见 [12 大类评分表模板](repo-table-template.md)），并在 `PLAN.md`、`HANDOFF.md` 链接它；产品决定仍归 `PRODUCT.md`，缺陷仍归 `ISSUES.md`。

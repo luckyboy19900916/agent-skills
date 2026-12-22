@@ -1,7 +1,7 @@
 interface:
-  display_name: "App 12 类迭代与验收"
-  short_description: "立项建立 12 类核心能力、核心设计和两级评分表，后续逐轮实施与复评"
-  default_prompt: "使用 $app-polish-pipeline，先核对项目阶段和已有评分。立项只凝练各类核心能力、核心设计和标准。后续根据差距选主类，方向确认后自主详细设计、实施、验收与返修。每轮更新分评分表和总评分表。"
+  display_name: "App 12 类方向迭代"
+  short_description: "App 12 类方向迭代。凝练核心能力、核心设计和品质标准，逐轮更新两级评分表。"
+  default_prompt: "使用 $app-polish-pipeline，比较参考并推荐方向。未决取舍等我选择。确认后只交付核心能力、核心设计、品质标准与两级评分表。详细设计和实施留给后续任务。"
 
 policy:
   allow_implicit_invocation: false

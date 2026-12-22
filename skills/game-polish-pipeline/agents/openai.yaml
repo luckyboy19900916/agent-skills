@@ -1,7 +1,7 @@
 interface:
-  display_name: "游戏 11 类迭代与验收"
-  short_description: "立项凝练 11 类核心能力与核心设计，后续每轮试玩并更新两级评分表"
-  default_prompt: "使用 $game-polish-pipeline，先核对阶段与已确认方向。立项建立游戏宪法、速览、总评分表和 11 张分评分表。后续按体验差距选类，自主详细设计、实现、试玩与返修，每轮同步两级评分表。"
+  display_name: "游戏 11 类方向迭代"
+  short_description: "游戏 11 类方向迭代。凝练核心能力、核心设计和品质标准，逐轮更新两级评分表。"
+  default_prompt: "使用 $game-polish-pipeline，比较参考并推荐方向。未决取舍等我选择。确认后只交付核心能力、核心设计、品质标准与两级评分表。详细设计和实施留给后续任务。"
 
 policy:
   allow_implicit_invocation: false

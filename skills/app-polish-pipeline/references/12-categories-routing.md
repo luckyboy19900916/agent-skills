@@ -2,7 +2,7 @@
 
 本文档服务于 [app-polish-pipeline](../SKILL.md) 第 2 步（参照与专业技能匹配），按 **12 个具体 App 大类（`01–07` 全 App 通用，`08–12` 审美／视听／角色按需启用）** 提供产品无关的参考方式、共享技能映射、冲突禁令与明确技能缺口。
 
-编号只用于检索。第 2 步先给用户看可核实的原链接、具体交互与可复用的组件或资产，并说明取舍。按场景安装时下列技能可能未安装，核对实际可用性，用户明确选用后再调用显式技能。缺少技能时可用系统原生组件、真实任务样例与设备测试补证。
+第 2 步只比较体验方向与品质参考。工具、组件、素材和技能列供后续实施任务查阅。
 
 ---
 
@@ -45,8 +45,8 @@
 | 职责类别 | 共享技能 | 在 App 12 类流程中的位置 |
 | --- | --- | --- |
 | **A · 判断与决策** | [on-contradiction](../../on-contradiction/SKILL.md) | 第 1 步核心：结合当前进度与一手事实，挑出当下唯一主矛盾（1 个主类 + 1 个具体时刻）。 |
-| | [design-translator](../../design-translator/SKILL.md) | 第 4 步高频：把用户口语反馈转成可执行动作与 1–3 个可观察检查点，保留原有约束。 |
-| | [on-practice](../../on-practice/SKILL.md) | 第 5 步核心：用改前改后对照与真人／真机实果检验预期，决定过关、返修还是回溯。 |
+| | [design-translator](../../design-translator/SKILL.md) | 后续实施：把用户口语反馈转成可执行动作与 1–3 个可观察检查点，保留原有约束。 |
+| | [on-practice](../../on-practice/SKILL.md) | 实物复验：用改前改后对照与真人／真机实果检验预期，决定过关、返修还是回溯。 |
 | | [task-orchestrator](../../task-orchestrator/SKILL.md) / [decision-flow](../../decision-flow/SKILL.md) | 多人或多代理协作时决定留主线程还是拆分子任务，以及重大异议何时直达决策人。 |
 | **B · 生命周期工作流** | [product-loop](../../product-loop/SKILL.md) | 反复失败时可辅助区分实现、系统约束、设计或定位问题，按证据回到最早偏差处。 |
 | | [falsifiable-design-loop](../../falsifiable-design-loop/SKILL.md) | 将主观体验、状态机或动效声明转为正反例、固定回放与跨模型视觉核对闭环。 |

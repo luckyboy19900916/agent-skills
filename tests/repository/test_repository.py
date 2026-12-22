@@ -107,7 +107,7 @@ class RepositoryValidationTests(unittest.TestCase):
         self.assertTrue((skill_dir / "references" / "evidence.md").is_file())
 
 
-    def test_polish_profiles_ship_selection_before_planning_and_retry(self):
+    def test_polish_profiles_define_direction_and_separate_implementation(self):
         for profile, count in (("game", 11), ("app", 12)):
             with self.subTest(profile=profile), tempfile.TemporaryDirectory() as directory:
                 home = Path(directory)
@@ -120,11 +120,11 @@ class RepositoryValidationTests(unittest.TestCase):
                 self.assertTrue((skill / routing).is_file())
                 sections = [s for s in text.split("\n## ")[1:] if s[:1].isdigit()]
                 self.assertEqual([s[:2] for s in sections], ["1.", "2.", "3.", "4.", "5."])
-                _, selection, planning, execution, verification = sections
+                _, selection, planning, handoff, verification = sections
                 self.assertIn(routing, selection)
                 for doc in ("CONSTITUTION.md", "OVERVIEW.md"):
                     template = f"references/templates/{doc}"
-                    self.assertIn(f"({template})", planning if profile == "app" else sections[0])
+                    self.assertIn(f"({template})", handoff if profile == "app" else sections[0])
                     self.assertTrue((skill / template).is_file())
                 scorecard = (skill / "references/repo-table-template.md").read_text(encoding="utf-8")
                 route_text = (skill / routing).read_text(encoding="utf-8")
@@ -141,21 +141,26 @@ class RepositoryValidationTests(unittest.TestCase):
                 cards = details.split("\n### ")[1:]
                 self.assertEqual([c.splitlines()[0] for c in cards], [f"{n} {title}" for n, title in rows])
                 for card in cards:
-                    for field in ("核心能力", "核心设计", "评价维度", "目标标准", "目标分", "当前分", "本类结论"):
+                    for field in ("核心能力", "核心设计", "品质参考", "评价维度", "目标标准", "目标分", "当前分", "本类结论"):
                         self.assertIn(field, card)
                 self.assertIn("分评分表", verification)
                 self.assertIn("总评分表", verification)
                 if profile == "app":
                     module = "product-positioning.md"
-                    self.assertIn(f"(references/{module})", selection)
+                    self.assertIn(f"(references/{module})", planning)
                     self.assertIn(f"({module})", (skill / routing).read_text(encoding="utf-8"))
                     questions = (skill / "references" / module).read_text(encoding="utf-8")
                     self.assertEqual(sum(line.startswith("## ") for line in questions.splitlines()), 3)
                 self.assertIn("等用户选择", selection)
                 self.assertIn("制定目标", planning)
-                self.assertIn("自动推进", execution)
-                self.assertIn("返修", verification)
-                self.assertIn("本轮通过", verification)
+                self.assertIn("交付方向与评价标准", handoff)
+                self.assertIn("推荐下一类", verification)
+                self.assertNotIn("自动推进", text)
+                self.assertIn("只要求第 2 步", selection)
+                self.assertIn("(references/implementation.md)", text)
+                guide = (skill / "references/implementation.md").read_text(encoding="utf-8")
+                self.assertIn("已获具体实施授权", guide)
+                self.assertIn("返修", guide)
                 prompt = (skill / "agents/openai.yaml").read_text(encoding="utf-8")
                 self.assertIn(f"${profile}-polish-pipeline", prompt)
                 self.assertNotIn("100%", prompt)

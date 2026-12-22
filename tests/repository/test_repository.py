@@ -146,6 +146,11 @@ class RepositoryValidationTests(unittest.TestCase):
                 self.assertIn("分评分表", verification)
                 self.assertIn("总评分表", verification)
                 if profile == "app":
+                    for topic in ("画风与美术风格", "视觉表现与品质", "优秀动态壁纸", "传统 App", "AI"):
+                        self.assertIn(topic, selection)
+                        self.assertIn(topic, cards[7])
+                    self.assertIn("低亮", selection)
+                    self.assertIn("跨媒介", route_text)
                     module = "product-positioning.md"
                     self.assertIn(f"(references/{module})", planning)
                     self.assertIn(f"({module})", (skill / routing).read_text(encoding="utf-8"))

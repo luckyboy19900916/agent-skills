@@ -122,6 +122,10 @@ class RepositoryValidationTests(unittest.TestCase):
                 _, selection, planning, execution, verification = sections
                 self.assertIn(routing, selection)
                 if profile == "app":
+                    for doc in ("CONSTITUTION.md", "OVERVIEW.md"):
+                        template = f"references/templates/{doc}"
+                        self.assertIn(f"({template})", planning)
+                        self.assertTrue((skill / template).is_file())
                     module = "product-positioning.md"
                     self.assertIn(f"(references/{module})", selection)
                     self.assertIn(f"({module})", (skill / routing).read_text(encoding="utf-8"))

@@ -122,25 +122,30 @@ class RepositoryValidationTests(unittest.TestCase):
                 self.assertEqual([s[:2] for s in sections], ["1.", "2.", "3.", "4.", "5."])
                 _, selection, planning, execution, verification = sections
                 self.assertIn(routing, selection)
+                for doc in ("CONSTITUTION.md", "OVERVIEW.md"):
+                    template = f"references/templates/{doc}"
+                    self.assertIn(f"({template})", planning if profile == "app" else sections[0])
+                    self.assertTrue((skill / template).is_file())
+                scorecard = (skill / "references/repo-table-template.md").read_text(encoding="utf-8")
+                route_text = (skill / routing).read_text(encoding="utf-8")
+                categories = re.findall(r"^\| \*\*(\d{2})\*\* \| \*\*(.*?)\*\*", route_text, re.M)
+                if profile == "game":
+                    categories = [(n.zfill(2), title) for n, title in
+                                  re.findall(r"^\| (\d+) \| \*\*(.*?)\*\*", route_text, re.M)]
+                    for question in ("为什么好玩", "为什么喜欢", "为什么持续玩"):
+                        self.assertIn(question, scorecard)
+                self.assertEqual([n for n, _ in categories], [f"{i:02d}" for i in range(1, count + 1)])
+                summary, details = scorecard.split("## 分评分表\n")
+                rows = re.findall(r"^\| (\d{2}) \| \[(.*?)\]", summary, re.M)
+                self.assertEqual(rows, categories)
+                cards = details.split("\n### ")[1:]
+                self.assertEqual([c.splitlines()[0] for c in cards], [f"{n} {title}" for n, title in rows])
+                for card in cards:
+                    for field in ("核心能力", "核心设计", "评价维度", "目标标准", "目标分", "当前分", "本类结论"):
+                        self.assertIn(field, card)
+                self.assertIn("分评分表", verification)
+                self.assertIn("总评分表", verification)
                 if profile == "app":
-                    for doc in ("CONSTITUTION.md", "OVERVIEW.md"):
-                        template = f"references/templates/{doc}"
-                        self.assertIn(f"({template})", planning)
-                        self.assertTrue((skill / template).is_file())
-                    scorecard = (skill / "references/repo-table-template.md").read_text(encoding="utf-8")
-                    route_text = (skill / routing).read_text(encoding="utf-8")
-                    categories = re.findall(r"^\| \*\*(\d{2})\*\* \| \*\*(.*?)\*\*", route_text, re.M)
-                    self.assertEqual([n for n, _ in categories], [f"{i:02d}" for i in range(1, 13)])
-                    summary, details = scorecard.split("## 分评分表\n")
-                    rows = re.findall(r"^\| (\d{2}) \| \[(.*?)\]", summary, re.M)
-                    self.assertEqual(rows, categories)
-                    cards = details.split("\n### ")[1:]
-                    self.assertEqual([c.splitlines()[0] for c in cards], [f"{n} {title}" for n, title in rows])
-                    for card in cards:
-                        for field in ("核心能力", "核心设计", "评价维度", "目标标准", "目标分", "当前分", "本类结论"):
-                            self.assertIn(field, card)
-                    self.assertIn("分评分表", verification)
-                    self.assertIn("总评分表", verification)
                     module = "product-positioning.md"
                     self.assertIn(f"(references/{module})", selection)
                     self.assertIn(f"({module})", (skill / routing).read_text(encoding="utf-8"))

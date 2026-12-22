@@ -1,7 +1,7 @@
 interface:
   display_name: "游戏 11 类迭代与验收"
-  short_description: "从可玩 Demo 选出当前最影响玩家体验的大类，共同选定参考与资源后自动推进、验证、返修"
-  default_prompt: "使用 $game-polish-pipeline，从可玩 Demo 选出当前最影响玩家体验的大类。先让我从 X Demo、可用资源与 Skills 中选择方向。确认后自主评估、制定目标、实施与返修，先验本轮，再验整个大类。"
+  short_description: "立项凝练 11 类核心能力与核心设计，后续每轮试玩并更新两级评分表"
+  default_prompt: "使用 $game-polish-pipeline，先核对阶段与已确认方向。立项建立游戏宪法、速览、总评分表和 11 张分评分表。后续按体验差距选类，自主详细设计、实现、试玩与返修，每轮同步两级评分表。"
 
 policy:
   allow_implicit_invocation: false

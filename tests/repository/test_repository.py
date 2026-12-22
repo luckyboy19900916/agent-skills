@@ -151,6 +151,10 @@ class RepositoryValidationTests(unittest.TestCase):
                     self.assertIn(f"({module})", (skill / routing).read_text(encoding="utf-8"))
                     questions = (skill / "references" / module).read_text(encoding="utf-8")
                     self.assertEqual(sum(line.startswith("## ") for line in questions.splitlines()), 3)
+                role_card = cards[9 if profile == "app" else 2]
+                for question in ("**人设**", "**如何表现**"):
+                    self.assertIn(question, selection)
+                    self.assertIn(question, role_card)
                 self.assertIn("等用户选择", selection)
                 self.assertIn("制定目标", planning)
                 self.assertIn("交付方向与评价标准", handoff)

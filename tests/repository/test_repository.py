@@ -132,6 +132,14 @@ class RepositoryValidationTests(unittest.TestCase):
                 if profile == "game":
                     categories = [(n.zfill(2), title) for n, title in
                                   re.findall(r"^\| (\d+) \| \*\*(.*?)\*\*", route_text, re.M)]
+                    prompts = {int(n): q for n, q in re.findall(
+                        r"^\| (\d+) \| \*\*.*?\*\* \| ([^|]+) \|", route_text, re.M)}
+                    for n in (2, *range(5, 12)):
+                        self.assertEqual(prompts[n].count("？"), 2, f"game {n:02d}")
+                    for n in ("03", "04"):
+                        self.assertRegex(selection, rf"\*\*{n} [^\n]+只答两问")
+                    self.assertIn("每类定方向先判断 AI 能否改变竞争力", selection)
+                    self.assertIn("分别给方向分和最强反例", verification)
                     for question in ("为什么好玩", "为什么喜欢", "为什么持续玩"):
                         self.assertIn(question, scorecard)
                 self.assertEqual([n for n, _ in categories], [f"{i:02d}" for i in range(1, count + 1)])
@@ -179,6 +187,12 @@ class RepositoryValidationTests(unittest.TestCase):
                 self.assertIn("(references/implementation.md)", text)
                 guide = (skill / "references/implementation.md").read_text(encoding="utf-8")
                 self.assertIn("已获具体实施授权", guide)
+                if profile == "game":
+                    self.assertIn("参考与技术建议", handoff)
+                    self.assertIn("实施授权", verification)
+                    self.assertIn("分表不授予实施权限", guide)
+                    self.assertNotIn("依据对应分表自主完成详细设计", guide)
+                    self.assertNotIn("对照来源与现版完整循环", route_text)
                 self.assertIn("返修", guide)
                 prompt = (skill / "agents/openai.yaml").read_text(encoding="utf-8")
                 self.assertIn(f"${profile}-polish-pipeline", prompt)

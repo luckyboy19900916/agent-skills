@@ -141,8 +141,13 @@ class RepositoryValidationTests(unittest.TestCase):
                 cards = details.split("\n### ")[1:]
                 self.assertEqual([c.splitlines()[0] for c in cards], [f"{n} {title}" for n, title in rows])
                 for card in cards:
-                    for field in ("核心能力", "核心设计", "品质参考", "评价维度", "目标标准", "目标分", "当前分", "本类结论"):
+                    for field in ("核心能力", "核心设计", "评价维度", "目标标准", "目标分", "当前分", "本类结论"):
                         self.assertIn(field, card)
+                    if profile == "app" and card.startswith("05 "):
+                        for field in ("素材与参照库", "X 原帖直链", "演示、源码及许可", "迁移限制"):
+                            self.assertIn(field, card)
+                    else:
+                        self.assertIn("品质参考", card)
                 self.assertIn("分评分表", verification)
                 self.assertIn("总评分表", verification)
                 if profile == "app":
@@ -160,6 +165,11 @@ class RepositoryValidationTests(unittest.TestCase):
                 for question in ("**人设**", "**如何表现**"):
                     self.assertIn(question, selection)
                     self.assertIn(question, role_card)
+                if profile == "game":
+                    for topic in ("角色主动做了什么", "人设魅力与表现"):
+                        self.assertIn(topic, selection)
+                        self.assertIn(topic, role_card)
+                    self.assertIn("误读", role_card)
                 self.assertIn("等用户选择", selection)
                 self.assertIn("制定目标", planning)
                 self.assertIn("交付方向与评价标准", handoff)

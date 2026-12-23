@@ -4,6 +4,8 @@
 
 第 2 步只定方向。每个候选方向都要附实际案例、对应 X 原帖直链和可行性依据，说明哪些经验适用、哪些仍待验。05 可收集演示、素材与源码供比较，具体采用哪些工具、组件和素材留给实施轮。
 
+各类先按第 2 步核对同类成品、AI 改变的制作环节和实际体验差距。优先近期作者原帖、制作拆解与可操作版本。经典作品可作质量参照。没有实测时注明依据范围。
+
 ---
 
 ## 1. 12 类 App 开发与打磨 -> 参照方式、共享技能与缺口
@@ -20,7 +22,7 @@
 | **08** | **画风定调与视觉基准** *(按需)* | 画风与美术风格、视觉表现与品质。用 AI 探索超越传统 App 的整体艺术表现，比较第一眼辨识度和长期使用感受 | 同类 App 作基线，跨媒介艺术作品作标杆。沉浸式产品加入优秀动态壁纸对照，说明借鉴和排除项 | | [game-art-2d-pipeline](../../game-art-2d-pipeline/SKILL.md)（**仅复用**单一种子图锁与色板约定；**覆盖**高饱和玩法对比度要求）、[app-design-pipeline](../../app-design-pipeline/SKILL.md)（多方向盲评定调）、[design-translator](../../design-translator/SKILL.md)；**规则**：未拍板前严禁批量产图 | 缺少面向低亮 OLED 暗室与美学／日用 App 的通用材质与光影基准 Skill |
 | **09** | **场景世界与空间光影** *(按需)* | 背景／空间构图、材质、光影明暗层次、昼夜与天气变化、前景留白与手机原大可读性 | `X-BY-USE` App「情绪与氛围」+ 游戏「场景与世界」「光影与特效」（视觉参考富矿） | [atmospheric-micro-experience](../../atmospheric-micro-experience/SKILL.md)（零 HUD、焦点静默、零漂移、竖屏空间）、[game-art-2d-pipeline](../../game-art-2d-pipeline/SKILL.md)（**仅复用**真透明防溢色、`#FF00FF` 泛洪、`(0,0)` 多时段对齐、可控色板与实测坐标；**忽略**敌人剪影与 3×3 地块）、[reference-video-to-threejs](../../reference-video-to-threejs/SKILL.md)、[tripo-3d-web-pipeline](../../tripo-3d-web-pipeline/SKILL.md) | 缺少着色器／光影分层与低端机帧耗分级预算 Skill（与 `game-polish-pipeline` 共用缺口） |
 | **10** | **角色设定与动作表演** *(按需)* | 人设的独特魅力，以及在实际画幅、声音与交互限制下怎样让人看出他的心思 | 优先看成功角色在普通情境中的选择，动作 Demo 只辅助判断表现力 | [sprite-animation-pipeline](../../sprite-animation-pipeline/SKILL.md)（已有 2D 短动作条带、不动锚点对齐、逐帧核对）、[game-art-2d-pipeline](../../game-art-2d-pipeline/SKILL.md)（种子图与色板）；**冲突**：`interactive-picture-book` 高亮光圈提示与 `atmospheric-micro-experience`「藏而后显」互斥，不得混用 | 缺少跨镜头多姿态造型一致性审核，以及可打断角色微表演状态机（呼吸／视线／回应）Skill |
-| **11** | **镜头、转场与节奏演出** *(按需)* | 运镜视差、跨场景／跨门槛连续转场、关键仪式与时间节拍 | `X-BY-USE` 游戏「镜头与运镜」「互动叙事与绘本」+ App「交互动效」 | [screen-motion-qa](../../screen-motion-qa/SKILL.md)（连续逐帧条带）、[reference-video-to-threejs](../../reference-video-to-threejs/SKILL.md)（3D 镜头重建）、[falsifiable-design-loop](../../falsifiable-design-loop/SKILL.md)；**禁令**：禁整套套用 `interactive-picture-book` 或 `game-feel-juice-opt` | 缺少 2D 与跨场景连续转场及镜头调度专项 Skill |
+| **11** | **镜头、转场与节奏演出** *(按需)* | 运镜视差、跨场景／跨门槛连续转场、关键仪式与时间节拍 | `X-BY-USE` 游戏「镜头与运镜」「互动叙事与绘本」+ App「交互动效」。按时间点对照原片、近期 AI 镜头和可交互 Demo | [screen-motion-qa](../../screen-motion-qa/SKILL.md)（连续逐帧条带）、[reference-video-to-threejs](../../reference-video-to-threejs/SKILL.md)（3D 镜头重建）、[falsifiable-design-loop](../../falsifiable-design-loop/SKILL.md)；**禁令**：禁整套套用 `interactive-picture-book` 或 `game-feel-juice-opt` | 缺少 2D 与跨场景连续转场及镜头调度专项 Skill |
 | **12** | **音效、音乐与触感** *(按需)* | 环境声景、配乐、材质微拟音、无缝循环、静音零漏音、混音礼让与触觉反馈 | `X-BY-USE` 游戏「音效与音乐」+ App「情绪与氛围」+ 真实长段环境录音；**触感参考库几乎为空，必须真机手测** | [game-audio-soundscape](../../game-audio-soundscape/SKILL.md)（**仅复用**命名总线拓扑、平方滑块、`MusicDuck`、过零循环、速度门控静音、`pointerup` 解锁、`ebur128` 计量与真人听审分离；**必须覆盖／禁用** `-18 LUFS` / `+8 dB` 战斗余量、Boss 分轨与广告静音钩子）、[design-translator](../../design-translator/SKILL.md) | 缺少安静／助眠低音量响度标尺、定时渐弱、原生后台音频打断与 CoreHaptics / Taptic 触感 Skill |
 
 ---

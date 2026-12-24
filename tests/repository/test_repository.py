@@ -134,7 +134,7 @@ class RepositoryValidationTests(unittest.TestCase):
                                   re.findall(r"^\| (\d+) \| \*\*(.*?)\*\*", route_text, re.M)]
                     prompts = {int(n): q for n, q in re.findall(
                         r"^\| (\d+) \| \*\*.*?\*\* \| ([^|]+) \|", route_text, re.M)}
-                    for n in (2, *range(5, 12)):
+                    for n in range(2, count + 1):
                         self.assertEqual(prompts[n].count("？"), 2, f"game {n:02d}")
                     for n in ("03", "04"):
                         self.assertRegex(selection, rf"\*\*{n} [^\n]+只答两问")
@@ -149,8 +149,11 @@ class RepositoryValidationTests(unittest.TestCase):
                 cards = details.split("\n### ")[1:]
                 self.assertEqual([c.splitlines()[0] for c in cards], [f"{n} {title}" for n, title in rows])
                 for card in cards:
-                    for field in ("核心能力", "核心设计", "评价维度", "目标标准", "目标分", "当前分", "本类结论"):
+                    for field in ("评价维度", "目标标准", "目标分", "当前分"):
                         self.assertIn(field, card)
+                    if profile == "app":
+                        for field in ("核心能力", "核心设计", "本类结论"):
+                            self.assertIn(field, card)
                     if profile == "app" and card.startswith("05 "):
                         for field in ("素材与参照库", "X 原帖直链", "演示、源码及许可", "迁移限制"):
                             self.assertIn(field, card)
@@ -158,6 +161,9 @@ class RepositoryValidationTests(unittest.TestCase):
                         self.assertIn("品质参考", card)
                 self.assertIn("分评分表", verification)
                 self.assertIn("总评分表", verification)
+                if profile == "game":
+                    self.assertIn("本类结论", summary)
+                    self.assert_game_deliverables(text, route_text, summary, cards)
                 if profile == "app":
                     for topic in ("画风与美术风格", "视觉表现与品质", "优秀动态壁纸", "传统 App", "AI"):
                         self.assertIn(topic, selection)
@@ -197,6 +203,31 @@ class RepositoryValidationTests(unittest.TestCase):
                 prompt = (skill / "agents/openai.yaml").read_text(encoding="utf-8")
                 self.assertIn(f"${profile}-polish-pipeline", prompt)
                 self.assertNotIn("100%", prompt)
+
+    def assert_game_deliverables(self, text, routing, summary, cards):
+        # Check the installed files together. A reference-only card must not
+        # force a design decision that the main workflow leaves open.
+        guidance = {"01", "02", "03", "07"}
+        routes = {num.zfill(2): kind for num, kind in re.findall(
+            r"^\| (\d+) \| \*\*[^|]+\*\* \| [^|]+ \| ([^|]+) \|", routing, re.M)}
+        overview = dict(re.findall(r"^\| (\d{2}) \| \[[^|]+ \| ([^|]+) \|", summary, re.M))
+        self.assertEqual(set(routes), {card[:2] for card in cards})
+        self.assertEqual(routes, overview)
+        entries = {label: set(re.findall(r"\b(\d{2}) ", row))
+                   for label, row in re.findall(r"^\| \*\*([^|]+)\*\* \| ([^|]+) \|", text, re.M)}
+        for card in cards:
+            num = card[:2]
+            with self.subTest(category=num):
+                self.assertEqual(routes[num], "指导思想" if num in guidance else "案例与 AI 技术参照")
+                self.assertIn("方向分", card)
+                self.assertIn("最强反例", card)
+                self.assertEqual(len(re.findall(r"^\| [^|]+ \| 待评 \|", card, re.M)), 4 if num == "01" else 2)
+                for field in ("核心能力", "核心设计"):
+                    self.assertEqual(field in card, num in guidance)
+                if num not in guidance:
+                    self.assertIn("AI 技术参照", card)
+        self.assertEqual(entries["指导思想"], guidance)
+        self.assertEqual(entries["优秀案例与 AI 技术参照"], routes.keys() - guidance)
 
 
 class InstallerTests(unittest.TestCase):

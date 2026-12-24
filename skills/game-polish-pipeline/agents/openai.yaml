@@ -1,7 +1,7 @@
 interface:
   display_name: "游戏 11 类方向迭代"
-  short_description: "游戏 11 类方向迭代。凝练核心能力、核心设计和品质标准，逐轮更新两级评分表。"
-  default_prompt: "使用 $game-polish-pipeline，比较参考并推荐方向。未决取舍等我选择。确认后只交付核心能力、核心设计、品质标准与两级评分表。详细设计和实施留给后续任务。"
+  short_description: "游戏 11 类方向迭代。四类定指导思想，七类选优秀案例和 AI 技术参照。"
+  default_prompt: "使用 $game-polish-pipeline 评审游戏方向，01、02、03、07 讲清指导思想和取舍，其余七类给优秀案例与 AI 技术参照的原链接、借鉴点和局限。"
 
 policy:
   allow_implicit_invocation: false

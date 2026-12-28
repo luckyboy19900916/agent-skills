@@ -1,5 +1,7 @@
 # Agent Skills
 
+[机制速览](OVERVIEW.md) · [速览模板](skills/product-loop/references/templates/OVERVIEW.md) · [机制页模板](skills/product-loop/references/templates/MECHANISM.md)
+
 Codex、Claude Code 与 Antigravity 共用的共享技能仓库。本仓是所有可复用工作方法的**唯一事实源**；各产品仓库（Sleep、Focus、Dot、ai-minigames 等）只引用本仓链接，不另起副本或各自改写方法。
 
 [跨设备设计入口](DESIGN.md) · [共享游戏商用资产与工具链](docs/game-assets-pipeline.md) · [项目技能与插件评估](docs/research/2026-11-24-project-skill-fit.md)

@@ -41,6 +41,8 @@ Done = the intended user or downstream-system outcome works in the actual produc
 Nested instructions may specialize local implementation mechanics,
 but must not weaken these rules or redefine `PRODUCT.md`.
 
+按本仓原有顺序核对权威资料后，用[机制速览](OVERVIEW.md)定位相关实现、上下游与复核方法。变更行为时同步校正相关页，决定和进度仍归原入口。
+
 ## 编码简化原则
 
 1. 除非有明确的组合或复用价值，相关逻辑保持在同一个函数中。

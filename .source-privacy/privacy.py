@@ -295,7 +295,14 @@ def audit(tips, rules, allow_trees=False, *, published=()):
     print('Privacy audit passed: %d commits, %d tags, %d objects.'%(len(commits),len(tags),len(objects)))
 
 def main():
-    rules=policy(); mode=sys.argv[1] if len(sys.argv)>1 else 'audit'
+    mode=sys.argv[1] if len(sys.argv)>1 else 'audit'
+    args=sys.argv[2:]
+    if mode in ('audit','push') and args[:1]==['--read-only']:
+        args=args[1:]
+        # Object inspection on a partial clone must not fetch or update the repository.
+        os.environ.update(GIT_OPTIONAL_LOCKS='0',GIT_NO_LAZY_FETCH='1',GIT_ALLOW_PROTOCOL='',GIT_NO_REPLACE_OBJECTS='1')
+    if mode=='push' and args:raise ValueError('push accepts only the --read-only option')
+    rules=policy()
     if mode=='commit':
         for field in ('GIT_AUTHOR_IDENT','GIT_COMMITTER_IDENT'):ident(git('var',field),rules)
         blobs={}
@@ -317,7 +324,7 @@ def main():
     elif mode=='message':message_content(Path(sys.argv[2]).read_bytes(),rules)
     elif mode=='push':
         push_audit(sys.stdin,rules)
-    elif mode=='audit':audit(sys.argv[2:] or ['HEAD'],rules,allow_trees=True)
+    elif mode=='audit':audit(args or ['HEAD'],rules,allow_trees=True)
     else:raise ValueError('unknown privacy check mode')
 
 if __name__=='__main__':
